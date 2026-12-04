@@ -1,6 +1,58 @@
 # Amazon PPC Advanced Skills
 
-AI assistant workflows for Amazon PPC diagnosis, growth planning, search-term harvesting, product-aware Rocketcart MCP reviews, masked optimization output, and approval-ready action queues.
+Open-source Claude and Codex skills that review Amazon Ads data and return a list of specific, approval-gated actions: what to protect, fix, harvest, test, or cut.
+
+They work on exports you paste or upload. They never change your Amazon Ads account by themselves.
+
+## Example
+
+Input: a 30-day Sponsored Products search term report (synthetic rows from [`examples/amazon-search-term-harvest-planner`](examples/amazon-search-term-harvest-planner)).
+
+```text
+search_term                      spend_30d  sales_30d  orders  acos   traffic_role
+steel water bottle 1 liter       36         300        10      0.120  category_generic
+delta bottle replacement lid     14         180        6       0.078  brand_defense
+kids steel water bottle          38         240        4       0.158  category_generic
+steel bottle                     18         90         1       0.200  category_generic
+water bottle straw replacement   60         0          0       -      irrelevant_query_family
+```
+
+Output from `amazon-search-term-harvest-planner` (shortened from [`expected-output.md`](examples/amazon-search-term-harvest-planner/expected-output.md)):
+
+| Search term | Classification | Readiness | Why |
+|---|---|---|---|
+| `steel water bottle 1 liter` | Scale existing exact / delivery fix | BLOCKED | Exact keyword already exists but is paused. Repair it instead of creating a duplicate. |
+| `delta bottle replacement lid` | Scale existing exact / brand defense | APPROVAL_REQUIRED | Brand-defense exact exists. A source negative could cut defense traffic. |
+| `kids steel water bottle` | Harvest ready, negative conflict | BLOCKED | An exact negative in the destination ad group blocks delivery. |
+| `steel bottle` | Controlled test | PLANNING_ONLY | One order is too small a sample to harvest. |
+| `water bottle straw replacement` | Negative candidate | APPROVAL_REQUIRED | Zero orders, irrelevant query. Check blast radius before a phrase negative. |
+
+Every example in [`examples/`](examples) has a prompt, synthetic data, an expected output, and a known-bad output for comparison.
+
+## Install
+
+Claude: zip one skill folder and upload the ZIP in Claude's skill settings.
+
+```bash
+git clone https://github.com/nospicyplease/amazon-ppc-advanced-skills.git
+cd amazon-ppc-advanced-skills
+zip -r amazon-search-term-harvest-planner.zip amazon-search-term-harvest-planner
+```
+
+Codex: copy one skill folder into your skills directory and reload Codex.
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R amazon-search-term-harvest-planner ~/.codex/skills/
+```
+
+Then try it with your own report:
+
+```text
+Use $amazon-search-term-harvest-planner with this search term report. Classify terms for exact harvesting, controlled tests, negatives, and watchlist decisions. Do not execute anything.
+```
+
+Upload one skill at a time, not the whole repository. Full steps for every skill are in [Installation](docs/INSTALLATION.md).
 
 **Safety invariant:** These skills do not execute Amazon Ads changes by themselves. Any live write requires explicit human approval, live preflight, exact entity IDs, current/proposed values, readback, and monitoring. If any requirement is missing, the action is not executable.
 
