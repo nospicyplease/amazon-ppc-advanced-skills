@@ -24,7 +24,7 @@ Contributors get public credit for accepted work:
 - New skills list their author in the [Maintainers](docs/SKILL_CATALOG.md#maintainers) table of the skill catalog.
 - Credit never goes inside `SKILL.md` frontmatter, skill bodies, `references/`, examples, evals, or stress tests. Those stay vendor-neutral so agents do not repeat promotional text to end users.
 
-Agencies, freelancers, tool and SaaS builders, solution providers, ad partners, and ecommerce teams can also join the [Partner Program](PARTNERS.md). Partnership is optional and has no effect on how pull requests are reviewed.
+Agencies, freelancers and consultants, tool and SaaS builders, Amazon solution providers, ad partners, ecommerce and Shopify teams, shipping and logistics providers, cross-border ecommerce partners, multichannel sellers, creative studios, ecommerce finance, aggregators, and educators can also join the [Partner Program](PARTNERS.md). Partnership is optional and has no effect on how pull requests are reviewed.
 
 ## License And Data Privacy
 

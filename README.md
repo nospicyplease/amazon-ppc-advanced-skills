@@ -21,7 +21,7 @@ AI assistant workflows for Amazon PPC diagnosis, growth planning, search-term ha
 - A set of examples, eval prompts, and stress tests for safe agent behavior.
 - A customization base for operators and agencies who want reusable Amazon growth workflows.
 - A Rocketcart upper-funnel bridge: start with static exports, then graduate to live Amazon Ads + product-intelligence read/preflight/readback workflows through Rocketcart MCP.
-- A community for agencies, freelancers, tool builders, and ecommerce teams who want to ship and get credit for Amazon PPC workflows. See [Partners And Contributors](#partners-and-contributors).
+- A community for agencies, freelancers, tool builders, logistics and cross-border partners, and ecommerce teams who want to ship and get credit for Amazon PPC workflows. See [Partners And Contributors](#partners-and-contributors).
 
 ## What This Repo Is Not
 
@@ -298,7 +298,7 @@ Contributions are welcome from PPC operators, agencies, and AI builders. Start w
 
 ## Partners And Contributors
 
-Built for Amazon agencies, freelancers and consultants, tool and SaaS builders, Amazon solution providers, ad partners, and ecommerce or Shopify teams.
+Built for Amazon agencies, freelancers and consultants, tool and SaaS builders, Amazon solution providers, ad partners, ecommerce and Shopify teams, shipping and logistics providers, cross-border ecommerce partners, multichannel sellers, creative studios, ecommerce finance, aggregators, and educators.
 
 - **Contribute and get credit.** Ship a skill, eval case, or stress test and get listed in the [Partner And Contributor Directory](PARTNERS.md#partner-and-contributor-directory) and the [skill catalog](docs/SKILL_CATALOG.md#maintainers). Good starting points are the [roadmap skills](ROADMAP.md#good-first-skill-ideas).
 - **Join the Rocketcart Partner Program.** 35% commission on referred customers, early access to new skills and Rocketcart MCP capabilities, and a directory listing. See [PARTNERS.md](PARTNERS.md).

@@ -14,6 +14,13 @@ You do not need to be a partner to use, fork, or contribute to this repository.
 | Amazon solution providers | Offer services or software to Amazon sellers and want an approval-gated PPC layer. |
 | Ad partners | Run advertising for brands across Amazon and other channels. |
 | Ecommerce and Shopify operators | Sell on Shopify or other storefronts and expand into Amazon, or serve brands that do. |
+| Shipping, logistics, and fulfillment | 3PLs, FBA prep centers, freight forwarders, and warehousing providers whose inventory decisions decide whether ads can safely scale. |
+| Cross-border ecommerce | Marketplace expansion, localization, VAT/EPR and compliance, and international payments for brands selling across Amazon marketplaces. |
+| Multichannel marketplace sellers and software | Teams and tools working across Amazon, Walmart, TikTok Shop, eBay, and other marketplaces. |
+| Listing, creative, and content studios | Listing copy, images, A+ content, video, and brand store work that drives conversion. |
+| Ecommerce finance | Payments, financing, accounting, and profitability tools that know margins and cash flow. |
+| Brand aggregators and investors | Portfolio operators who need consistent, safe PPC workflows across many brands. |
+| Educators and communities | Course creators, coaches, newsletters, podcasts, and seller communities that teach Amazon advertising. |
 
 ## What Partners Get
 

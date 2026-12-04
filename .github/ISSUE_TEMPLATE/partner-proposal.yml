@@ -1,5 +1,5 @@
 name: Partner skill or integration proposal
-description: Propose a skill, workflow, or integration from an agency, freelancer, tool or SaaS builder, solution provider, ad partner, or ecommerce team.
+description: Propose a skill, workflow, or integration from an agency, freelancer, tool or SaaS builder, solution provider, ad partner, ecommerce, logistics, cross-border, or other Amazon ecosystem partner.
 title: "Partner proposal: "
 labels: ["partner", "skill proposal"]
 body:
@@ -20,6 +20,13 @@ body:
         - Amazon solution provider
         - Ad partner
         - Ecommerce or Shopify operator
+        - Shipping, logistics, or fulfillment provider
+        - Cross-border ecommerce partner
+        - Multichannel marketplace seller or software
+        - Listing, creative, or content studio
+        - Ecommerce finance
+        - Brand aggregator or investor
+        - Educator or community
         - Other
     validations:
       required: true
