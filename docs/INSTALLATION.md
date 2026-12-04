@@ -57,7 +57,11 @@ Reload Codex after copying.
 
 ## Install One Skill In Claude
 
-Claude skills are uploaded as skill folders. Zip one skill folder at a time:
+Each [GitHub release](https://github.com/nospicyplease/amazon-ppc-advanced-skills/releases) has one ready-made ZIP per skill (for example `amazon-search-term-harvest-planner.zip`) plus a `SHA256SUMS.txt` file. Download the ZIP for the skill you want and upload it in Claude's skill settings.
+
+To build every ZIP locally from a clone, run `make package`. The ZIPs are written to `dist/`.
+
+To build one ZIP by hand, zip one skill folder at a time:
 
 ```bash
 zip -r amazon-account-growth-operating-system.zip amazon-account-growth-operating-system
@@ -159,7 +163,7 @@ cp -R amazon-account-growth-operating-system ~/.codex/skills/
 cp -R skills/case-camouflage-skill ~/.codex/skills/
 ```
 
-For Claude, rebuild and re-upload the ZIP for the updated skill folder.
+For Claude, download the skill's ZIP from the newest release (or rebuild it), then re-upload it.
 
 ## Invocation Examples
 

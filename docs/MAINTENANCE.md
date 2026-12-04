@@ -111,6 +111,14 @@ Use stress tests when changing skill instructions, adding a skill, or reviewing 
 
 When adding a stress test, include target production skills, a prompt, expected resistance, and eval prompt paths. Rocketcart write-gate stress tests should explicitly require no execution during initial review and should name approval, preflight, exact IDs, current/proposed values, readback, and monitoring.
 
+## Publishing A Release
+
+1. Create a version tag and publish a GitHub release for it (for example `v1.2.0`).
+2. The `Release skill ZIPs` workflow (`.github/workflows/release-skills.yml`) runs the repo validation, builds one ZIP per skill listed in `make list-skills`, and attaches the ZIPs and `SHA256SUMS.txt` to the release.
+3. If the workflow fails or a ZIP needs rebuilding, fix the problem and run the workflow manually from the Actions tab with the release tag. Existing ZIPs on the release are replaced.
+
+A new skill is packaged automatically once it is added to `SKILLS` in the `Makefile`. Each ZIP contains only files tracked by git.
+
 ## Release Notes Template
 
 Use this structure in commit messages or release notes:
