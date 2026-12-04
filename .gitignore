@@ -16,3 +16,4 @@ execution-manifests/
 *.raw.json
 *.raw.csv
 *.raw.tsv
+dist/

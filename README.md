@@ -213,7 +213,7 @@ mkdir -p ~/.codex/skills
 cp -R amazon-account-growth-operating-system ~/.codex/skills/
 ```
 
-For Claude, zip and upload one skill folder at a time:
+For Claude, download a ready-made ZIP for one skill from the [latest release](https://github.com/nospicyplease/amazon-ppc-advanced-skills/releases/latest) and upload it in Claude's skill settings. Each release has one ZIP per skill. To build a ZIP yourself instead, zip one skill folder at a time:
 
 ```bash
 zip -r amazon-account-growth-operating-system.zip amazon-account-growth-operating-system
