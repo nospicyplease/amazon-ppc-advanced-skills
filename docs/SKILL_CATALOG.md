@@ -11,6 +11,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | Need one weekly account action plan | `amazon-account-growth-operating-system` | Drop findings, growth findings, or raw account data with scope, economics, readiness, and rank context | Prioritizes protect/grow/fix/monitor into one queue | Conflicting upstream findings or unresolved high-confidence downside risk |
 | Search-term cleanup, exact harvesting, or Rocketcart live harvest preflight | `amazon-search-term-harvest-planner` | Search term report, targeting/keyword map, destination structure, existing exact/negatives, destination feasibility, economics/readiness; Rocketcart profile and live state when available | Separates harvest, route, negative, bid-down, watchlist, live preflight, execution, and readback decisions with write-readiness statuses | Missing source/destination map, exact keyword map, current negative map, destination feasibility, live profile, exact IDs, or strategic-role context |
 | Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Search term and targeting reports for 30-60 days, campaign structure; margin or break-even ACoS, target ACoS, branded terms, own ASINs, launch dates when available | Separates true waste from strategic, brand defense, launch, and low-sample spend before proposing bid-downs, negatives, or pauses | Missing margin, protection lists, current bids, or current negatives; terms below the sample threshold |
+| Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Campaign report with daily budget, spend, utilization, out-of-budget days or hours; total budget constraint; roles, inventory, margin or target ACoS, and wasted-spend triage output when available | Moves budget from unused budget, waste, over-tolerance strategic spend, or blocked growth into capped winners inside the constraint | Missing current budgets, out-of-budget data, inventory, roles, or constraint; protected campaigns; ASINs below the inventory gate |
 | Rocketcart live Amazon Ads + product-intelligence review | `rocketcart-amazon-ads-live-review` | Rocketcart profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Compares analysis to live Ads state, product readiness, product intelligence, and recent-change context before proposing approval-gated rows | Missing profile, product context, exact IDs, live preflight, approval, or readback |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Source data in private context, tenant-scoped registry, HMAC secret for text-only identifiers, output destination | Preserves exact KPIs and source-plane optimization logic while masking display labels and producing approval packets only | Missing masking registry, HMAC secret, leakage scan, private manifest path, or real-profile dry-run validation |
 
@@ -171,7 +172,33 @@ Important guardrail:
 
 Nothing is waste until it passes an explicit click and spend threshold. Negatives and pauses on branded, own-ASIN, or launch-tagged entities must carry a protected flag, and every phrase negative lists its blast radius. Feed the output into `amazon-account-growth-operating-system` as the cut and reduce layer.
 
-## 6. Rocketcart Amazon Ads Live Review
+## 6. Amazon Budget Reallocation Planner
+
+Folder: `amazon-budget-reallocation-planner`
+
+Use when winners run out of budget and the operator wants to fund them by moving budget, not by adding it, or asks which campaigns to cut to fund others.
+
+Best for:
+
+- Finding budget-capped, efficient winners with enough orders and enough stock.
+- Separating donors: unused budget, triage-confirmed waste, strategic spend over tolerance, and inventory-blocked growth.
+- Keeping the sum of budgets and expected real spend inside a stated constraint, with leftover held in reserve.
+- Leaving brand defense, rank defense, and launch campaigns alone unless there is a stated reason and a risk note.
+
+Key outputs:
+
+- Constraint, gates, and thresholds used.
+- Budget balance for budgets and real spend.
+- Campaign classification and a from-to reallocation table.
+- Action rows (`budget_decrease`, `budget_increase`, `hold`, `monitor`, `investigate`) with write-readiness status and execution sequence.
+- Protected campaigns, gated recipients, and the reserve waiting for them.
+- 3, 7, and 14-day monitoring with rollback rules.
+
+Important guardrail:
+
+No increase into an ASIN with low or unknown inventory, no step above 30%, and no cut on a protected campaign without justification, a risk note, and owner confirmation. Decreases are read back before increases. Use `amazon-wasted-spend-triage` output as the donor evidence when it exists.
+
+## 7. Rocketcart Amazon Ads Live Review
 
 Folder: `rocketcart-amazon-ads-live-review`
 
@@ -209,7 +236,7 @@ Important guardrail:
 
 This skill does not execute writes by default. Bid, budget, placement, negative, pause, relaunch, or campaign-creation actions require explicit approval, live preflight, exact entity IDs, expected impact and risk, readback, and monitoring.
 
-## 7. Case Camouflage Skill
+## 8. Case Camouflage Skill
 
 Folder: `skills/case-camouflage-skill`
 
@@ -242,7 +269,6 @@ Use `templates/amazon-ppc-skill-template/` when adding a new skill. New skills s
 
 Good next categories:
 
-- Budget reallocation.
 - Inventory-aware scaling.
 - BSR/rank rescue.
 - Placement optimization.
@@ -265,5 +291,6 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-account-growth-operating-system` | Core maintainers |
 | `amazon-search-term-harvest-planner` | Core maintainers |
 | `amazon-wasted-spend-triage` | Core maintainers |
+| `amazon-budget-reallocation-planner` | Core maintainers |
 | `rocketcart-amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |

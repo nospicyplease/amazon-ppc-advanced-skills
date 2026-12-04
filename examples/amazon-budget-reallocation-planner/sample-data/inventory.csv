@@ -1,0 +1,5 @@
+asin,units_available,avg_daily_units_all_channels,days_of_supply,inbound_units,inbound_eta,inbound_status,replenishment_lead_time_days
+B0SYNTH101,2700,36,75.0,0,,,45
+B0SYNTH102,270,15,18.0,600,2026-12-20,shipped_not_received,45
+B0SYNTH103,480,4,120.0,0,,,60
+B0SYNTH104,missing,missing,missing,missing,,,missing

@@ -12,6 +12,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Growth review: `amazon-growth-opportunity-finder`.
    - Search-term harvest: `amazon-search-term-harvest-planner`.
    - Wasted spend: `amazon-wasted-spend-triage`.
+   - Budget reallocation: `amazon-budget-reallocation-planner`.
    - Unified plan: `amazon-account-growth-operating-system`.
 3. State missing data and confidence limits before recommendations.
 4. Produce approval-ready action rows, not live writes.
@@ -135,6 +136,19 @@ Use it to:
 - Flag any cut on a branded, own-ASIN, or launch-tagged entity as protected.
 
 Carry its action rows and blocked cuts into Step 4 so the operating system does not re-add a cut the triage blocked.
+
+### Optional Step 3d: Reallocate Budget
+
+Run or apply `amazon-budget-reallocation-planner` when winners run out of budget and the operator wants to fund them without adding money.
+
+Use it to:
+
+- Find budget-capped, efficient winners whose ASINs pass the inventory gate.
+- Size donors from unused budget, Step 3c waste, strategic spend over tolerance, and inventory-blocked growth.
+- Keep the sum of budgets and expected real spend inside the stated constraint, with leftover in reserve.
+- Leave brand defense, rank defense, and launch campaigns alone unless there is a stated reason and a risk note.
+
+Carry its rows into Step 4 with their execution sequence: decreases read back before increases.
 
 ### Step 4: Orchestrate The Account
 

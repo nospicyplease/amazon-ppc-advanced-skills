@@ -1,0 +1,11 @@
+campaign_id,campaign_name,ad_type,campaign_state,targeting_type,advertised_asin,strategic_role,acos_tolerance,daily_budget,avg_daily_spend,peak_daily_spend,budget_utilization,days_out_of_budget,avg_out_of_budget_hours,impressions,clicks,spend,orders,sales
+C-2001,SP-SKILLET10-EXACT,SP,enabled,manual,B0SYNTH101,scale,,60.00,59.20,66.10,0.987,26,7.5,81400,1480,1776.00,197,8865.00
+C-2002,SP-SKILLET10-BROAD,SP,enabled,manual,B0SYNTH101,discovery_source,,80.00,41.00,49.80,0.512,0,0.0,56375,1025,1230.00,88,3960.00
+C-2003,SP-SKILLET10-AUTO,SP,enabled,auto,B0SYNTH101,discovery_source,,70.00,68.00,71.40,0.971,22,3.0,116875,2125,2040.00,99,4455.00
+C-2004,SP-SKILLET12-EXACT,SP,enabled,manual,B0SYNTH102,scale,,50.00,50.00,55.20,1.000,29,9.0,55000,1000,1500.00,147,8820.00
+C-2005,SP-BRAND-DEFENSE,SP,enabled,manual,B0SYNTH101,brand_defense,,40.00,22.00,31.50,0.550,0,0.0,45375,825,660.00,163,7335.00
+C-2006,SP-DUTCHOVEN-LAUNCH,SP,enabled,manual,B0SYNTH103,launch,,90.00,82.80,90.00,0.920,6,1.5,75900,1380,2484.00,48,4320.00
+C-2007,SP-CONQUEST-RIVALCO,SP,enabled,manual,B0SYNTH101,conquest,0.50,45.00,44.50,48.90,0.989,27,6.0,48950,890,1335.00,40,1800.00
+C-2008,SP-SCRUBBER-EXACT,SP,enabled,manual,B0SYNTH104,scale,,25.00,25.00,27.80,1.000,30,10.0,82500,1500,750.00,333,4995.00
+C-2009,SP-SKILLET10-PT,SP,enabled,manual,B0SYNTH101,scale,,35.00,33.60,37.20,0.960,24,5.0,46200,840,1008.00,102,4590.00
+C-2010,SP-SKILLET12-AUTO,SP,enabled,auto,B0SYNTH102,discovery_source,,40.00,36.00,41.30,0.900,15,2.0,66000,1200,1080.00,55,3300.00
