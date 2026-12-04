@@ -63,6 +63,7 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Something dropped: sales, orders, ROAS, TACoS, BSR, CVR, rank, or traffic | `amazon-ads-performance-drop-diagnosis` | Diagnose before changing bids, budgets, negatives, or launches. |
 | Profitable growth ideas | `amazon-growth-opportunity-finder` | Finds safe scale, harvest, placement, ASIN, and budget opportunities. |
 | One weekly or monthly account plan | `amazon-account-growth-operating-system` | Combines protect, grow, fix, monitor, and approval actions. |
+| Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Separates true waste from strategic, brand defense, launch, and low-sample spend before proposing cuts. |
 | Search-term harvesting and routing | `amazon-search-term-harvest-planner` | Plans and preflights exact harvesting with readiness statuses and without unsafe source negatives. |
 | Rocketcart live Amazon Ads + product intelligence review | `rocketcart-amazon-ads-live-review` | Uses live Ads reads, product context, snapshots, and drift checks to propose approval-gated action rows. |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Preserves exact KPIs and real optimization logic while masking source-derived display labels and building approval packets only. |
@@ -240,11 +241,16 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
    - Works standalone from exports or in Rocketcart MCP mode for live resolution, preflight, exact row approval, guarded execution, readback, and monitoring.
    - Produces `PLANNING_ONLY`, `NEEDS_DATA`, `BLOCKED`, `APPROVAL_REQUIRED`, or `APPROVAL_READY` rows and blocks unsafe source negatives when traffic may be brand defense, own-ASIN defense, launch/rank support, or low-sample discovery.
 
-5. `rocketcart-amazon-ads-live-review`
+5. `amazon-wasted-spend-triage`
+   - Classifies spend as true waste, strategic, brand defense, launch support, or low-sample noise, and puts a dollar figure on true waste.
+   - Uses an explicit click and spend threshold, flags branded, own-ASIN, and launch-tagged entities as protected, and lists the blast radius of every phrase negative.
+   - Produces approval-gated `bid_down`, `negative_exact`, `negative_phrase`, `pause`, `monitor`, and `investigate` rows.
+
+6. `rocketcart-amazon-ads-live-review`
    - Runs read-first live optimization, product-aware growth, preflight readiness, and post-change monitoring reviews in standalone or Rocketcart MCP mode.
    - Uses Rocketcart MCP, when available, to inspect profiles, live campaigns, product ads/ASIN mapping, budget and targeting drift, snapshots, changelogs, category/BSR movement, product context, and readiness blockers before classifying ASINs/campaigns as Grow, Fix Before Scaling, Protect, Monitor, or Blocked.
 
-6. `case-camouflage-skill`
+7. `case-camouflage-skill`
    - Lives under `skills/case-camouflage-skill`.
    - Keeps analytical-plane optimization logic on raw source IDs and exact KPIs, then masks only user-facing display labels and identifiers.
    - Provides a Python reference package under `src/case_camouflage_skill/` for registry providers, masking, metric validation, approval packets, private manifests, scanners, synthetic E2E tests, real-profile dry-run gating, and readiness reporting.

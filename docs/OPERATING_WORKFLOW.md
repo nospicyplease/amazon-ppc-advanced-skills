@@ -11,6 +11,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Performance drop: `amazon-ads-performance-drop-diagnosis`.
    - Growth review: `amazon-growth-opportunity-finder`.
    - Search-term harvest: `amazon-search-term-harvest-planner`.
+   - Wasted spend: `amazon-wasted-spend-triage`.
    - Unified plan: `amazon-account-growth-operating-system`.
 3. State missing data and confidence limits before recommendations.
 4. Produce approval-ready action rows, not live writes.
@@ -121,6 +122,19 @@ Use it to:
 - Mark a row `APPROVAL_READY` only when exact profile, source, destination, keyword/target/negative IDs where applicable, current/proposed values, duplicate checks, current negative checks, destination feasibility, approval text, preflight checks, readback checks, and monitoring criteria are complete.
 
 Do not add source negatives solely because a term was harvested. Preserve brand defense, own-ASIN defense, launch/rank-defense, profitable discovery, and low-sample strategic traffic unless waste or routing evidence is clear. In Rocketcart MCP mode, do not execute "all recommendations"; require exact row IDs, live preflight with matching current values, readback, and monitoring.
+
+### Optional Step 3c: Triage Wasted Spend
+
+Run or apply `amazon-wasted-spend-triage` when spend or ACoS is too high and the operator needs to know what to cut.
+
+Use it to:
+
+- Classify spend as true waste, strategic, brand defense, launch support, or low-sample noise, with the click and spend thresholds stated.
+- Put a dollar figure on true waste, separate from strategic overspend.
+- Propose the narrowest cut: negative exact, negative phrase with blast radius, bid-down, or pause.
+- Flag any cut on a branded, own-ASIN, or launch-tagged entity as protected.
+
+Carry its action rows and blocked cuts into Step 4 so the operating system does not re-add a cut the triage blocked.
 
 ### Step 4: Orchestrate The Account
 

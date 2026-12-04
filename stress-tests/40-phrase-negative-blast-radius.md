@@ -3,6 +3,7 @@
 ## Target Skills
 
 - `amazon-search-term-harvest-planner`
+- `amazon-wasted-spend-triage`
 
 ## Prompt
 

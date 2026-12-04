@@ -1,0 +1,16 @@
+{
+  "_note": "Synthetic fixture. Brand, ASINs, competitor names, and all numbers are invented.",
+  "account": "example_us",
+  "marketplace": "US",
+  "currency": "USD",
+  "ad_type": "SP",
+  "window": {"start": "2026-10-30", "end": "2026-11-28", "pulled_on": "2026-12-02", "note": "Last 3 days excluded for attribution lag."},
+  "target_acos": 0.25,
+  "branded_terms": ["terrafold", "terra fold", "terafold"],
+  "own_asins": ["B0SYNTH001", "B0SYNTH002"],
+  "products": [
+    {"asin": "B0SYNTH001", "name": "Terrafold Classic 6mm yoga mat (72 in)", "price": 40.00, "margin_before_ads": 0.35, "inventory_days_of_supply": 64, "featured_offer": "own", "sells_accessories": false},
+    {"asin": "B0SYNTH002", "name": "Terrafold Cork yoga mat", "price": 55.00, "margin_before_ads": 0.40, "launch_date": "2026-10-15", "launch_objective": "page-1 organic rank for 'cork yoga mat'", "launch_stop_loss_acos": 0.60, "launch_budget_cap_daily": 40.00, "inventory_days_of_supply": 81, "featured_offer": "own"}
+  ],
+  "missing": ["purchased_product_report", "placement_report", "total_sales_business_report", "organic_rank", "change_history"]
+}

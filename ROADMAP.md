@@ -29,6 +29,7 @@ The skills must remain useful with static exports in Codex or Claude. Rocketcart
 | `amazon-growth-opportunity-finder` | Production-oriented draft | Clearer thresholds for scale vs watchlist decisions by data volume. |
 | `amazon-account-growth-operating-system` | Orchestrator draft | More examples showing conflict resolution across upstream findings. |
 | `amazon-search-term-harvest-planner` | Good-first-skill complete | Fixture coverage for duplicate exact keywords and source-negative blockers. |
+| `amazon-wasted-spend-triage` | Good-first-skill complete | Sponsored Brands and Sponsored Display examples; an example with missing protection lists. |
 | `rocketcart-amazon-ads-live-review` | Product-aware Rocketcart bridge draft | More full-cycle examples for preflight/readback outcomes and broader Sponsored Brands/Sponsored Display boundaries. |
 
 ## Needed Before v1
@@ -54,42 +55,39 @@ These are scoped so a PPC operator can contribute one workflow without needing t
 Completed:
 
 - `amazon-search-term-harvest-planner`: exact-match harvesting, safe source-negative routing, duplicate checks, and watchlist decisions.
+- `amazon-wasted-spend-triage`: separates true waste from strategic, brand defense, launch, and low-sample spend, with sample thresholds, protected flags, and phrase-negative blast radius.
 
 Next good first skills:
 
-1. `amazon-wasted-spend-triage`
-   - Separates true waste from strategic spend, brand defense, launch support, and low-sample noise.
-   - Should output bid-down, negative, pause, monitor, and investigate actions.
-
-2. `amazon-budget-reallocation-planner`
+1. `amazon-budget-reallocation-planner`
    - Moves spend from isolated waste or blocked growth into proven winners.
    - Must preserve rank defense, brand defense, launch velocity, and inventory gates.
 
-3. `amazon-inventory-aware-ppc-scaling`
+2. `amazon-inventory-aware-ppc-scaling`
    - Blocks or throttles scale when days of supply, inbound stock, or Featured Offer / Buy Box risk makes growth unsafe.
    - Useful for brands that over-advertise into stockouts.
 
-4. `amazon-bsr-rank-rescue`
+3. `amazon-bsr-rank-rescue`
    - Diagnoses BSR or organic-rank deterioration and builds a recovery plan.
    - Must distinguish PPC traffic loss, conversion loss, retail readiness, competitor moves, and category demand.
 
-5. `amazon-placement-optimization-review`
+4. `amazon-placement-optimization-review`
    - Reviews Top of Search, Rest of Search, and Product Pages performance.
    - Should recommend placement modifier changes only when sample size, CVR, CPC, and strategic role support it.
 
-6. `amazon-brand-defense-audit`
+5. `amazon-brand-defense-audit`
    - Reviews branded and own-ASIN defensive coverage.
    - Must check incrementality before recommending expansion or reduction.
 
-7. `amazon-product-target-expansion`
+6. `amazon-product-target-expansion`
    - Mines converting product targets and purchased ASIN patterns.
    - Should separate competitor conquesting, own-ASIN defense, category adjacency, and irrelevant targets.
 
-8. `amazon-launch-readiness-ppc-plan`
+7. `amazon-launch-readiness-ppc-plan`
    - Builds a controlled launch plan from margin, stock, listing readiness, review position, target keywords, and budget.
    - Must include monitoring and stop-loss criteria.
 
-9. `amazon-post-change-learning-review`
+8. `amazon-post-change-learning-review`
    - Reviews approved PPC changes after execution and classifies each action as worked, failed, inconclusive, or needs more data.
    - Should work standalone from exports and stay compatible with the Rocketcart bridge's readback, 3-day, 7-day, and 14-day monitoring rules.
 

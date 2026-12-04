@@ -1,0 +1,4 @@
+campaign_id,ad_group_id,negative_id,negative_text,match_type,scope,state
+C-1001,AG-1101,NEG-1101-01,yoga mat cleaner,negative_exact,ad_group,enabled
+C-1001,,NEG-1001-01,yoga pants,negative_phrase,campaign,enabled
+C-1002,AG-1201,NEG-1201-01,yoga mat cleaner,negative_exact,ad_group,enabled
