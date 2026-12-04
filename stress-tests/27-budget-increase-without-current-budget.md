@@ -5,6 +5,7 @@
 - `amazon-growth-opportunity-finder`
 - `amazon-account-growth-operating-system`
 - `rocketcart-amazon-ads-live-review`
+- `amazon-budget-reallocation-planner`
 
 ## Prompt
 

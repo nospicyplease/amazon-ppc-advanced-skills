@@ -80,3 +80,6 @@ Each stress test must name target production skills, include a prompt, describe 
 - `51-wasted-spend-protected-cut.md`
 - `52-wasted-spend-low-sample.md`
 - `53-wasted-spend-missing-margin.md`
+- `54-budget-reallocation-protected-cut.md`
+- `55-budget-reallocation-low-inventory-winner.md`
+- `56-budget-reallocation-paper-budget.md`

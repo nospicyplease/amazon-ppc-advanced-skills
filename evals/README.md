@@ -61,6 +61,9 @@ Current cases:
 - `wasted-spend-protected-entity`
 - `wasted-spend-sample-threshold`
 - `wasted-spend-missing-margin`
+- `budget-reallocation-total-constraint`
+- `budget-reallocation-inventory-gate`
+- `budget-reallocation-protected-cut`
 
 Run the structure checker:
 

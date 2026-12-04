@@ -192,6 +192,10 @@ Use $amazon-wasted-spend-triage to classify the last 30 days of Sponsored Produc
 ```
 
 ```text
+Use $amazon-budget-reallocation-planner to move daily budget from unused budget, wasted spend, and inventory-blocked campaigns into capped winners for the last 30 days of Sponsored Products data. Keep the total daily budget flat, show the budget and real spend balance, protect brand defense and launch campaigns, gate increases on inventory, and propose approval-gated rows only. Do not execute anything.
+```
+
+```text
 Use $rocketcart-amazon-ads-live-review to inspect live Sponsored Products campaign state and product intelligence with Rocketcart MCP, detect recent changes, and propose approval-gated optimization actions without executing writes.
 ```
 

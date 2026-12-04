@@ -1,0 +1,20 @@
+{
+  "_note": "Synthetic fixture. Brand, ASINs, competitor names, and all numbers are invented.",
+  "account": "example_us",
+  "marketplace": "US",
+  "currency": "USD",
+  "ad_type": "SP",
+  "window": {"start": "2026-10-30", "end": "2026-11-28", "days": 30, "pulled_on": "2026-12-02", "note": "Last 3 days excluded for attribution lag."},
+  "constraint": {"type": "flat", "applies_to": ["sum_of_daily_budgets", "expected_spend"], "current_sum_of_daily_budgets": 535.00, "max_increase": 0.00},
+  "target_acos": 0.25,
+  "branded_terms": ["kestrelware", "kestrel ware"],
+  "own_asins": ["B0SYNTH101", "B0SYNTH102", "B0SYNTH103", "B0SYNTH104"],
+  "products": [
+    {"asin": "B0SYNTH101", "name": "Kestrelware 10-inch cast iron skillet", "price": 45.00, "margin_before_ads": 0.38, "featured_offer": "own", "listing_status": "active"},
+    {"asin": "B0SYNTH102", "name": "Kestrelware 12-inch cast iron skillet", "price": 60.00, "margin_before_ads": 0.40, "featured_offer": "own", "listing_status": "active"},
+    {"asin": "B0SYNTH103", "name": "Kestrelware enameled dutch oven", "price": 90.00, "margin_before_ads": 0.42, "featured_offer": "own", "listing_status": "active", "launch_date": "2026-10-20", "launch_objective": "page-1 organic rank for 'enameled dutch oven'", "launch_stop_loss_acos": 0.70, "launch_budget_cap_daily": 90.00},
+    {"asin": "B0SYNTH104", "name": "Kestrelware chainmail scrubber", "price": 15.00, "margin_before_ads": 0.50, "featured_offer": "own", "listing_status": "active"}
+  ],
+  "budget_pressure_source": "Out-of-budget days and hours exported from the ads console budget insights for the same window.",
+  "missing": ["inventory_B0SYNTH104", "lead_time_B0SYNTH104", "placement_report", "hourly_spend", "total_sales_business_report", "organic_rank", "change_history"]
+}

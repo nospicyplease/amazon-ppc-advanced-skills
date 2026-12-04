@@ -1,0 +1,5 @@
+row_id,action_type,write_readiness,bucket,protected,campaign_id,ad_group_id,entity_text,match_type,clicks,spend,orders,waste_spend,status
+T-01,negative_exact,APPROVAL_REQUIRED,true waste,no,C-2003,AG-2301,skillet handle cover,negative_exact,118,113.30,0,113.30,pending_approval
+T-02,negative_phrase,APPROVAL_REQUIRED,true waste,no,C-2003,AG-2301,cast iron cleaner,negative_phrase,152,145.90,0,145.90,pending_approval
+T-03,negative_exact,APPROVAL_REQUIRED,true waste,no,C-2003,AG-2301,carbon steel wok,negative_exact,137,130.80,0,130.80,pending_approval
+T-04,bid_down,APPROVAL_REQUIRED,strategic,no,C-2007,AG-2701,rivalco skillet,exact,890,1335.00,40,0.00,pending_approval
