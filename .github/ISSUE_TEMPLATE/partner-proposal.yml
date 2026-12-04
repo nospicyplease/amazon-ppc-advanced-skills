@@ -1,0 +1,84 @@
+name: Partner skill or integration proposal
+description: Propose a skill, workflow, or integration from an agency, freelancer, tool or SaaS builder, solution provider, ad partner, or ecommerce team.
+title: "Partner proposal: "
+labels: ["partner", "skill proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for wanting to build with the community. See [PARTNERS.md](https://github.com/nospicyplease/amazon-ppc-advanced-skills/blob/main/PARTNERS.md) for the partner program and ground rules.
+
+        Skills stay vendor-neutral and must work standalone from static exports. Do not include client data, credentials, or referral links in this issue.
+  - type: dropdown
+    id: partner-type
+    attributes:
+      label: Partner type
+      options:
+        - Amazon agency
+        - Freelancer or consultant
+        - Tool or SaaS builder
+        - Amazon solution provider
+        - Ad partner
+        - Ecommerce or Shopify operator
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name for credit
+      description: How you want to be credited if the contribution is accepted (person, agency, or tool name).
+      placeholder: "Example Agency"
+    validations:
+      required: false
+  - type: dropdown
+    id: proposal-kind
+    attributes:
+      label: What are you proposing?
+      options:
+        - New skill
+        - Improvement to an existing skill
+        - Eval case or stress test
+        - Integration with a tool or data source
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: operator-job
+    attributes:
+      label: Operator job
+      description: What decision or workflow does this help a seller or operator with?
+      placeholder: "Separate true wasted spend from brand defense and launch support before cutting bids."
+    validations:
+      required: true
+  - type: textarea
+    id: inputs-outputs
+    attributes:
+      label: Inputs and outputs
+      description: What data goes in, and what should come out?
+      placeholder: "Inputs: search term report, campaign report, margin. Outputs: action rows with readiness status and approval gates."
+    validations:
+      required: true
+  - type: textarea
+    id: standalone
+    attributes:
+      label: Standalone mode
+      description: How does this work from static exports, without your tool or Rocketcart connected?
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety gates
+      description: What should block or downgrade recommendations? Any live write must stay approval-gated with preflight, exact IDs, readback, and monitoring.
+    validations:
+      required: true
+  - type: checkboxes
+    id: interest
+    attributes:
+      label: Partner program
+      options:
+        - label: I am interested in the Rocketcart Partner Program (35% commission, early access, directory listing).
+          required: false
+        - label: I will use synthetic data only and keep skill content vendor-neutral.
+          required: true

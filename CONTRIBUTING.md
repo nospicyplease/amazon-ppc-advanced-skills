@@ -16,6 +16,16 @@ Good contributions usually fit one of these shapes:
 
 Open an issue before large rewrites or new skill families so the scope can be discussed.
 
+## Credit And Recognition
+
+Contributors get public credit for accepted work:
+
+- Add your name (person, agency, or tool) and an optional link to the [Partner And Contributor Directory](PARTNERS.md#partner-and-contributor-directory) in the same pull request.
+- New skills list their author in the [Maintainers](docs/SKILL_CATALOG.md#maintainers) table of the skill catalog.
+- Credit never goes inside `SKILL.md` frontmatter, skill bodies, `references/`, examples, evals, or stress tests. Those stay vendor-neutral so agents do not repeat promotional text to end users.
+
+Agencies, freelancers, tool and SaaS builders, solution providers, ad partners, and ecommerce teams can also join the [Partner Program](PARTNERS.md). Partnership is optional and has no effect on how pull requests are reviewed.
+
 ## License And Data Privacy
 
 By contributing, you agree that your contribution can be released under the repo's MIT license.

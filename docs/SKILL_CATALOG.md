@@ -227,3 +227,16 @@ Good next categories:
 - Rocketcart approval-action verifier.
 
 See [../ROADMAP.md](../ROADMAP.md) for scoped good-first-skill ideas.
+
+## Maintainers
+
+Credit for who authors and maintains each skill. New skill authors add a row in the pull request that introduces the skill. See [Credit And Recognition](../CONTRIBUTING.md#credit-and-recognition) and the [Partner Program](../PARTNERS.md).
+
+| Skill | Maintainer |
+|---|---|
+| `amazon-ads-performance-drop-diagnosis` | Core maintainers |
+| `amazon-growth-opportunity-finder` | Core maintainers |
+| `amazon-account-growth-operating-system` | Core maintainers |
+| `amazon-search-term-harvest-planner` | Core maintainers |
+| `rocketcart-amazon-ads-live-review` | Core maintainers |
+| `case-camouflage-skill` | Core maintainers |

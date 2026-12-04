@@ -21,6 +21,7 @@ AI assistant workflows for Amazon PPC diagnosis, growth planning, search-term ha
 - A set of examples, eval prompts, and stress tests for safe agent behavior.
 - A customization base for operators and agencies who want reusable Amazon growth workflows.
 - A Rocketcart upper-funnel bridge: start with static exports, then graduate to live Amazon Ads + product-intelligence read/preflight/readback workflows through Rocketcart MCP.
+- A community for agencies, freelancers, tool builders, and ecommerce teams who want to ship and get credit for Amazon PPC workflows. See [Partners And Contributors](#partners-and-contributors).
 
 ## What This Repo Is Not
 
@@ -285,6 +286,7 @@ make eval
 - [Data privacy](docs/DATA_PRIVACY.md)
 - [Maintenance and update guide](docs/MAINTENANCE.md)
 - [Contributing](CONTRIBUTING.md)
+- [Partners and contributors](PARTNERS.md)
 - [Roadmap](ROADMAP.md)
 - [Examples](examples)
 - [Evaluation prompts](evals)
@@ -293,6 +295,16 @@ make eval
 ## Contributing
 
 Contributions are welcome from PPC operators, agencies, and AI builders. Start with [CONTRIBUTING.md](CONTRIBUTING.md), copy the reusable template in `templates/amazon-ppc-skill-template/`, add or update an example pack, run `make eval`, and review the relevant eval/stress-test prompts.
+
+## Partners And Contributors
+
+Built for Amazon agencies, freelancers and consultants, tool and SaaS builders, Amazon solution providers, ad partners, and ecommerce or Shopify teams.
+
+- **Contribute and get credit.** Ship a skill, eval case, or stress test and get listed in the [Partner And Contributor Directory](PARTNERS.md#partner-and-contributor-directory) and the [skill catalog](docs/SKILL_CATALOG.md#maintainers). Good starting points are the [roadmap skills](ROADMAP.md#good-first-skill-ideas).
+- **Join the Rocketcart Partner Program.** 35% commission on referred customers, early access to new skills and Rocketcart MCP capabilities, and a directory listing. See [PARTNERS.md](PARTNERS.md).
+- **Propose an integration.** Use the **Partner skill or integration proposal** issue template.
+
+Partnership is optional. Skills stay vendor-neutral, work standalone, and every pull request is reviewed on quality and safety alone.
 
 ## License
 
