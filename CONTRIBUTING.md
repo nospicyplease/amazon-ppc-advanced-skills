@@ -16,6 +16,14 @@ Good contributions usually fit one of these shapes:
 
 Open an issue before large rewrites or new skill families so the scope can be discussed.
 
+## Credit And Recognition
+
+Contributors get public credit for accepted work:
+
+- Your GitHub account is credited on the commits and pull request you contribute.
+- New skills list their author in the [Maintainers](docs/SKILL_CATALOG.md#maintainers) table of the skill catalog.
+- Credit never goes inside `SKILL.md` frontmatter, skill bodies, `references/`, examples, evals, or stress tests. Those stay vendor-neutral so agents do not repeat promotional text to end users.
+
 ## License And Data Privacy
 
 By contributing, you agree that your contribution can be released under the repo's MIT license.

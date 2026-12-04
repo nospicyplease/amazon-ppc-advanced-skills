@@ -294,6 +294,10 @@ make eval
 
 Contributions are welcome from PPC operators, agencies, and AI builders. Start with [CONTRIBUTING.md](CONTRIBUTING.md), copy the reusable template in `templates/amazon-ppc-skill-template/`, add or update an example pack, run `make eval`, and review the relevant eval/stress-test prompts.
 
+## Contributors
+
+Accepted skills, eval cases, and stress tests get public credit. Skill authors are listed in the [Maintainers](docs/SKILL_CATALOG.md#maintainers) table of the skill catalog. See [Credit And Recognition](CONTRIBUTING.md#credit-and-recognition) for how it works, and the [roadmap](ROADMAP.md#good-first-skill-ideas) for good first skills.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
