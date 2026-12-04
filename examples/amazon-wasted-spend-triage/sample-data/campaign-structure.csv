@@ -1,0 +1,10 @@
+campaign_id,campaign_name,campaign_state,targeting_type,daily_budget,ad_group_id,ad_group_name,ad_group_state,advertised_asin,strategic_role,acos_tolerance,tags
+C-1001,SP-CLASSIC-AUTO,enabled,auto,50.00,AG-1101,auto-classic,enabled,B0SYNTH001,discovery_source,,
+C-1002,SP-CLASSIC-BROAD,enabled,manual,60.00,AG-1201,broad-generic,enabled,B0SYNTH001,,,
+C-1003,SP-CLASSIC-EXACT,enabled,manual,80.00,AG-1301,exact-generic,enabled,B0SYNTH001,,,
+C-1004,SP-BRAND-DEFENSE,enabled,manual,30.00,AG-1401,brand-kw,enabled,B0SYNTH001,brand_defense,,brand
+C-1004,SP-BRAND-DEFENSE,enabled,manual,30.00,AG-1402,own-asin-pt,enabled,B0SYNTH001,brand_defense,,brand
+C-1005,SP-CORK-LAUNCH,enabled,manual,40.00,AG-1501,launch-kw,enabled,B0SYNTH002,launch,,launch
+C-1006,SP-CONQUEST,enabled,manual,40.00,AG-1601,competitor-asin-pt,enabled,B0SYNTH001,conquest,0.60,
+C-1006,SP-CONQUEST,enabled,manual,40.00,AG-1602,competitor-brand-kw,enabled,B0SYNTH001,conquest,0.60,
+C-1007,SP-CLASSIC-PT,enabled,manual,30.00,AG-1701,category-pt,enabled,B0SYNTH001,,,

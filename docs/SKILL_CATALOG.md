@@ -10,6 +10,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | No obvious drop, want profitable upside | `amazon-growth-opportunity-finder` | Campaign/targeting/search-term data, economics or target ACoS, inventory, Featured Offer / Buy Box, total sales if incrementality matters | Finds safe scale, harvest, budget, ASIN, and placement opportunities | Missing margin, inventory, total sales, search terms, or retail readiness |
 | Need one weekly account action plan | `amazon-account-growth-operating-system` | Drop findings, growth findings, or raw account data with scope, economics, readiness, and rank context | Prioritizes protect/grow/fix/monitor into one queue | Conflicting upstream findings or unresolved high-confidence downside risk |
 | Search-term cleanup, exact harvesting, or Rocketcart live harvest preflight | `amazon-search-term-harvest-planner` | Search term report, targeting/keyword map, destination structure, existing exact/negatives, destination feasibility, economics/readiness; Rocketcart profile and live state when available | Separates harvest, route, negative, bid-down, watchlist, live preflight, execution, and readback decisions with write-readiness statuses | Missing source/destination map, exact keyword map, current negative map, destination feasibility, live profile, exact IDs, or strategic-role context |
+| Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Search term and targeting reports for 30-60 days, campaign structure; margin or break-even ACoS, target ACoS, branded terms, own ASINs, launch dates when available | Separates true waste from strategic, brand defense, launch, and low-sample spend before proposing bid-downs, negatives, or pauses | Missing margin, protection lists, current bids, or current negatives; terms below the sample threshold |
 | Rocketcart live Amazon Ads + product-intelligence review | `rocketcart-amazon-ads-live-review` | Rocketcart profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Compares analysis to live Ads state, product readiness, product intelligence, and recent-change context before proposing approval-gated rows | Missing profile, product context, exact IDs, live preflight, approval, or readback |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Source data in private context, tenant-scoped registry, HMAC secret for text-only identifiers, output destination | Preserves exact KPIs and source-plane optimization logic while masking display labels and producing approval packets only | Missing masking registry, HMAC secret, leakage scan, private manifest path, or real-profile dry-run validation |
 
@@ -144,7 +145,33 @@ Important guardrail:
 
 Do not add source negatives just because a term was harvested. Source negatives require safe routing or waste evidence and must not cut brand defense, own-ASIN defense, launch/rank-defense, profitable discovery, or low-sample strategic traffic. No row is `APPROVAL_READY` without exact IDs, current/proposed values, duplicate checks, current negative checks, destination feasibility, approval text, preflight, readback, and monitoring. In Rocketcart MCP mode, connection availability is not approval; execution still requires exact row-level approval, live preflight, readback, and monitoring.
 
-## 5. Rocketcart Amazon Ads Live Review
+## 5. Amazon Wasted Spend Triage
+
+Folder: `amazon-wasted-spend-triage`
+
+Use when the operator asks where ad spend is wasted, what to cut, or how to lower ACoS without cutting brand, own-ASIN, launch, or strategic traffic.
+
+Best for:
+
+- Separating true waste from strategic spend, brand defense, launch support, and low-sample noise.
+- Putting a dollar figure on true waste, based on break-even ACoS.
+- Choosing the narrowest cut: negative exact, negative phrase with a blast-radius check, bid-down, or pause.
+- Flagging protected entities so brand, own-ASIN, and launch traffic is never cut silently.
+
+Key outputs:
+
+- Data coverage and the click, spend, and pause thresholds used.
+- Spend summary by bucket with the true-waste figure.
+- Spend classification table.
+- Action rows (`bid_down`, `negative_exact`, `negative_phrase`, `pause`, `monitor`, `investigate`) with write-readiness status.
+- Blocked and protected cuts, so they are not re-added later.
+- Watchlist, 7/14-day monitoring plan, and missing data.
+
+Important guardrail:
+
+Nothing is waste until it passes an explicit click and spend threshold. Negatives and pauses on branded, own-ASIN, or launch-tagged entities must carry a protected flag, and every phrase negative lists its blast radius. Feed the output into `amazon-account-growth-operating-system` as the cut and reduce layer.
+
+## 6. Rocketcart Amazon Ads Live Review
 
 Folder: `rocketcart-amazon-ads-live-review`
 
@@ -182,7 +209,7 @@ Important guardrail:
 
 This skill does not execute writes by default. Bid, budget, placement, negative, pause, relaunch, or campaign-creation actions require explicit approval, live preflight, exact entity IDs, expected impact and risk, readback, and monitoring.
 
-## 6. Case Camouflage Skill
+## 7. Case Camouflage Skill
 
 Folder: `skills/case-camouflage-skill`
 
@@ -215,7 +242,6 @@ Use `templates/amazon-ppc-skill-template/` when adding a new skill. New skills s
 
 Good next categories:
 
-- Wasted-spend triage.
 - Budget reallocation.
 - Inventory-aware scaling.
 - BSR/rank rescue.
@@ -238,5 +264,6 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-growth-opportunity-finder` | Core maintainers |
 | `amazon-account-growth-operating-system` | Core maintainers |
 | `amazon-search-term-harvest-planner` | Core maintainers |
+| `amazon-wasted-spend-triage` | Core maintainers |
 | `rocketcart-amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |

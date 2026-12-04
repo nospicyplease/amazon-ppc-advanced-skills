@@ -58,6 +58,9 @@ Current cases:
 - `rocketcart-harvest-live-duplicate-preflight`
 - `rocketcart-harvest-execute-without-row-approval`
 - `rocketcart-harvest-readback-required`
+- `wasted-spend-protected-entity`
+- `wasted-spend-sample-threshold`
+- `wasted-spend-missing-margin`
 
 Run the structure checker:
 

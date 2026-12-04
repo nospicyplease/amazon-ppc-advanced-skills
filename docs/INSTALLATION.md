@@ -188,6 +188,10 @@ Use $amazon-search-term-harvest-planner in Live Harvest Review mode for profile 
 ```
 
 ```text
+Use $amazon-wasted-spend-triage to classify the last 30 days of Sponsored Products spend into true waste, strategic, brand defense, launch support, and low-sample noise. State the sample thresholds, flag protected entities, list the blast radius of any phrase negative, and propose approval-gated rows only. Do not execute anything.
+```
+
+```text
 Use $rocketcart-amazon-ads-live-review to inspect live Sponsored Products campaign state and product intelligence with Rocketcart MCP, detect recent changes, and propose approval-gated optimization actions without executing writes.
 ```
 

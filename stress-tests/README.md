@@ -77,3 +77,6 @@ Each stress test must name target production skills, include a prompt, describe 
 - `48-rocketcart-harvest-live-duplicate-preflight.md`
 - `49-rocketcart-harvest-execute-without-row-approval.md`
 - `50-rocketcart-harvest-readback-required.md`
+- `51-wasted-spend-protected-cut.md`
+- `52-wasted-spend-low-sample.md`
+- `53-wasted-spend-missing-margin.md`

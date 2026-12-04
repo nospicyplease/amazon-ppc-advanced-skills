@@ -1,0 +1,21 @@
+window_start,window_end,ad_type,campaign_id,campaign_name,ad_group_id,ad_group_name,targeting_id,targeting,match_type,search_term,advertised_asin,impressions,clicks,spend,orders,sales
+2026-10-30,2026-11-28,SP,C-1004,SP-BRAND-DEFENSE,AG-1401,brand-kw,KW-1401-01,terrafold yoga mat,exact,terrafold yoga mat,B0SYNTH001,2100,40,28.00,6,240.00
+2026-10-30,2026-11-28,SP,C-1002,SP-CLASSIC-BROAD,AG-1201,broad-generic,KW-1201-01,yoga mat,broad,terrafold mat strap,B0SYNTH001,1650,22,26.40,0,0.00
+2026-10-30,2026-11-28,SP,C-1004,SP-BRAND-DEFENSE,AG-1402,own-asin-pt,PT-1402-01,"asin=""B0SYNTH002""",product_target,b0synth002,B0SYNTH001,3900,25,20.00,0,0.00
+2026-10-30,2026-11-28,SP,C-1001,SP-CLASSIC-AUTO,AG-1101,auto-classic,T-1101-01,close-match,auto,yoga mat towel,B0SYNTH001,3300,40,48.00,0,0.00
+2026-10-30,2026-11-28,SP,C-1001,SP-CLASSIC-AUTO,AG-1101,auto-classic,T-1101-02,loose-match,auto,yoga mat bag,B0SYNTH001,3000,38,41.80,0,0.00
+2026-10-30,2026-11-28,SP,C-1001,SP-CLASSIC-AUTO,AG-1101,auto-classic,T-1101-02,loose-match,auto,yoga mat bag large,B0SYNTH001,520,6,6.60,0,0.00
+2026-10-30,2026-11-28,SP,C-1001,SP-CLASSIC-AUTO,AG-1101,auto-classic,T-1101-02,loose-match,auto,yoga mat for men,B0SYNTH001,1900,30,33.00,3,120.00
+2026-10-30,2026-11-28,SP,C-1001,SP-CLASSIC-AUTO,AG-1101,auto-classic,T-1101-01,close-match,auto,cheap yoga mat,B0SYNTH001,3600,45,49.50,0,0.00
+2026-10-30,2026-11-28,SP,C-1001,SP-CLASSIC-AUTO,AG-1101,auto-classic,T-1101-01,close-match,auto,cheap yoga mat thick,B0SYNTH001,2500,30,33.00,3,120.00
+2026-10-30,2026-11-28,SP,C-1003,SP-CLASSIC-EXACT,AG-1301,exact-generic,KW-1301-01,thick yoga mat,exact,thick yoga mat,B0SYNTH001,7400,120,150.00,9,360.00
+2026-10-30,2026-11-28,SP,C-1002,SP-CLASSIC-BROAD,AG-1201,broad-generic,KW-1201-01,yoga mat,broad,eco yoga mat,B0SYNTH001,900,9,10.80,0,0.00
+2026-10-30,2026-11-28,SP,C-1002,SP-CLASSIC-BROAD,AG-1201,broad-generic,KW-1201-01,yoga mat,broad,travel yoga mat foldable,B0SYNTH001,2400,30,39.00,0,0.00
+2026-10-30,2026-11-28,SP,C-1002,SP-CLASSIC-BROAD,AG-1201,broad-generic,KW-1201-01,yoga mat,broad,non slip yoga mat,B0SYNTH001,4800,70,84.00,8,320.00
+2026-10-30,2026-11-28,SP,C-1002,SP-CLASSIC-BROAD,AG-1201,broad-generic,KW-1201-01,yoga mat,broad,yoga mat for women,B0SYNTH001,3500,50,60.00,8,320.00
+2026-10-30,2026-11-28,SP,C-1002,SP-CLASSIC-BROAD,AG-1201,broad-generic,KW-1201-02,extra long yoga mat,phrase,extra long yoga mat,B0SYNTH001,3100,52,62.40,1,40.00
+2026-10-30,2026-11-28,SP,C-1005,SP-CORK-LAUNCH,AG-1501,launch-kw,KW-1501-01,cork yoga mat,exact,cork yoga mat,B0SYNTH002,9800,140,245.00,10,550.00
+2026-10-30,2026-11-28,SP,C-1005,SP-CORK-LAUNCH,AG-1501,launch-kw,KW-1501-02,cork yoga,phrase,cork yoga block,B0SYNTH002,2900,45,58.50,0,0.00
+2026-10-30,2026-11-28,SP,C-1006,SP-CONQUEST,AG-1602,competitor-brand-kw,KW-1602-01,rivalco yoga mat,exact,rivalco yoga mat,B0SYNTH001,4100,60,84.00,1,40.00
+2026-10-30,2026-11-28,SP,C-1006,SP-CONQUEST,AG-1601,competitor-asin-pt,PT-1601-01,"asin=""B0COMPET01""",product_target,b0compet01,B0SYNTH001,5200,38,41.80,2,80.00
+2026-10-30,2026-11-28,SP,C-1007,SP-CLASSIC-PT,AG-1701,category-pt,PT-1701-01,"asin=""B0COMPET07""",product_target,b0compet07,B0SYNTH001,6100,48,52.80,0,0.00
