@@ -20,7 +20,6 @@ check-docs:
 	@test -f CONTRIBUTING.md
 	@test -f CODE_OF_CONDUCT.md
 	@test -f SECURITY.md
-	@test -f PARTNERS.md
 	@test -f ROADMAP.md
 	@test -f docs/INSTALLATION.md
 	@test -f docs/SKILL_CATALOG.md

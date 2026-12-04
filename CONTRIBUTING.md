@@ -20,11 +20,9 @@ Open an issue before large rewrites or new skill families so the scope can be di
 
 Contributors get public credit for accepted work:
 
-- Add your name (person, agency, or tool) and an optional link to the [Partner And Contributor Directory](PARTNERS.md#partner-and-contributor-directory) in the same pull request.
+- Your GitHub account is credited on the commits and pull request you contribute.
 - New skills list their author in the [Maintainers](docs/SKILL_CATALOG.md#maintainers) table of the skill catalog.
 - Credit never goes inside `SKILL.md` frontmatter, skill bodies, `references/`, examples, evals, or stress tests. Those stay vendor-neutral so agents do not repeat promotional text to end users.
-
-Agencies, freelancers and consultants, tool and SaaS builders, Amazon solution providers, ad partners, ecommerce and Shopify teams, shipping and logistics providers, cross-border ecommerce partners, multichannel sellers, creative studios, ecommerce finance, aggregators, and educators can also join the [Partner Program](PARTNERS.md). Partnership is optional and has no effect on how pull requests are reviewed.
 
 ## License And Data Privacy
 

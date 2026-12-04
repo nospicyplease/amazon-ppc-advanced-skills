@@ -230,7 +230,7 @@ See [../ROADMAP.md](../ROADMAP.md) for scoped good-first-skill ideas.
 
 ## Maintainers
 
-Credit for who authors and maintains each skill. New skill authors add a row in the pull request that introduces the skill. See [Credit And Recognition](../CONTRIBUTING.md#credit-and-recognition) and the [Partner Program](../PARTNERS.md).
+Credit for who authors and maintains each skill. New skill authors add a row in the pull request that introduces the skill. See [Credit And Recognition](../CONTRIBUTING.md#credit-and-recognition).
 
 | Skill | Maintainer |
 |---|---|
