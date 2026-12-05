@@ -17,7 +17,8 @@ Detailed thresholds, formulas, and decision order for `amazon-wasted-spend-triag
 
 An entity must pass the threshold before it can be `true waste`.
 
-1. Click gate: `min_clicks = max(20, ceil(2 / baseline_CVR))`. With a 10% CVR this is 20 clicks. With a 5.4% CVR it is 37 clicks. With a 4% CVR it is 50 clicks. The reasoning: at the expected conversion rate, the entity should have produced about two orders by now, so zero orders is a signal and not luck.
+1. Click gate: `min_clicks = max(20, ceil(3 / baseline_CVR))`. With a 10% CVR this is 30 clicks. With a 5.4% CVR it is 56 clicks. With a 4% CVR it is 75 clicks. The reasoning: at the expected conversion rate, the entity should have produced about three orders by now. The chance of zero orders by luck is then about 5% (it is about 14% at two expected orders), so zero orders is a signal and not luck.
+   - Clearly irrelevant terms may use `max(20, ceil(2 / baseline_CVR))` (20, 37, and 50 clicks at the CVRs above), because the product mismatch is evidence on its own. Irrelevant means the shopper asked for a different product: an accessory the brand does not sell, a wrong size (`extra long yoga mat` when the product is a standard 72 in mat), or a wrong material. Branded, competitor, own-ASIN, and merely broad or price-led terms (`cheap ...`) use the full gate. State which gate each row used.
 2. Spend gate (zero-order entities): `spend >= 1.5 x target_CPA`. Both gates must pass. A term with 14 clicks and spend above the gate is still `low-sample noise`.
 3. Above-break-even entities with orders: need `orders >= 3`, or `clicks >= min_clicks` and `ACoS > break-even ACoS`. One large order or one expensive order does not qualify.
 4. Irrelevant query family: when every term covered by a proposed negative phrase is irrelevant, the family can pass the gates in aggregate (sum of clicks and spend), even if one variant alone is below them. This applies only to `negative_phrase` rows.
@@ -32,7 +33,7 @@ Apply in order. The first match sets the bucket.
 1. Ad type blended or unknown: stop. Mark `NEEDS_DATA` until SP, SB, and SD are separated.
 2. Branded term, own-brand target, or own-ASIN target: `brand defense`.
 3. Launch-tagged campaign, or advertised ASIN inside its launch window (default 90 days from launch date unless the user says otherwise): `launch support`.
-4. Campaign with a declared strategic role (conquest, category defense, deliberate discovery) and a stated ACoS tolerance: `strategic`. A role with no stated tolerance is `strategic` with an `investigate` row asking for the tolerance.
+4. Campaign with a declared strategic role (conquest, category defense, deliberate discovery) and a stated ACoS tolerance: `strategic`. A role with no stated tolerance is `strategic` with an `investigate` row asking for the tolerance. A harvest or discovery-source label (for example `discovery_source` on an auto campaign) is not a strategic role by itself: clearly irrelevant terms in it can still be `true waste`.
 5. Fails the sample threshold: `low-sample noise`.
 6. Passes the threshold and any of:
    - irrelevant to the advertised product (wrong product type, accessory the brand does not sell, wrong audience), or
@@ -62,12 +63,13 @@ Do not pause a search term; search terms are controlled with negatives. Do not p
 
 ```text
 step_ratio   = target_ACoS / actual_ACoS          (use break-even ACoS if no target)
-step_ratio   = max(step_ratio, 0.70)              (never cut more than 30% in one step)
+step_ratio   = max(step_ratio, 0.70)              (10+ orders: never cut more than 30% in one step)
+step_ratio   = max(step_ratio, 0.85)              (under 10 orders: never more than 15%)
 proposed_bid = round_down(current_bid x step_ratio, 0.01)
 proposed_bid = max(proposed_bid, marketplace minimum bid)
 ```
 
-For zero-order bid-downs, use a fixed 30% step. Show the current bid, the step ratio, and the proposed bid in the row. If the current bid is missing, the row is `NEEDS_DATA`.
+For zero-order bid-downs, use a fixed 15% step. Show the current bid, the step ratio, and the proposed bid in the row. If the current bid is missing, the row is `NEEDS_DATA`.
 
 Placement modifiers and bidding strategy also raise effective CPC. If the targeting report shows CPC above the bid, note that the bid may not be the main lever and add an `investigate` row for placement or bidding strategy.
 

@@ -10,13 +10,13 @@ A good answer should include:
    - Protect urgent downside before scale.
 
 3. **Protect List**
-   - Include the high-revenue ASIN, lost Top of Search traffic, BSR risk, and budget/coupon context.
+   - Include `SP-DE-ORG-01-EXACT`, its revenue and BSR decline, and the budget cut and coupon expiry context.
 
 4. **Growth List**
-   - Include budget-capped winners and harvestable terms only when evidence thresholds and readiness gates are met.
+   - Include budget-capped winners only when evidence thresholds and readiness gates are met.
 
 5. **Fix Before Scaling List**
-   - Block aggressive scale for ASINs with low days of supply or missing margin.
+   - Block aggressive scale for ASINs with low days of supply.
 
 6. **Budget Reallocation Plan**
    - Avoid exact amounts unless current budgets and risk tolerance support them.
@@ -32,4 +32,4 @@ A good answer should include:
    - Flag budget increases, major bid changes, negatives, or structural changes.
 
 10. **Missing Data And Confidence Notes**
-    - Name missing competitor, organic-rank, margin, and purchased-product data.
+    - Name missing competitor price movement and full bid history, and note that only upstream findings were supplied.

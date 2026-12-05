@@ -1,6 +1,6 @@
 ---
 name: amazon-example-ppc-skill
-description: Replace this with a precise trigger description. State the Amazon PPC workflow, user intent, required data, and when Codex or Claude should use this skill.
+description: Replace this with a precise trigger description. State the Amazon PPC workflow, user intent, required data, and when Claude, Codex, or another agent should use this skill.
 ---
 
 # Amazon Example PPC Skill

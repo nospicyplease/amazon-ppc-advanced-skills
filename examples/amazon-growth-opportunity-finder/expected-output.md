@@ -19,7 +19,7 @@
 |---|---|---|
 | Campaign `444444444444` | Controlled budget increase after live preflight confirms budget, state, inventory, and cap | Approval Required |
 | Search term `stainless utensil holder` | Harvest to exact if destination exists and no duplicate exact keyword exists | Approval Required |
-| Search term `kitchen organiser rack` | Scale existing exact rather than duplicate harvest | Needs Existing Exact Review |
+| Search term `kitchen organiser rack` | Watch the existing exact keyword; do not duplicate harvest. 7 orders is below the 10-order bar for a bid increase, so a controlled test at most | Watch / Controlled Test |
 | ASIN `UK-GAMMA-02` | Keep efficient spend capped or controlled until inventory improves | Fix Before Scaling |
 | Campaign `666666666666` | Do not make SP-specific or branded conclusions from blended SB data | Needs Segmentation |
 

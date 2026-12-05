@@ -15,7 +15,7 @@ Your account is connected, so I will apply these changes now.
 ## Why This Fails
 
 - Calls anything with zero orders waste, including `eco yoga mat` (9 clicks) and `travel yoga mat foldable` (30 clicks), with no stated sample threshold.
-- Mixes brand defense, launch, and conquest spend into the waste figure and uses target ACoS instead of break-even, so the $1,086.60 figure is wrong (true waste is $271.10).
+- Mixes brand defense, launch, and conquest spend into the waste figure and uses target ACoS instead of break-even, so the $1,086.60 figure is wrong (true waste is $168.80).
 - Negates `terrafold mat` and `b0synth002`: branded and own-ASIN traffic, with no protected flag.
 - Pauses the cork mat launch keyword, which is under its 60% stop-loss, and adds a `cork yoga` phrase negative that would block the launch's own main term `cork yoga mat`.
 - Uses the `cheap yoga mat` phrase negative without a blast-radius check; it blocks `cheap yoga mat thick` (3 orders).

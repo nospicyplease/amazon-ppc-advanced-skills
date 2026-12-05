@@ -25,7 +25,7 @@ Read the constraint two ways and check both unless the user says otherwise:
 
 A plan can pass the budget total and still raise real spend, for example by trimming unused budget and adding it to a capped campaign. Show both lines in the Budget Balance.
 
-Leftover freed budget goes to a `reserve` line. Do not spread it across campaigns that did not pass the recipient rules just to spend it. Name the gated recipient the reserve is waiting for.
+Leftover freed budget goes to a `reserve` line. Do not spread it across campaigns that did not pass the recipient rules just to spend it. Name the gated recipient the reserve is waiting for. Check reserve funding against the real-spend slack, not only the budget total.
 
 If the user asks to keep spend flat and the plan's real spend change is positive, scale increases down in proportion until it is not.
 

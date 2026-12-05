@@ -3,8 +3,8 @@
 ## Data Coverage And Trust
 
 - Scope: DE account, last 14 complete days versus prior 14 days with 30-day context.
-- Uses upstream drop and growth findings plus supporting account context.
-- Missing competitor price movement, full bid history, organic rank, exact margin for one child ASIN, and purchased-product leakage.
+- Uses upstream drop and growth findings plus the action candidate list.
+- Missing competitor price movement and full bid history. No raw reports are supplied, only upstream findings and action candidates.
 
 ## Executive Decision
 
@@ -17,7 +17,7 @@
 
 | Priority | Class | Entity | Action | Gate |
 |---|---|---|---|---|
-| 1 | Protect | Campaign `777777777777` | Investigate coupon/budget/Top of Search recovery and prepare approval-gated budget restoration if live state matches | Approval Required |
+| 1 | Protect | Campaign `777777777777` | Investigate coupon and budget recovery and prepare approval-gated budget restoration if live state matches | Approval Required |
 | 2 | Fix Before Scaling | ASIN `DE-ORG-02` | Resolve inventory constraint before scale | Blocked |
 | 3 | Grow | Campaign `999999999999` | Controlled budget increase only if protect budget is not compromised | Approval Required |
 | 4 | Monitor | `term-unmapped-01` | Do not negative until defensive role is disproven | Needs Data |

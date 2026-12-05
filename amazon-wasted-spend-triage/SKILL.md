@@ -43,7 +43,7 @@ Entities that pass the threshold and stay at or below break-even ACoS are listed
 
 Never classify an entity as `true waste` until it passes both gates. Use the user's thresholds when given; otherwise:
 
-- Click gate: `clicks >= max(20, ceil(2 / baseline_CVR))`, where baseline CVR is the advertised ASIN's conversion rate across all campaigns of the same ad type, else the account's.
+- Click gate: `clicks >= max(20, ceil(3 / baseline_CVR))`, where baseline CVR is the advertised ASIN's conversion rate across all campaigns of the same ad type, else the account's. Clearly irrelevant terms (a different product the brand does not sell) may use `max(20, ceil(2 / baseline_CVR))`; branded, competitor, own-ASIN, and unclear terms may not.
 - Spend gate for zero-order entities: `spend >= 1.5 x target_CPA`, where `target_CPA = price x target_ACoS`.
 - Above-break-even entities with orders also need `orders >= 3` or the click gate, so one expensive order does not trigger a cut.
 

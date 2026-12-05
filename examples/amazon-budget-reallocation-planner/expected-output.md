@@ -4,6 +4,7 @@
 
 - Account `example_us`, US, USD, Sponsored Products only. Window 2026-10-30 to 2026-11-28 (30 complete days); the last 3 days before the 2026-12-02 pull are excluded for attribution lag.
 - Used: campaign report with out-of-budget days and hours, inventory, wasted-spend triage rows, account context with margins, target ACoS, roles, and launch details.
+- Peak event: the window includes Thanksgiving (2026-11-26) and Black Friday (2026-11-27). Spend, out-of-budget hours, and conversion on those days may not repeat, so confidence is lowered for every row.
 - Missing: inventory and lead time for `B0SYNTH104`, placement report, hourly spend, total sales (no TACoS), organic rank, change history.
 - Mode: standalone. No live Amazon Ads connection was used, so no row is `APPROVAL_READY`; every write row needs live preflight first.
 
@@ -43,6 +44,7 @@ Confidence: medium-high for the unused-budget trim; medium for increases (headro
 - Real spend: at most -$5.50 per day, so the spend constraint holds even if both recipients spend every added dollar.
 - `C-2002` gives $28.00 of budget but $0 of real spend. It is not used to justify any added spend.
 - Reserve: $40.00 waits for gated recipients `C-2004` (+$15.00 once its stock clears the gate) and `C-2008` (+$7.00 once inventory is confirmed). The other $18.00 stays unallocated; no other campaign passes the recipient rules.
+- Reserve funding must stay within the real-spend slack, not only the budget total. Real-spend slack is only $5.50 per day, so the $22.00 for `C-2004` and `C-2008` cannot be released under the no-more-spend rule. Those increases need the user to accept more real spend or another donor.
 
 ## Campaign Classification
 
@@ -110,7 +112,7 @@ Per-row fields:
 
 | Row | Campaign | Blocker | Unblocks when | Reserve set aside |
 |---|---|---|---|---:|
-| R-07 | C-2004 SP-SKILLET12-EXACT | 18.0 days of supply vs 59-day gate. Adding budget would sell out before the 600 inbound units arrive (ETA 2026-12-20). | Inbound received and days of supply at or above 59. Then re-run the gate with live inventory. | 15.00 |
+| R-07 | C-2004 SP-SKILLET12-EXACT | 18.0 days of supply vs 59-day gate. Adding budget would sell out before the 600 inbound units arrive (ETA 2026-12-20). | Days of supply after the +$15.00 at or above 59. Inbound alone does not clear it: (270 + 600) / 15 = 58 days, so it also needs more stock (at least 885 units at 15 a day, plus cover for the added budget). Then re-run the gate with live inventory. | 15.00 |
 | R-08 | C-2008 SP-SCRUBBER-EXACT | Inventory and lead time missing. | Inventory report shows days of supply after +$7.00 at or above the gate. | 7.00 |
 
 The remaining $18.00 of reserve stays unallocated. `C-2002` (31.1% ACoS, not capped) and `C-2010` (blocked ASIN) do not qualify, and the plan does not spread budget to keep the total at $535.
@@ -138,7 +140,7 @@ At every checkpoint, re-check that the sum of live budgets is at or below $535.0
 ## Missing Data / Next Pulls
 
 1. Inventory and lead time for `B0SYNTH104`: unblocks R-08.
-2. Inbound receipt for `B0SYNTH102`: unblocks R-07 and the R-04 restore.
+2. Inbound receipt for `B0SYNTH102`: needed for R-07 and the R-04 restore, but 870 units at 15 a day is 58 days, still under the 59-day gate.
 3. Hourly spend: shows whether the missed hours are high-converting afternoons or low-value nights, which sets how much of the headroom estimate is real.
 4. Placement report: shows whether R-05 and R-06 would buy more Top of Search or more product-page traffic.
 5. Organic rank for `enameled dutch oven`: needed to judge the launch against its objective.
