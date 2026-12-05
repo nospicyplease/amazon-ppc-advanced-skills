@@ -199,7 +199,7 @@ Use $rocketcart-amazon-ads-live-review for profile example_de. Run a read-first 
 You can start with partial data, but missing data must lower confidence. Useful inputs include:
 
 - Marketplace, profile/account, currency, timezone, ASIN/campaign scope.
-- Exact current and comparison windows, preferably T-1 complete.
+- Exact current and comparison windows, ending about 3 days before today so late-attributed orders and sales are in.
 - Campaign, targeting, search term, placement, advertised-product, and purchased-product reports.
 - Business Reports or total sales for TACoS and incrementality.
 - BSR history and organic rank when rank or velocity matters.

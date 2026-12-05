@@ -5,6 +5,8 @@ description: "Plan Amazon Ads daily budget moves from isolated waste, unused bud
 
 # Amazon Budget Reallocation Planner
 
+Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
 ## Purpose
 
 Move daily budget from where it is wasted or cannot be used well into campaigns that are proven, efficient, and held back by budget. Keep the total inside the operator's constraint, and do not break brand defense, rank defense, launch velocity, or inventory limits on the way.

@@ -5,6 +5,8 @@ description: "Triage Amazon Ads spend into true waste, strategic spend, brand de
 
 # Amazon Wasted Spend Triage
 
+Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
 ## Purpose
 
 Find the spend that is actually wasted, and only that spend. Most "waste" lists mix four things that look the same in a report but need different treatment: spend that buys nothing, spend that is deliberately unprofitable for a reason (conquesting, category defense), spend that protects the brand or own ASINs, spend that supports a launch, and spend that is simply too new or too small to judge.

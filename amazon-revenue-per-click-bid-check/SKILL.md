@@ -5,6 +5,8 @@ description: "Check Amazon Ads keyword and product-target bids against what each
 
 # Amazon Revenue Per Click Bid Check
 
+Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
 ## Purpose
 
 Find bids that do not match what a click is worth.

@@ -5,7 +5,7 @@ This is a synthetic golden example. Exact wording can vary, but a strong answer 
 ## Data Coverage And Trust
 
 - Scope: US Sponsored Products for `PARENT-ALPHA`, May 1-14, 2026 versus April 17-30, 2026.
-- Data is T-1 complete and includes campaign, Business Report, BSR, current inventory, target ACoS, and change notes.
+- Data is settled (the window ends at T-4, after attribution lag) and includes campaign, Business Report, BSR, current inventory, target ACoS, and change notes.
 - Missing competitor movement, full bid history, purchased-product report, and daily inventory history lower root-cause confidence.
 
 ## Executive Verdict

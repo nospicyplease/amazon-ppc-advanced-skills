@@ -67,6 +67,8 @@ Current cases:
 - `rpc-bid-low-sample`
 - `rpc-bid-launch-stop-loss`
 - `rpc-bid-price-change`
+- `drop-window-attribution-lag`
+- `growth-invented-forecast`
 
 Run the structure checker:
 

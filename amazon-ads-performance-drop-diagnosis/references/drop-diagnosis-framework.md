@@ -35,11 +35,14 @@ Use these windows unless the user specifies another structure:
 
 Compare per-day metrics when windows have different lengths. For very low-volume products, prefer L14/L30/L60 over L7 and state that confidence is limited by sample size.
 
-For repeatable drop analysis, prefer the following T-1 anchored windows:
+For repeatable drop analysis, prefer the following settled, T-3 anchored windows:
 
-- Freshness check: latest trusted reporting date.
-- Drop window: T-7 through T-1.
-- Baseline window: T-14 through T-8.
+- Freshness check: latest trusted reporting date (T-1).
+- Drop window: T-9 through T-3.
+- Baseline window: T-16 through T-10.
+- Provisional tail: T-2 and T-1, shown separately, never used to size the drop.
+
+Why T-3: ad-attributed orders and sales are credited to the click date and keep arriving for several days (Sponsored Products uses a 7-day attribution window for sellers; Sponsored Brands and Display use 14 days). The newest days are always under-counted until they settle. A T-7..T-1 versus T-14..T-8 comparison therefore shows a drop in orders, sales, ACoS, and ROAS even when nothing changed. Clicks, impressions, and spend do not lag in the same way, so a real traffic break can still be read from the provisional days.
 - Control-change audit: 14-30 days before the latest trusted reporting date, with special attention to changes before or during the drop window.
 - Retail, rank, and competitor context: 30-90 days when dated history exists, plus current snapshots for offer and listing checks.
 
@@ -87,7 +90,7 @@ Use trusted current data APIs and canonical optimization endpoints when availabl
 
 | Analysis point | Preferred data | Period |
 |---|---|---|
-| Freshness and trust | Data status and reporting freshness | Latest trusted reporting date, usually T-1 |
+| Freshness and trust | Data status and reporting freshness | Latest trusted reporting date, usually T-1; settled-data anchor T-3 |
 | Account KPI drop | Account/profile KPI comparison and ad-type facts | Baseline vs drop |
 | SP/SB/SD split | Campaign/profile facts by ad type | Baseline vs drop |
 | ASIN contribution | Product-level advertised-ASIN and purchased-ASIN performance | Baseline vs drop |

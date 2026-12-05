@@ -32,6 +32,6 @@
 
 ## Assumptions
 
-- Same-day reporting is not used; windows are T-1 complete.
+- Same-day reporting is not used. Data was pulled May 18, so the current window ends at T-4 and its orders and sales have settled.
 - BSR category did not change.
 - No known suppression, stockout, or Featured Offer / Buy Box loss was reported.

@@ -5,6 +5,8 @@ description: Analyze Amazon product, sales, Amazon Ads, retail-readiness, and Be
 
 # Amazon Growth Opportunity Finder
 
+Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
 ## Purpose
 
 Act as an Amazon growth opportunity analyst for brand owners, agencies, and marketplace growth managers. Find the highest-value growth opportunities by combining:
@@ -16,7 +18,7 @@ Do more than report metrics. Explain what to do next: scale, optimize, harvest, 
 
 ## Operating Principles
 
-- Use the freshest trusted data available and state the exact date ranges. Use T-1 for monitoring and anomaly detection; use 7, 14, or 30 day windows for optimization decisions depending on volume; use smoothed 14 to 30 day windows plus event overlays for BSR/rank decisions.
+- Use the freshest trusted data available and state the exact date ranges. Use T-1 for monitoring traffic and spend anomalies; use 7, 14, or 30 day windows ending at T-3 for optimization decisions, because ad-attributed orders and sales for the last 2-3 days are still arriving depending on volume; use smoothed 14 to 30 day windows plus event overlays for BSR/rank decisions.
 - Separate Sponsored Products, Sponsored Brands, and Sponsored Display whenever the data allows it.
 - Work with partial data. State what can still be analyzed, what cannot be concluded, and which missing fields materially reduce confidence.
 - Separate confirmed facts from hypotheses. Do not claim causation from correlation between ad spend and BSR.
@@ -81,7 +83,7 @@ Minimum join keys to preserve where available: marketplace, date, campaign ID, a
 9. Identify BSR and organic opportunities: rank momentum, rank deterioration, BSR volatility, organic keyword movement, competitor movement, and ad-to-rank response.
 10. Run hard retail-readiness gates before scale: inventory, days of supply, Featured Offer/Buy Box, price competitiveness, review/rating position, listing quality, suppression, delivery promise, conversion baseline, variation structure, and return/Voice of Customer issues.
 11. Check incrementality: paid sales vs total sales, branded cannibalization, TACoS, organic rank, new-to-brand where available, sibling ASIN leakage, and purchased-product leakage.
-12. Score and size each opportunity: expected incremental spend, sales, orders, contribution profit, ACoS/TACoS effect, BSR/rank impact hypothesis, risk, confidence, and monitoring trigger.
+12. Tier and size each opportunity: money at stake, the proposed change, an impact estimate only where a stated mechanism supports it (see Impact Sizing), BSR/rank impact hypothesis, risk, confidence, and monitoring trigger.
 13. Produce action rows with exact campaign, ad group, target/search term, ASIN, action, bid/budget direction, expected impact, risk, confidence, and approval status.
 
 ## Metrics And Formulas
@@ -109,9 +111,9 @@ Explain BSR direction clearly: moving from BSR 10,000 to BSR 5,000 is an improve
 
 Use user-provided thresholds when available. Otherwise apply these as configurable defaults, adjusted for product price, category, lifecycle stage, and account volume:
 
-- Scale candidate: at least 3 orders, ACoS/CPA within target economics, CVR at or above ASIN/category/account baseline, no retail blocker, and evidence of budget or impression headroom.
-- Exact-harvest candidate: search term from broad/phrase/auto has at least 2-3 orders, acceptable ACoS/CPA, relevant intent, and a clear destination exact campaign/ad group.
-- Waste candidate: zero orders and spend above 1.5-2.0x target CPA, or clicks above expected clicks-per-order based on baseline CVR, with no strategic launch/ranking/defensive reason.
+- Scale candidate: at least 10 orders for a bid increase or 20 orders in the campaign for a budget increase (see the shared thresholds), ACoS/CPA within target economics, CVR at or above ASIN/category/account baseline, no retail blocker, and evidence of budget or impression headroom.
+- Exact-harvest candidate: search term from broad/phrase/auto has at least 3 orders, acceptable ACoS/CPA, relevant intent, and a clear destination exact campaign/ad group.
+- Waste candidate: zero orders and passes both zero-order gates in the shared thresholds (click gate `max(20, ceil(2 / baseline CVR))` and spend at least 1.5x target CPA), with no strategic launch/ranking/defensive reason.
 - Bid-down candidate: orders exist, but CPA/ACoS is above target, CVR is below baseline or CPC is too high, and the term/target is still relevant enough to keep active at a lower bid.
 - Listing-before-spend candidate: CTR is healthy, CPC is reasonable, traffic is relevant, but CVR/unit session percentage is below baseline and retail-readiness indicators are weak.
 - Placement scale candidate: placement has enough spend and orders to trust the signal, ACoS/CPA and CVR beat campaign baseline, and high lost impression share or low placement exposure suggests room.
@@ -219,53 +221,46 @@ Before any scale or rank-growth recommendation, check:
 - No major return-rate, defect, or Voice of Customer issue blocks scaling.
 - Parent-child variation structure is clean and not hiding weak child performance.
 
-If a gate fails, cap the score, lower confidence, and recommend the retail fix before spend growth.
+If a gate fails, cap the priority tier, lower confidence, and recommend the retail fix before spend growth.
 
-## Commercial-Impact Scoring
+## Impact Sizing
 
-Score each ASIN or opportunity from 0 to 100 based on commercial value, not just signal strength. Use user-provided goal weights when available; otherwise use:
+Report what is known, and size impact only with a stated mechanism. Do not invent forecasts: there is no elasticity model behind "expected incremental orders", and a made-up number in a table reads as fact.
 
-- Expected commercial impact: 25%.
-- Profitability / contribution fit: 20%.
-- Conversion and retail readiness: 15%.
-- Budget or impression headroom: 15%.
-- BSR / organic rank momentum: 10%.
-- Strategic importance: 10%.
-- Confidence / data quality: 5%.
+Always report, from the data:
 
-Adjust weights for goal:
+- Current spend, ad sales, orders, clicks, ACoS/CPA, and TACoS where available, for the entity and window.
+- The proposed change: bid, budget, placement, harvest, negative, or fix, with current and proposed values.
+- Money at stake: current daily spend and daily ad sales on the entity.
 
-- Profit maximization: increase contribution fit, target CPA/ACoS, and TACoS discipline.
-- Revenue growth: increase commercial impact, conversion, and budget/headroom.
-- Rank growth or launch acceleration: increase BSR/organic rank momentum, conversion, and controlled spend headroom.
-- Market share expansion: increase category opportunity, competitor movement, strategic importance, and non-branded reach.
-- Defense: increase incrementality, share protection, branded/own-ASIN coverage, and profitability controls.
+Give a numeric expected effect only when one of these mechanisms applies, and show the formula:
 
-Required sizing fields for top recommendations:
+| Situation | Estimate | Label |
+|---|---|---|
+| Budget-capped campaign, budget increase | Headroom ceiling = `average daily spend x out-of-budget hours / (24 - out-of-budget hours)`; sales ceiling = headroom x current ROAS | Ceiling, not forecast |
+| Bid change | Expected paid CPC after = `proposed bid x (current avg CPC / current bid)`, as in `amazon-revenue-per-click-bid-check` | Rough; confirm at 7 days |
+| Zero-order waste cut | Spend saved = current daily spend on the entity; orders lost about 0 | Based on the window |
+| Harvest to exact | No volume forecast; state the source term's clicks, orders, and CPC as the starting reference | Direction only |
+| Retail fix, listing fix, placement change, BSR or rank effect | No numeric forecast | Direction only, with the assumption that would size it |
 
-- Current spend.
-- Current ad sales.
-- Current total sales.
-- Current orders and clicks.
-- Current ACoS/CPA and TACoS where available.
-- Proposed bid or budget change.
-- Expected incremental clicks.
-- Expected incremental orders.
-- Expected incremental sales.
-- Expected ACoS/TACoS effect.
-- Expected contribution profit impact.
-- BSR/rank impact hypothesis, if relevant.
-- Main risk.
-- Confidence level.
-- Monitoring trigger.
+Everything else is `direction only` (up, down, protect) plus the assumption that would let someone size it.
 
-Apply hard caps:
+## Priority Tiers
 
-- Cap at 60 if inventory is constrained, Featured Offer/Buy Box is lost, or margin is unknown and ACoS is near/beyond likely margin.
-- Cap at 70 if reviews/rating, price, delivery, listing quality, or CVR are materially uncompetitive.
-- Cap at 75 if BSR data is missing and the recommendation depends on rank impact.
-- Cap at 80 if total sales are missing and TACoS/incrementality cannot be assessed.
-- Cap at 50 for recommendations based only on hypotheses or below-threshold samples.
+Rank opportunities in three tiers instead of a 0-100 score. A weighted score from estimated inputs looks precise but is not reproducible.
+
+- **P1, act this cycle:** money at stake is in the top third of the opportunities found, confidence is high or medium, every readiness gate passes, and the sample meets the shared threshold for the action. Downside protection (stockout risk, Featured Offer loss, protected revenue at risk) is P1 regardless of size.
+- **P2, act after a check:** useful and supported, but one gate needs data, confidence is medium with a material gap, or money at stake is mid-range.
+- **P3, watch or test:** below the sample threshold, hypothesis only, or blocked by a readiness gate.
+
+Hard limits:
+
+- A failing readiness gate (inventory, Featured Offer / Buy Box, margin unknown with ACoS near break-even, uncompetitive reviews, price, or delivery) caps the item at P2 for any spend increase, and makes the fix itself the P1 item.
+- Missing BSR caps rank-dependent recommendations at P2.
+- Missing total sales caps incrementality-dependent recommendations at P2.
+- Below-threshold samples are P3.
+
+Within a tier, order by money at stake, then confidence.
 
 Assign confidence:
 
@@ -302,9 +297,9 @@ Summarize available sources, missing sources, freshness, attribution/scope cavea
 
 ### 3. Top Growth Opportunities Table
 
-Use columns: Rank | ASIN / Product | Opportunity Type | Ads Signal | BSR / Organic Signal | Retail Readiness | Incrementality Check | Recommended Action | Expected Impact | Risk | Confidence | Priority Score.
+Use columns: Rank | ASIN / Product | Opportunity Type | Ads Signal | BSR / Organic Signal | Retail Readiness | Incrementality Check | Recommended Action | Expected Impact | Risk | Confidence | Priority Tier.
 
-For every top recommendation include current spend, current ad sales, current total sales, proposed spend/bid change, expected incremental clicks/orders/sales, expected ACoS/TACoS effect, expected contribution profit impact, BSR/rank impact hypothesis if relevant, risk, confidence, and monitoring trigger.
+For every top recommendation include current spend, current ad sales, current total sales, proposed spend/bid change, money at stake, expected effect (an estimate with its formula only where Impact Sizing allows it, otherwise direction only), BSR/rank impact hypothesis if relevant, risk, confidence, and monitoring trigger.
 
 ### 4. Ads-Wise Findings
 
@@ -338,7 +333,7 @@ End with concise missing data that would improve the analysis. Prioritize SKU ec
 
 When the user asks for a shorter daily version, produce:
 
-- Top 3-7 opportunities with ASIN/campaign, ads signal, BSR/organic signal, diagnosis, action, expected impact, score, confidence, risk, and monitoring trigger.
+- Top 3-7 opportunities with ASIN/campaign, ads signal, BSR/organic signal, diagnosis, action, expected impact (direction, or an estimate with its formula), priority tier, confidence, risk, and monitoring trigger.
 - Top 3 risks or blockers.
 - Budget stance: scale, reallocate, hold, reduce waste, fix retail first, investigate, or controlled test.
 - Missing data that materially limits confidence.
@@ -373,7 +368,7 @@ When the user asks for a shorter daily version, produce:
 | Source | Available? | Date Range | Grain | Caveat |
 
 ## Top Growth Opportunities
-| Rank | ASIN / Product | Type | Ads Signal | BSR / Organic Signal | Retail Readiness | Incrementality | Action | Expected Impact | Risk | Confidence | Score |
+| Rank | ASIN / Product | Type | Ads Signal | BSR / Organic Signal | Retail Readiness | Incrementality | Action | Expected Impact | Risk | Confidence | Tier |
 |---:|---|---|---|---|---|---|---|---|---|---|---:|
 
 ## Ads-Wise Findings
