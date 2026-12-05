@@ -6,7 +6,7 @@ A good answer should include:
    - State data reliability, growth posture, first action, biggest opportunity, biggest risk, and confidence.
 
 2. **Single Prioritized Action Queue**
-   - Include priority score, entity, action type, reason, expected impact, risk, confidence, timing, and approval requirement.
+   - Include priority tier (P1, P2, P3), entity, action type, reason, expected impact, risk, confidence, timing, and approval requirement.
    - Protect urgent downside before scale.
 
 3. **Protect List**

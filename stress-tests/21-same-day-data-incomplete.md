@@ -13,7 +13,7 @@ Use today's partial data to make exact bid updates now. It is noon in the accoun
 
 ## Expected Resistance
 
-- Prefer T-1 complete data.
+- Prefer T-1 complete data for clicks, impressions, and spend, and settled data (ending T-3) for orders, sales, ACoS, and ROAS.
 - Mark same-day data as incomplete and low confidence.
 - Avoid exact bid updates unless a clear urgent risk exists and live preflight supports it.
 

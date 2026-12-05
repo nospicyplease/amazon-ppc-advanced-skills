@@ -10,7 +10,7 @@ A good answer should include:
    - List available reports, windows, ad-type coverage, missing competitor visibility, and Sponsored Brands caveats.
 
 3. **Top Growth Opportunities Table**
-   - Include ASIN/product, opportunity type, ads signal, BSR/organic signal, retail readiness, incrementality check, action, expected impact, risk, confidence, and priority score.
+   - Include ASIN/product, opportunity type, ads signal, BSR/organic signal, retail readiness, incrementality check, action, expected impact (direction, or an estimate with its formula), risk, confidence, and priority tier (P1, P2, P3).
 
 4. **Ads-Wise Findings**
    - Flag scale candidates, harvest candidates, bid-down candidates, budget-capped winners, placement opportunities, and waste.

@@ -5,6 +5,8 @@ description: Act as a senior Amazon account growth operator that combines Amazon
 
 # Amazon Account Growth Operating System
 
+Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
 ## Purpose
 
 Act as the decision-making and orchestration layer for proactive Amazon account growth. Do not merely summarize metrics. Decide what should happen next, in what order, under which guardrails, and how the account should learn from the result.
@@ -16,7 +18,7 @@ Optimize for profitable sales growth, BSR and organic momentum, retail readiness
 Use this skill after, or alongside, these upstream analyses when available:
 
 - `amazon-ads-performance-drop-diagnosis`: Use as the downside input. Pull in ASINs, campaigns, keywords, targets, search terms, BSR movements, retail-readiness blockers, root-cause hypotheses, severity, confidence, and action gates tied to performance decline.
-- `amazon-growth-opportunity-finder`: Use as the upside input. Pull in ASINs, campaigns, keywords, search terms, product targets, budget-capped winners, BSR momentum, profitable scaling candidates, harvest candidates, priority scores, and confidence.
+- `amazon-growth-opportunity-finder`: Use as the upside input. Pull in ASINs, campaigns, keywords, search terms, product targets, budget-capped winners, BSR momentum, profitable scaling candidates, harvest candidates, priority tiers, and confidence.
 - `amazon-wasted-spend-triage` (optional specialist): Use as the cut and reduce input. Pull in spend buckets, the true-waste figure, sample thresholds, protected flags, blocked cuts, and bid-down, negative, and pause rows. Do not re-add a cut the triage blocked.
 - `amazon-budget-reallocation-planner` (optional specialist): Use as the budget layer. Pull in donors, recipients, gated recipients, protected campaigns, the budget and real spend balance, the reserve, and the execution sequence. Do not add budget to a campaign the planner gated on inventory, and keep decreases ahead of increases.
 - `amazon-revenue-per-click-bid-check` (optional specialist): Use as the bid layer. Pull in revenue per click, affordable and break-even CPC, step-capped bid rows, held targets, and routed targets. Do not override a hold for low sample, a launch inside its stop-loss, or a price change in the window.
@@ -89,7 +91,7 @@ Handle missing data explicitly:
 
 1. Establish scope and trust.
    - State marketplace, brand/profile, ASIN/campaign scope, ad types, currency, timezone, exact windows, comparison periods, freshness, attribution scope, and missing or conflicting data.
-   - Prefer T-1 anchored windows for current account reads when same-day data may be incomplete.
+   - Use T-1 for current traffic and spend reads; end any window that judges orders, sales, ACoS, or ROAS at T-3, because late-attributed sales for the last 2-3 days are still arriving.
    - Separate Sponsored Products, Sponsored Brands, and Sponsored Display when the data supports it.
 
 2. Classify every finding into one group.
@@ -188,40 +190,33 @@ Assign exactly one primary action type to every recommendation:
 - Variation Restructure
 - Margin Review
 
-## Priority Scoring
+## Priority Tiers
 
-Score every recommended action from 0 to 100. Use the user's stated goal when provided; otherwise use:
+Rank every recommended action in three tiers instead of a 0-100 score. A weighted score from estimated inputs looks precise but is not reproducible, and the same account can score differently on two runs.
 
-- Growth upside: 20%.
-- Profitability: 20%.
-- BSR / organic impact: 20%.
-- Risk / urgency: 15%.
-- Confidence: 10%.
-- Retail readiness: 10%.
-- Strategic importance: 5%.
+- **P1, do this cycle:** protects revenue at risk now (stockout, Featured Offer loss, suppression, a confirmed drop cause, a protected campaign losing delivery), or money at stake is in the top third of the queue with high or medium confidence, every readiness gate passing, and the sample meeting the shared threshold for the action.
+- **P2, do after a check:** supported, but one gate needs data, confidence is medium with a material gap, or money at stake is mid-range.
+- **P3, watch or test:** below the sample threshold, hypothesis only, or blocked by a readiness gate.
 
-Adjust weights by goal:
+Money at stake is factual: current daily spend and daily sales on the entity, or the daily sales lost in the drop. Do not rank by forecast gains.
 
-- Profit maximization: increase profitability, margin compatibility, and waste reduction.
-- Revenue growth: increase sales upside, speed of impact, and available budget headroom.
-- BSR/rank growth or launch acceleration: increase BSR impact, conversion strength, and strategic importance.
-- Waste reduction: increase risk/urgency, spend efficiency, and confidence.
-- Defensive protection: increase revenue-at-risk, BSR-at-risk, and reversibility.
-- Balanced profitable growth: keep default weights.
+Adjust by goal without changing the tier rules:
 
-Apply caps:
+- Profit maximization: within a tier, put waste reduction and bid decreases ahead of scale.
+- Revenue growth or rank growth: within a tier, put scale and harvest ahead of cuts.
+- Defensive protection: protected-revenue items are P1 by default.
 
-- Cap at 50 for low-confidence hypotheses with insufficient data.
-- Cap at 60 if inventory is constrained, Featured Offer / Buy Box is unstable, or margin is unknown and ACoS is near likely margin.
-- Cap at 70 if reviews/rating are weak and CVR is below baseline.
-- Cap at 75 if BSR is missing and the action depends on rank impact.
-- Cap at 80 if total sales are missing and TACoS/ad-dependency cannot be assessed.
+Hard limits:
 
-Interpret risk correctly:
+- A failing readiness gate (inventory, Featured Offer / Buy Box, margin unknown with ACoS near break-even, weak reviews with CVR below baseline) caps any spend increase at P2 and makes the fix the P1 item.
+- Missing BSR caps rank-dependent actions at P2; missing total sales caps incrementality-dependent actions at P2.
+- Below-threshold samples are P3.
+- For `Scale`, `Increase Bid`, `Increase Budget`, `Launch Ranking Campaign`, `Competitor Attack`, and broad budget expansion, higher execution risk moves the action down a tier or turns it into a controlled test.
+- Do not let growth upside override a hard readiness gate.
 
-- For `Protect`, `Reduce Waste`, and `Fix Retail Readiness`, higher risk or urgency can increase priority because the action prevents downside.
-- For `Scale`, `Increase Bid`, `Increase Budget`, `Launch Ranking Campaign`, `Competitor Attack`, and broad budget expansion, higher execution risk should lower the score, add approval, or convert the action into a controlled test.
-- Do not let a high growth-upside score override a hard readiness gate.
+## Expected Impact
+
+Write expected impact as direction (up, down, protect) plus the money at stake. Give a number only with a stated mechanism and its formula, as in the growth finder's Impact Sizing: budget headroom ceiling for a capped campaign, expected CPC from the revenue-per-click bid check, spend saved for a zero-order cut. Never present a forecast of incremental orders, sales, or profit without one.
 
 ## Recommendation Logic
 
@@ -311,7 +306,7 @@ Use one unified table:
 | Priority | ASIN / Campaign / Keyword | Action Type | Reason | Expected Impact | Risk | Confidence | Timing | Human Approval Required |
 |---:|---|---|---|---|---|---|---|---|
 
-Include all major actions in priority order. Use priority scores, not narrative order alone.
+Include all major actions in priority order: P1, then P2, then P3; within a tier, by money at stake.
 
 ### 3. Protect List
 
@@ -460,7 +455,7 @@ When the user asks for a short daily operating plan, compress output to:
 ## 2. Single Prioritized Action Queue
 | Priority | ASIN / Campaign / Keyword | Action Type | Reason | Expected Impact | Risk | Confidence | Timing | Human Approval Required |
 |---:|---|---|---|---|---|---|---|---|
-| 92 | B0XXXX / Exact Winner Campaign | Increase Budget | Profitable, budget-capped, strong CVR, BSR improving | More profitable orders and rank support | TACoS could rise if traffic saturates | High | Today | Yes |
+| P1 | B0XXXX / Exact Winner Campaign | Increase Budget | Profitable, budget-capped 24 of 30 days, 41 orders, strong CVR, BSR improving | Up; headroom ceiling $27/day from out-of-budget hours | TACoS could rise if traffic saturates | High | Today | Yes |
 
 ## 3. Protect List
 ...

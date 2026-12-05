@@ -5,6 +5,8 @@ description: Diagnose why Amazon advertising performance declined for a product,
 
 # Amazon Ads Performance Drop Diagnosis
 
+Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
 ## Objective
 
 Diagnose the cause of a decline. Do not produce a generic performance recap. Trace when the break started, quantify the impact, isolate the entities causing the loss, connect ads movement to BSR/rank movement, and recommend only the actions supported by evidence gates. Protect sales velocity and organic momentum; do not optimize only for lower ACOS or lower spend.
@@ -21,9 +23,11 @@ Use this flow in order for every account, ASIN, campaign, marketplace, or produc
 
 ### Default Periods
 
-- Freshness check: latest trusted reporting date; anchor recent analytics on T-1.
-- Drop window: T-7 through T-1 unless the user supplies a dated incident window.
-- Baseline window: T-14 through T-8 unless the user supplies a better matched baseline.
+- Freshness check: latest trusted reporting date (T-1).
+- Settled-data anchor: T-3. Ad-attributed orders and sales keep arriving for several days after the click, so the last 2-3 days always look lower than they will end up. Comparing them with older, settled days produces a drop that is not real.
+- Drop window: T-9 through T-3 unless the user supplies a dated incident window.
+- Baseline window: T-16 through T-10 unless the user supplies a better matched baseline. Both windows are 7 days and start on the same weekday.
+- Provisional tail: T-2 and T-1 may be shown separately as `provisional` for monitoring or an urgent stop (stockout, suppression, Featured Offer loss). Never use them to size a drop or compare them with settled days. Clicks, impressions, and spend are reliable for these days; orders and sales are not.
 - Control-change audit: at least 14 days before the break through the drop window; expand to 30 days when changes are sparse, delayed, or disputed.
 - Retail, rank, and competitor context: 30-90 days when dated history is available, plus current-state snapshots for offer/readiness checks.
 
@@ -32,7 +36,7 @@ For any explicit audit, print the exact baseline and drop dates used. Do not com
 ### Flow 1: Account Drop Sizing
 
 1. Confirm profile/account, marketplace, currency, and timezone.
-2. Validate data freshness and define T-1 anchored baseline and drop windows.
+2. Validate data freshness and define T-3 anchored (settled) baseline and drop windows; show T-2 and T-1 only as a provisional tail.
 3. Compare account KPIs: sales, orders, spend, ROAS, ACoS, CVR, CPC, impressions, clicks, CTR, and AOV/ASP when available.
 4. Split by SP, SB, and SD when the data supports it.
 5. Classify whether the drop is sales-volume, efficiency, traffic, conversion, AOV/ASP, query/placement mix, control-change, retail-readiness, rank, or market driven.
@@ -113,7 +117,7 @@ For any explicit audit, print the exact baseline and drop dates used. Do not com
 Gather, derive from available data, or mark unavailable before diagnosing:
 
 - Marketplace, profile/account, currency, timezone, and ASIN/product/campaign scope.
-- Suspected drop window and baseline comparison period, defaulting to the T-1 anchored windows above.
+- Suspected drop window and baseline comparison period, defaulting to the T-3 anchored settled windows above.
 - Primary KPI and target KPI, such as sales, orders, ACOS, TACoS, ROAS, BSR, profit, or rank.
 - Amazon Ads metrics by SP/SB/SD where available: spend, sales, orders, impressions, clicks, CTR, CPC, CVR, ACOS, ROAS, budgets, budget usage, placements, campaigns, ad groups, keywords, targets, search terms, product ads, advertised ASINs, and purchased ASINs.
 - Total retail sales/orders for TACoS or organic-momentum claims; if unavailable, do not diagnose TACoS.
@@ -130,7 +134,7 @@ Gather, derive from available data, or mark unavailable before diagnosing:
 Start every diagnosis with a data reliability and actionability gate:
 
 - Classify the case as `Actionable`, `Directional`, or `Non-actionable`.
-- Print exact windows, freshness/T-1 status, ad type scope, attribution window, ASIN scope, and any reconciliation gaps.
+- Print exact windows, freshness, settled-data anchor (T-3) and any provisional days, ad type scope, attribution window, ASIN scope, and any reconciliation gaps.
 - Flag mixed-ASIN contamination, brand-halo/view-through risk, reporting lag, missing BSR, missing total sales, missing retail readiness, missing competitor data, or weak sample size.
 - For ASIN-scoped work, explicitly state whether product-level KPIs are reliable and whether keyword, target, search-term, negative, bid, and pause actions are `Action-safe`, `Directional only`, or `Blocked` because of mixed-ASIN ad groups, halo/other-SKU attribution, weak sample size, or unresolved retail-readiness risk.
 - For any campaign, keyword, target, or search-term drop, complete the `Negative Keyword/Target Multi-Window Gate` from the diagnostic reference before finalizing. If required reads fail or are unavailable, say the negative gate is incomplete and do not present negative, pause, or bid-cut recommendations as action-safe.
@@ -140,7 +144,7 @@ Start every diagnosis with a data reliability and actionability gate:
 ## Workflow
 
 1. Establish data coverage, freshness, and exact windows.
-   - Anchor recent windows on T-1 when current data may be incomplete.
+   - Anchor drop and baseline windows on T-3 so late-attributed orders and sales are in. If the user supplies a window that ends after T-3, say how many days are unsettled and that orders and sales in them will still rise; compare clicks, impressions, and spend for those days, not orders, sales, ACoS, or ROAS.
    - Print exact date ranges used for freshness, drop, baseline, L7, L14, L30, L60, L90, and control-change audit windows.
    - Define any `fresh baseline snapshot` as the current trusted ads, retail/rank, campaign-control, and action-state baseline captured before optimization changes are made.
    - Separate SP, SB, and SD when the data supports it; do not blend ad types unless the user asks for an all-ad-type view.

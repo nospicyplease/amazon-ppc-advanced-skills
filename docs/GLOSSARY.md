@@ -46,7 +46,11 @@ A live check after an approved write to confirm what actually changed.
 
 ## T-1
 
-The latest fully completed reporting day. Use T-1 when same-day Amazon Ads or retail data may be incomplete.
+The latest fully completed reporting day. Use T-1 when same-day Amazon Ads or retail data may be incomplete. T-1 is complete for clicks, impressions, and spend, but not yet for ad-attributed orders and sales.
+
+## Settled Data (T-3)
+
+Ad-attributed orders and sales are credited to the click date and keep arriving for days after it (7-day attribution for Sponsored Products sellers, 14 days for Sponsored Brands and Display). Windows that judge orders, sales, ACoS, or ROAS should end at T-3 or earlier. Comparing unsettled recent days with settled older days always shows a false drop.
 
 ## BSR
 

@@ -5,6 +5,8 @@ description: Use for read-first Amazon Sponsored Products optimization, product-
 
 # Rocketcart Amazon Ads Live Review
 
+Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
 ## Purpose
 
 Initial review is read-only.
@@ -64,7 +66,7 @@ Gather, derive, or mark unavailable:
 
 - Marketplace, profile, account, currency, timezone, and Sponsored Products scope.
 - Business goal: profit, revenue growth, BSR/rank support, launch, defense, waste reduction, or balanced growth.
-- Current and comparison windows, preferably T-1 anchored when same-day data may be incomplete.
+- Current and comparison windows. Use T-1 for live state, traffic, and spend; end windows that judge orders, sales, ACoS, or ROAS at T-3 so late-attributed sales are in.
 - Campaign state, budget, bidding strategy, placement modifiers, targeting type, and recent changes.
 - Performance metrics: spend, sales, orders, ACoS, ROAS, impressions, clicks, CTR, CPC, CVR, budget usage, and placement performance when available.
 - Search-term, targeting, advertised-product, purchased-product, product-ad, and placement data when available.

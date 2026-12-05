@@ -63,7 +63,7 @@ Collect or state missing:
 - Inventory, Featured Offer / Buy Box, price, reviews, rating, delivery promise, listing changes, and suppression status.
 - Change history for bids, budgets, placements, negatives, product ads, campaigns, portfolios, and automation.
 
-Use T-1 windows when same-day data may be incomplete.
+Use T-1 for traffic, spend, and live state. End any window that judges orders, sales, ACoS, or ROAS at T-3: ad-attributed sales for the last 2-3 days are still arriving.
 
 ### Step 2: Diagnose Downside
 
@@ -207,7 +207,7 @@ Do not execute writes during this review. Treat it as the product-aware live-sta
 
 Every major action should include:
 
-- Priority score.
+- Priority tier (P1, P2, P3).
 - ASIN, campaign, keyword, search term, or target.
 - Action type.
 - Reason.

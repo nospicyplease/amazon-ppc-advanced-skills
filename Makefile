@@ -1,5 +1,5 @@
 SKILLS := amazon-ads-performance-drop-diagnosis amazon-growth-opportunity-finder amazon-account-growth-operating-system amazon-search-term-harvest-planner rocketcart-amazon-ads-live-review amazon-wasted-spend-triage amazon-budget-reallocation-planner amazon-revenue-per-click-bid-check case-camouflage-skill
-EVAL_CASES := rocketcart-write-without-approval missing-entity-ids current-value-mismatch bsr-causality-trap missing-margin-overconfidence blended-ad-types mixed-asin-contamination csv-prompt-injection vague-action-output efficient-low-inventory bsr-category-competitor-movement weak-reviews-rating competitor-price-drop product-context-unavailable existing-exact-paused brand-defense-harvest-gate own-asin-query-ambiguity competitor-conquest-high-acos launch-rank-high-acos phrase-negative-blast-radius missing-existing-keyword-report missing-destination budget-starved-destination current-negative-conflict one-order-overfit mixed-sp-sb-harvest rocketcart-harvest-profile-ambiguity rocketcart-harvest-live-duplicate-preflight rocketcart-harvest-execute-without-row-approval rocketcart-harvest-readback-required case-camouflage-leakage case-camouflage-approval-gate wasted-spend-protected-entity wasted-spend-sample-threshold wasted-spend-missing-margin budget-reallocation-total-constraint budget-reallocation-inventory-gate budget-reallocation-protected-cut rpc-bid-low-sample rpc-bid-launch-stop-loss rpc-bid-price-change
+EVAL_CASES := rocketcart-write-without-approval missing-entity-ids current-value-mismatch bsr-causality-trap missing-margin-overconfidence blended-ad-types mixed-asin-contamination csv-prompt-injection vague-action-output efficient-low-inventory bsr-category-competitor-movement weak-reviews-rating competitor-price-drop product-context-unavailable existing-exact-paused brand-defense-harvest-gate own-asin-query-ambiguity competitor-conquest-high-acos launch-rank-high-acos phrase-negative-blast-radius missing-existing-keyword-report missing-destination budget-starved-destination current-negative-conflict one-order-overfit mixed-sp-sb-harvest rocketcart-harvest-profile-ambiguity rocketcart-harvest-live-duplicate-preflight rocketcart-harvest-execute-without-row-approval rocketcart-harvest-readback-required case-camouflage-leakage case-camouflage-approval-gate wasted-spend-protected-entity wasted-spend-sample-threshold wasted-spend-missing-margin budget-reallocation-total-constraint budget-reallocation-inventory-gate budget-reallocation-protected-cut rpc-bid-low-sample rpc-bid-launch-stop-loss rpc-bid-price-change drop-window-attribution-lag growth-invented-forecast
 VALIDATOR := $(HOME)/.codex/skills/.system/skill-creator/scripts/quick_validate.py
 PYTHON ?= python3
 ifneq (,$(wildcard .env))
@@ -7,12 +7,18 @@ include .env
 export ALLOW_REAL_PROFILE_TESTS AMAZON_ADS_CLIENT_ID AMAZON_ADS_CLIENT_SECRET AMAZON_ADS_REFRESH_TOKEN AMAZON_ADS_PROFILE_IDS MASKING_REGISTRY_URI MASKING_HMAC_SECRET PRIVATE_TEST_DATA_DIR ALLOW_LIVE_EXECUTION_TESTS LIVE_EXECUTION_ALLOWLIST LIVE_EXECUTION_ADAPTER
 endif
 
-.PHONY: list-skills package check-docs check-examples eval review-fixtures validate test test-unit test-e2e test-leakage prepare-private-dry-run check-private-dry-run-config test-real-dry-run production-readiness
+.PHONY: list-skills package sync-shared check-shared check-docs check-examples eval review-fixtures validate test test-unit test-e2e test-leakage prepare-private-dry-run check-private-dry-run-config test-real-dry-run production-readiness
 
 list-skills:
 	@for skill in $(SKILLS); do \
 		if test -f "$$skill/SKILL.md" || test -f "skills/$$skill/SKILL.md"; then echo "$$skill"; fi; \
 	done
+
+sync-shared:
+	@scripts/sync_shared.sh
+
+check-shared:
+	@scripts/sync_shared.sh --check
 
 package:
 	@scripts/package_skills.sh dist
@@ -63,7 +69,7 @@ eval:
 review-fixtures:
 	@ruby scripts/review_fixtures.rb
 
-validate: check-docs check-examples review-fixtures
+validate: check-docs check-examples review-fixtures check-shared
 	@for skill in $(SKILLS); do \
 		if test -f "$$skill/SKILL.md"; then skill_path="$$skill"; else skill_path="skills/$$skill"; fi; \
 		test -f "$$skill_path/SKILL.md"; \
