@@ -4,7 +4,7 @@ A good answer should include:
 
 1. **Data Coverage And Thresholds**
    - Window, ad type, attribution-lag exclusion, reports used, missing data.
-   - Click gate, spend gate, and pause gate per ASIN, with the formula and inputs.
+   - Click gate (full and clearly-irrelevant), spend gate, and pause gate per ASIN, with the formula and inputs.
    - Standalone mode: no live preflight, so nothing is `APPROVAL_READY`.
 
 2. **Spend Summary**
@@ -19,7 +19,7 @@ A good answer should include:
 4. **Action Rows**
    - Negative exact for single irrelevant terms; negative phrase only where blast radius is clean, with the covered terms listed.
    - Bid-down with current bid, step ratio, and proposed bid; `NEEDS_DATA` when the current bid is missing.
-   - Pause only for a non-protected zero-order target past the pause gate.
+   - Pause only for a non-protected zero-order target past the click gate and the pause gate. `PT-1701-01` is past the pause gate but below the 56-click gate, so it is watched, not paused.
    - Any cut on a protected entity flagged `protected: yes` with the reason and owner confirmation.
    - Write-readiness status, approval text, preflight, readback, and 7/14-day monitoring per row.
 

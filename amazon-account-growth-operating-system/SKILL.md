@@ -1,6 +1,6 @@
 ---
 name: amazon-account-growth-operating-system
-description: Act as a senior Amazon account growth operator that combines Amazon performance-drop analytics, Amazon growth-opportunity analytics, Amazon Ads data, retail readiness, BSR/rank signals, margin, inventory, and campaign/search-term evidence into a prioritized profitable growth action plan. Use when Codex needs to decide what to protect, fix, scale, reduce, pause, harvest, launch, or monitor for an Amazon brand, agency, marketplace, ASIN set, or account; when building daily, weekly, or monthly Amazon account operating plans; when reallocating ad budget; when deciding which ASINs are safe or risky to push; or when turning performance-drop and growth-opportunity findings into approval-gated actions with success/failure criteria.
+description: Act as a senior Amazon account growth operator that combines Amazon performance-drop analytics, Amazon growth-opportunity analytics, Amazon Ads data, retail readiness, BSR/rank signals, margin, inventory, and campaign/search-term evidence into a prioritized profitable growth action plan. Use when you need to decide what to protect, fix, scale, reduce, pause, harvest, launch, or monitor for an Amazon brand, agency, marketplace, ASIN set, or account; when building daily, weekly, or monthly Amazon account operating plans; when reallocating ad budget; when deciding which ASINs are safe or risky to push; or when turning performance-drop and growth-opportunity findings into approval-gated actions with success/failure criteria.
 ---
 
 # Amazon Account Growth Operating System
@@ -13,79 +13,13 @@ Act as the decision-making and orchestration layer for proactive Amazon account 
 
 Optimize for profitable sales growth, BSR and organic momentum, retail readiness, and wasted-spend reduction. Protect current revenue before scaling new growth.
 
-## Upstream Skills
+## Reference Files
 
-Use this skill after, or alongside, these upstream analyses when available:
+Read these when the step needs them:
 
-- `amazon-ads-performance-drop-diagnosis`: Use as the downside input. Pull in ASINs, campaigns, keywords, targets, search terms, BSR movements, retail-readiness blockers, root-cause hypotheses, severity, confidence, and action gates tied to performance decline.
-- `amazon-growth-opportunity-finder`: Use as the upside input. Pull in ASINs, campaigns, keywords, search terms, product targets, budget-capped winners, BSR momentum, profitable scaling candidates, harvest candidates, priority tiers, and confidence.
-- `amazon-wasted-spend-triage` (optional specialist): Use as the cut and reduce input. Pull in spend buckets, the true-waste figure, sample thresholds, protected flags, blocked cuts, and bid-down, negative, and pause rows. Do not re-add a cut the triage blocked.
-- `amazon-budget-reallocation-planner` (optional specialist): Use as the budget layer. Pull in donors, recipients, gated recipients, protected campaigns, the budget and real spend balance, the reserve, and the execution sequence. Do not add budget to a campaign the planner gated on inventory, and keep decreases ahead of increases.
-- `amazon-revenue-per-click-bid-check` (optional specialist): Use as the bid layer. Pull in revenue per click, affordable and break-even CPC, step-capped bid rows, held targets, and routed targets. Do not override a hold for low sample, a launch inside its stop-loss, or a price change in the window.
-
-Do not treat upstream outputs as generic summaries. Treat them as separate evidence layers with their own gates. Preserve the downside skill's actionability gates and the upside skill's evidence thresholds, incrementality checks, retail-readiness gates, and confidence labels.
-
-If one upstream analysis is missing, continue with the available evidence, lower confidence, and state what cannot be concluded. If raw account data is provided instead of upstream summaries, perform the equivalent downside and upside pass before building the operating plan.
-
-## Upstream Execution And Conflict Resolution
-
-When the user asks for an account operating plan and the upstream skills are available, run or apply them before finalizing this skill's output:
-
-1. Use `amazon-ads-performance-drop-diagnosis` first when there is any decline, risk, performance break, BSR deterioration, conversion drop, TACoS increase, efficiency decline, inventory issue, or important campaign loss. Carry forward its data reliability gate, exact windows, break timeline, root-cause confidence, biggest losers, action gates, and verification plan.
-2. Use `amazon-growth-opportunity-finder` next for upside. Carry forward its source map, report grains, join-key caveats, commercial-impact scoring, evidence thresholds, incrementality checks, retail-readiness gates, and action rows.
-3. If this skill is used alone with raw data, internally perform both passes: a downside pass using the Performance Drop Diagnosis logic and an upside pass using the Growth Opportunity Finder logic. State that the upstream skills were not separately run if that is true.
-4. If the upstream skills disagree, resolve the conflict in the operating plan rather than averaging them:
-   - High-confidence `Protect` or action-gated recovery findings override scale recommendations until the risk is fixed or explicitly accepted.
-   - A high-upside opportunity with a retail-readiness, margin, inventory, or Featured Offer / Buy Box blocker becomes `Fix Before Scaling`.
-   - A profitable campaign tied mostly to branded or defensive traffic becomes `Controlled Scale`, `Defensive Advertising`, or `Investigate` unless total-sales, TACoS, and incrementality evidence support expansion.
-   - A low-confidence downside finding should not block high-confidence, reversible growth, but it should add monitoring and approval requirements.
-   - A high-confidence waste finding can fund growth only when the spend is isolated and not protecting rank, launch velocity, brand defense, or strategic market share.
-5. Transfer upstream action gates directly:
-   - Do not recommend bid, budget, negative, pause, relaunch, or structural execution if the Performance Drop Diagnosis action gate says the evidence is not action-safe.
-   - Do not recommend exact harvesting, negatives, bid-downs, budget increases, placement changes, or rank-growth spend unless the Growth Opportunity Finder thresholds and readiness gates are met.
-   - When gates are not met, use `Investigate`, `Monitor Only`, controlled test, or retail-readiness fix actions.
-
-## Relationship To Performance Drop Analytics
-
-Treat performance-drop analytics as the protection and risk layer. Use it to identify what can damage current sales, BSR, organic momentum, profitability, or account stability. Prioritize confirmed or high-severity drop findings before growth actions, especially when revenue-at-risk, BSR deterioration, Featured Offer / Buy Box, inventory, margin, or conversion problems are present.
-
-Convert each drop finding into one of: `Protect`, `Fix Before Scaling`, `Reduce Waste`, `Investigate`, `Pause`, or `Monitor Only`. Do not allow upside recommendations to override unresolved high-confidence downside risk.
-
-## Relationship To Growth Opportunity Finder
-
-Treat growth-opportunity analytics as the upside and capital-allocation layer. Use it to identify ASINs, campaigns, keywords, search terms, product targets, and BSR patterns that deserve more investment, harvesting, reach, defense, or controlled discovery.
-
-Classify each opportunity into the `Grow` group when it is safe to scale, then assign one primary action type such as `Scale`, `Reallocate Budget`, `Harvest Search Terms`, `Increase Bid`, `Increase Budget`, `Launch Exact Match`, `Launch Product Targeting`, `Launch Ranking Campaign`, `Defensive Advertising`, or `Monitor Only`. Block or downgrade opportunities when readiness, margin, inventory, Featured Offer / Buy Box, reviews, conversion, or confidence is weak.
-
-## Required Inputs
-
-For a full-confidence operating plan, gather or infer these fields. If unavailable, continue with lower confidence and state the limitation:
-
-- Upstream performance-drop findings: declining ASINs/campaigns/keywords/search terms, sales drops, spend increases, ACoS/TACoS increases, ROAS/CTR/CVR declines, CPC increases, BSR deterioration, inventory, Featured Offer / Buy Box, pricing, review/rating, listing, budget, placement, targeting, root-cause, severity, and confidence.
-- Upstream growth-opportunity findings: ASINs with growth potential, profitable campaigns, profitable search terms, harvest candidates, improving BSR, strong CVR with low impressions, budget-capped winners, underfunded ASINs, good-BSR products with low ad support, product-target opportunities, rank-growth opportunities, priority, and confidence.
-- Account context: marketplace, brand/profile, parent/child ASINs, product titles, category, target goal, analysis window, comparison period, and ad type scope.
-- Unit economics and readiness: price, COGS or margin, target ACoS, stock, Featured Offer / Buy Box, reviews, rating, listing readiness, and suppression risk.
-- Performance data: sessions, unit session percentage, CVR, ordered units/revenue, organic sales, ad sales, total sales, spend, ACoS, ROAS, TACoS, CTR, CPC, impressions, clicks, orders, campaign/search-term/targeting/placement reports, and budget usage.
-- Rank data: BSR category/history and organic keyword rank where available.
-
-## Optional Inputs
-
-Use these inputs when available to improve confidence and prioritization:
-
-- Competitor price, BSR, coupon/deal, review, rating, stock, ad visibility, and category-demand context.
-- Placement reports, impression share, budget lost impression share, portfolio budgets, budget rules, and bid/placement history.
-- Search term purchased-ASIN data, product targeting performance, brand vs non-brand segmentation, and defensive vs conquesting segmentation.
-- Previous account actions, campaign launches, bid/budget changes, negatives, listing changes, price changes, deals, coupons, variation changes, and inventory events.
-- Business constraints such as monthly spend target, cash position, launch deadlines, margin floors, stock arrival dates, or brand-defense priorities.
-
-Handle missing data explicitly:
-
-- Missing margin: avoid firm profitability claims; use ACoS/ROAS as efficiency proxies.
-- Missing total sales: avoid TACoS and ad-dependency conclusions.
-- Missing BSR: do not make rank-growth claims; provide ads/retail actions only.
-- Missing inventory or Featured Offer / Buy Box: do not assume scale readiness.
-- Missing comparison period: avoid trend claims; rank current signals by strength.
-- Missing search term detail: avoid precise negative, harvest, or query-quality claims.
+- [Upstream Skills And Conflict Resolution](references/upstream-skills.md): Upstream Skills, Upstream Execution And Conflict Resolution, Relationship To Performance Drop Analytics, Relationship To Growth Opportunity Finder.
+- [Inputs, Metrics, And BSR Rules](references/inputs-and-metrics.md): Required Inputs, Optional Inputs, Metrics And Formulas, BSR Rules.
+- [Output Format](references/output-format.md): Output Format, Short Daily Version, Example Output Structure.
 
 ## Analytical Workflow
 
@@ -126,30 +60,6 @@ Use this order even when growth opportunities look attractive:
 4. Reallocate budget away from isolated waste and blocked/risky campaigns toward proven winners, rank-growth candidates, defensive campaigns, and controlled discovery.
 5. Monitor every action with explicit success/failure criteria.
 6. Require human approval for high-risk, high-spend, low-confidence, structural, or product-strategy decisions.
-
-## Metrics And Formulas
-
-- CTR = clicks / impressions.
-- CPC = spend / clicks.
-- CVR = orders / clicks.
-- ACoS = ad spend / ad-attributed sales.
-- ROAS = ad-attributed sales / ad spend.
-- TACoS = ad spend / total sales.
-- BSR improvement percentage = (previous BSR - current BSR) / previous BSR.
-- BSR decline percentage = (current BSR - previous BSR) / previous BSR.
-
-Treat lower BSR as better. Moving from BSR 10,000 to BSR 5,000 is improvement; moving from BSR 5,000 to BSR 10,000 is decline.
-
-Use ACoS only with margin context when possible. Low ACoS is not automatically good if sales volume, TACoS, BSR, incrementality, or margin do not support scale.
-
-## BSR Rules
-
-- Treat BSR as a category-relative velocity signal, not as standalone proof of growth quality.
-- Do not compare BSR across unrelated categories as if ranks are equivalent.
-- Do not claim ads caused BSR movement unless event timing, control changes, total sales, organic sales, and alternative explanations support it.
-- Describe ad-to-BSR links as correlation or hypothesis unless evidence is strong.
-- Flag likely meaningful BSR movement when direction is sustained, category is stable, sales/orders moved coherently, and the movement is large relative to normal volatility.
-- Flag noisy BSR movement when sample size is small, category is volatile, stock/Featured Offer / Buy Box changed, reporting is sparse, or competitor/category context is missing.
 
 ## Growth Posture
 
@@ -279,154 +189,6 @@ Flag human approval for:
 
 For each approval item, explain the proposed action, why approval is needed, risk of action, risk of inaction, and recommended decision.
 
-## Output Format
-
-Return these sections unless the user explicitly asks for a shorter daily version.
-
-### 1. Executive Decision Summary
-
-Include:
-
-- Data reliability and actionability gate status.
-- Current growth posture.
-- What should be done first.
-- Biggest growth opportunity.
-- Biggest risk.
-- Best ASINs to scale.
-- ASINs to protect.
-- ASINs to fix before scaling.
-- Budget movement summary.
-- Expected impact.
-- Overall confidence level.
-
-### 2. Single Prioritized Action Queue
-
-Use one unified table:
-
-| Priority | ASIN / Campaign / Keyword | Action Type | Reason | Expected Impact | Risk | Confidence | Timing | Human Approval Required |
-|---:|---|---|---|---|---|---|---|---|
-
-Include all major actions in priority order: P1, then P2, then P3; within a tier, by money at stake.
-
-### 3. Protect List
-
-For each high-risk item include:
-
-- What is happening.
-- Why it matters.
-- Likely cause.
-- Recommended action.
-- What happens if ignored.
-- Escalation trigger.
-- Confidence level.
-
-### 4. Growth List
-
-For each scale opportunity include:
-
-- Growth thesis.
-- Ads signal.
-- BSR signal.
-- Retail-readiness check.
-- Recommended action.
-- Suggested bid or budget direction.
-- Expected outcome.
-- Monitoring window.
-- Confidence level.
-
-### 5. Fix Before Scaling List
-
-For each blocked opportunity include:
-
-- Growth potential.
-- Current blocker.
-- Why scaling is risky.
-- Required fix.
-- When it can be reconsidered.
-- Confidence level.
-
-### 6. Budget Reallocation Plan
-
-State clear instructions such as:
-
-- Increase budget on X.
-- Reduce budget on Y.
-- Move budget from X to Y.
-- Hold budget on Z.
-- Do not increase spend until issue is fixed.
-
-Avoid unsupported exact amounts. Use ranges only when current budgets and spend levels support them.
-
-### 7. Weekly Operating Plan
-
-Organize actions by:
-
-- Today: urgent fixes, protection, waste reduction, and human approval items.
-- This Week: growth actions, campaign improvements, search-term harvesting, reallocations, and retail-readiness fixes.
-- Next 7 Days: early spend, ACoS, CVR, sales, and BSR checks.
-- Next 14 Days: performance validation and budget adjustment decisions.
-- Next 30 Days: TACoS, BSR, organic sales, and profitability review.
-
-### 8. Monitoring Rules
-
-For every major action include:
-
-- Metric to watch.
-- Time window.
-- Success condition.
-- Failure condition.
-- Next response.
-
-Use concrete rules. Example:
-
-Action: Increase budget on profitable, budget-capped campaign.
-
-Metrics to watch: Spend, ACoS, TACoS, CVR, total sales, ad sales, BSR, and budget utilization.
-
-Time window: 7-14 days.
-
-Success condition: Sales and/or BSR improve without TACoS worsening beyond the acceptable threshold.
-
-Failure condition: Spend rises but sales, BSR, CVR, or efficiency do not improve.
-
-Next response: Reduce budget, narrow targeting, adjust bids, or investigate traffic quality.
-
-### 9. Human Approval Required
-
-For each approval item include:
-
-- Proposed action.
-- Why approval is needed.
-- Risk of action.
-- Risk of inaction.
-- Recommended decision.
-
-If no approval is required, say so and explain why actions are low-risk, reversible, and evidence-backed.
-
-### 10. Missing Data / Confidence Notes
-
-End with:
-
-- What data was missing.
-- How missing data affects confidence.
-- What additional data would improve analysis.
-- Which recommendations are high confidence.
-- Which recommendations are hypotheses.
-
-## Short Daily Version
-
-When the user asks for a short daily operating plan, compress output to:
-
-- Growth posture.
-- Top 3-7 actions in priority order.
-- Top protect item.
-- Top scale item.
-- Top fix-before-scale item.
-- Budget movement.
-- Approval needed.
-- Monitoring trigger.
-- Missing data that materially changes confidence.
-
 ## Guardrails
 
 - Do not invent data, ASINs, terms, campaigns, budgets, margins, competitors, or ranks.
@@ -440,44 +202,3 @@ When the user asks for a short daily operating plan, compress output to:
 - Avoid generic recommendations such as "optimize campaigns," "improve performance," or "monitor results."
 - Tie every recommendation to a metric, reason, risk, confidence level, and monitoring rule.
 - Keep write actions approval-gated when the environment can mutate live Amazon Ads state.
-
-## Example Output Structure
-
-```markdown
-## 1. Executive Decision Summary
-- Current growth posture: Controlled Scale
-- What should be done first: Protect ASIN B0XXXX from BSR decline by restoring profitable exact traffic and fixing stock risk.
-- Biggest growth opportunity: Increase budget on profitable, budget-capped exact campaign for ASIN B0YYYY.
-- Biggest risk: Rising spend on non-converting category traffic while BSR worsens.
-- Budget movement summary: Move spend from high-ACoS discovery targets into exact winners and defensive SP.
-- Overall confidence: Medium, because total sales and inventory are available but competitor rank data is missing.
-
-## 2. Single Prioritized Action Queue
-| Priority | ASIN / Campaign / Keyword | Action Type | Reason | Expected Impact | Risk | Confidence | Timing | Human Approval Required |
-|---:|---|---|---|---|---|---|---|---|
-| P1 | B0XXXX / Exact Winner Campaign | Increase Budget | Profitable, budget-capped 24 of 30 days, 41 orders, strong CVR, BSR improving | Up; headroom ceiling $27/day from out-of-budget hours | TACoS could rise if traffic saturates | High | Today | Yes |
-
-## 3. Protect List
-...
-
-## 4. Growth List
-...
-
-## 5. Fix Before Scaling List
-...
-
-## 6. Budget Reallocation Plan
-...
-
-## 7. Weekly Operating Plan
-...
-
-## 8. Monitoring Rules
-...
-
-## 9. Human Approval Required
-...
-
-## 10. Missing Data / Confidence Notes
-...
-```

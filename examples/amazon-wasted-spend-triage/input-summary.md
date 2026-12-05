@@ -25,7 +25,8 @@ All data is synthetic. The brand `Terrafold`, the ASINs `B0SYNTH001` and `B0SYNT
 | Break-even ACoS (margin before ads) | 35% | 40% |
 | Target CPA (price x 25%) | $10.00 | $13.75 |
 | Baseline CVR (ASIN, all SP campaigns) | 41 / 753 = 5.44% | 10 / 185 = 5.41% |
-| Click gate `max(20, ceil(2 / CVR))` | 37 clicks | 37 clicks |
+| Click gate `max(20, ceil(3 / CVR))` | 56 clicks | 56 clicks |
+| Click gate for clearly irrelevant terms `max(20, ceil(2 / CVR))` | 37 clicks | 37 clicks |
 | Spend gate (1.5x target CPA) | $15.00 | $20.63 |
 | Pause gate (2x target CPA) | $20.00 | $27.50 |
 

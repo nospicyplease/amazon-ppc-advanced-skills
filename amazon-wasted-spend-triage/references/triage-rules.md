@@ -17,7 +17,8 @@ Detailed thresholds, formulas, and decision order for `amazon-wasted-spend-triag
 
 An entity must pass the threshold before it can be `true waste`.
 
-1. Click gate: `min_clicks = max(20, ceil(2 / baseline_CVR))`. With a 10% CVR this is 20 clicks. With a 5.4% CVR it is 37 clicks. With a 4% CVR it is 50 clicks. The reasoning: at the expected conversion rate, the entity should have produced about two orders by now, so zero orders is a signal and not luck.
+1. Click gate: `min_clicks = max(20, ceil(3 / baseline_CVR))`. With a 10% CVR this is 30 clicks. With a 5.4% CVR it is 56 clicks. With a 4% CVR it is 75 clicks. The reasoning: at the expected conversion rate, the entity should have produced about three orders by now. The chance of zero orders by luck is then about 5% (it is about 14% at two expected orders), so zero orders is a signal and not luck.
+   - Clearly irrelevant terms may use `max(20, ceil(2 / baseline_CVR))` (20, 37, and 50 clicks at the CVRs above), because the product mismatch is evidence on its own. Irrelevant means the shopper asked for a different product: an accessory the brand does not sell, a wrong size, or a wrong material. Branded, competitor, own-ASIN, and merely broad or price-led terms (`cheap ...`) use the full gate. State which gate each row used.
 2. Spend gate (zero-order entities): `spend >= 1.5 x target_CPA`. Both gates must pass. A term with 14 clicks and spend above the gate is still `low-sample noise`.
 3. Above-break-even entities with orders: need `orders >= 3`, or `clicks >= min_clicks` and `ACoS > break-even ACoS`. One large order or one expensive order does not qualify.
 4. Irrelevant query family: when every term covered by a proposed negative phrase is irrelevant, the family can pass the gates in aggregate (sum of clicks and spend), even if one variant alone is below them. This applies only to `negative_phrase` rows.

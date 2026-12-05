@@ -35,7 +35,8 @@ Counts are per entity (keyword, target, search term, or campaign) inside the dec
 
 Both gates must pass before a zero-order entity is called waste:
 
-- Click gate: `clicks >= max(20, ceil(2 / baseline_CVR))`. Baseline CVR is the advertised ASIN's conversion rate across campaigns of the same ad type, else the account's.
+- Click gate: `clicks >= max(20, ceil(3 / baseline_CVR))`. At the expected conversion rate the entity should have about three orders by now, so the chance of zero orders by luck is about 5%. Baseline CVR is the advertised ASIN's conversion rate across campaigns of the same ad type, else the account's.
+- Lower click gate for clearly irrelevant terms: `clicks >= max(20, ceil(2 / baseline_CVR))` when the term asks for a different product (an accessory the brand does not sell, a wrong size or material). The mismatch is evidence on its own. Never use the lower gate for branded, competitor, or own-ASIN terms, or when relevance is unclear.
 - Spend gate: `spend >= 1.5 x target_CPA`, where `target_CPA = price x target ACoS`.
 
 | Zero-order action | Gate |
