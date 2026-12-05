@@ -37,10 +37,12 @@ For any explicit audit, print the exact baseline and drop dates used. Do not com
 
 1. Confirm profile/account, marketplace, currency, and timezone.
 2. Validate data freshness and define T-3 anchored (settled) baseline and drop windows; show T-2 and T-1 only as a provisional tail.
-3. Compare account KPIs: sales, orders, spend, ROAS, ACoS, CVR, CPC, impressions, clicks, CTR, and AOV/ASP when available.
-4. Split by SP, SB, and SD when the data supports it.
-5. Classify whether the drop is sales-volume, efficiency, traffic, conversion, AOV/ASP, query/placement mix, control-change, retail-readiness, rank, or market driven.
-6. Output an account-level verdict with exact dates, the primary ad type or scope causing the drop, and whether ASIN-level drilldown is required.
+3. Run the platform-change calendar gate from [platform-change-calendar.md](references/platform-change-calendar.md): list every Amazon measurement, reporting, placement, retail, or event date that the windows straddle, confirm both windows come from the same report system and metric scope, and test each straddled change before blaming the account.
+4. Compare account KPIs: sales, orders, spend, ROAS, ACoS, CVR, CPC, impressions, clicks, CTR, and AOV/ASP when available.
+5. Split by SP, SB, and SD when the data supports it; for SB/SD, split by cost type (CPC vs vCPM) and separate Sponsored Prompts and off-Amazon placement spend where reported.
+6. When Brand Analytics or impression-share data is available, classify the drop as demand decline, share loss, or conversion problem using the share table in the calendar reference.
+7. Classify whether the drop is sales-volume, efficiency, traffic, conversion, AOV/ASP, query/placement mix, control-change, retail-readiness, rank, or market driven.
+8. Output an account-level verdict with exact dates, the primary ad type or scope causing the drop, and whether ASIN-level drilldown is required.
 
 ### Flow 2: ASIN Drop Contribution
 
@@ -127,6 +129,9 @@ Gather, derive from available data, or mark unavailable before diagnosing:
 - Change history: bids, budgets, placements, campaign/ad group/keyword/target/product ad states, negatives added/removed/archived/unarchived, newly enabled or removed keywords/targets, product ad mapping, campaign launches, pauses, portfolio budgets, budget rules, automated rules, bulk edits, and third-party optimization changes.
 - Optimization memory status and event history: check shared optimization memory first, including intent/applied/failed/unknown events, pending evaluations, entity history, and any local-only/spool warnings; use legacy changelogs only as fallback or explicit import evidence.
 - Negative and waste evidence: current negative keyword and negative product-target inventory for affected campaigns/ad groups; zero-order waste for targets, keywords, and search terms across L7, L14, and L30; search-term and target history for affected routes; and timing confidence for any negative or target change.
+- Market denominator and share data when available: Search Query Performance and Search Catalog Performance (Brand Analytics), Search Term Impression Share/Rank, campaign top-of-search impression share, and category benchmarks. Without them, demand decline and share loss cannot be told apart.
+- Report provenance for every window: report system (legacy pages, unified reporting, or API), metric scope (promoted only or including halo), date basis (traffic or conversion date), and attribution window.
+- Placement split including Sponsored Prompts (Prompts report) and off-Amazon placements, plus the per-campaign off-Amazon setting from a bulksheet when available.
 - Competitor/category context: competitor BSR/rank, price, coupon/deal, reviews/ratings, stock, ad visibility, and category demand where available.
 
 ## Diagnostic Gates
@@ -135,6 +140,7 @@ Start every diagnosis with a data reliability and actionability gate:
 
 - Classify the case as `Actionable`, `Directional`, or `Non-actionable`.
 - Print exact windows, freshness, settled-data anchor (T-3) and any provisional days, ad type scope, attribution window, ASIN scope, and any reconciliation gaps.
+- List every platform-change calendar date the windows straddle and its test result. Baseline and drop windows pulled from different report systems or metric scopes make sales, orders, ACoS, and ROAS comparisons `Non-actionable` until both are re-pulled from one source.
 - Flag mixed-ASIN contamination, brand-halo/view-through risk, reporting lag, missing BSR, missing total sales, missing retail readiness, missing competitor data, or weak sample size.
 - For ASIN-scoped work, explicitly state whether product-level KPIs are reliable and whether keyword, target, search-term, negative, bid, and pause actions are `Action-safe`, `Directional only`, or `Blocked` because of mixed-ASIN ad groups, halo/other-SKU attribution, weak sample size, or unresolved retail-readiness risk.
 - For any campaign, keyword, target, or search-term drop, complete the `Negative Keyword/Target Multi-Window Gate` from the diagnostic reference before finalizing. If required reads fail or are unavailable, say the negative gate is incomplete and do not present negative, pause, or bid-cut recommendations as action-safe.
@@ -189,7 +195,7 @@ Start every diagnosis with a data reliability and actionability gate:
 
 Always return these sections, in this order:
 
-1. **Data Reliability And Actionability Gate**: available data, missing data, reconciliation issues, attribution/scope risks, sample-size confidence, and whether bid/budget/negative/pause/relaunch recommendations are action-safe.
+1. **Data Reliability And Actionability Gate**: available data, missing data, report provenance, straddled platform-change dates with test results, reconciliation issues, attribution/scope risks, sample-size confidence, and whether bid/budget/negative/pause/relaunch recommendations are action-safe.
 2. **Executive Verdict**: 3-6 bullets with the most likely cause, confidence, impact, what to do first, and which major causes cannot be ruled out because of missing data.
 3. **Account Drop Sizing**: account KPI bridge, exact baseline/drop dates, SP/SB/SD split, primary ad type or scope causing the drop, and whether ASIN drilldown is required.
 4. **ASIN Drop Contribution**: ranked ASIN table with absolute sales/order loss, percent contribution, parent/variation grouping, and attribution risk.
@@ -206,4 +212,4 @@ Always return these sections, in this order:
 
 ## Diagnostic Reference
 
-Always read [drop-diagnosis-framework.md](references/drop-diagnosis-framework.md) before completing a diagnosis. Use it for cause signatures, decomposition formulas, output table templates, confidence rules, action gates, BSR interpretation, TACoS validation, retail readiness, competitor movement, budget and placement diagnosis, mixed-ASIN contamination, and recommendation safety.
+Always read [drop-diagnosis-framework.md](references/drop-diagnosis-framework.md) and [platform-change-calendar.md](references/platform-change-calendar.md) before completing a diagnosis. The calendar covers dated Amazon measurement, reporting, placement, retail, and event changes, the report-system consistency check, SB/SD settlement, demand/share/conversion classification, extra false-positive checks, and data preservation before legacy reports are deleted. Use it for cause signatures, decomposition formulas, output table templates, confidence rules, action gates, BSR interpretation, TACoS validation, retail readiness, competitor movement, budget and placement diagnosis, mixed-ASIN contamination, and recommendation safety.

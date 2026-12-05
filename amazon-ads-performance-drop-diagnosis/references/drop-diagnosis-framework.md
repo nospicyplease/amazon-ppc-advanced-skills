@@ -46,6 +46,8 @@ Why T-3: ad-attributed orders and sales are credited to the click date and keep 
 - Control-change audit: 14-30 days before the latest trusted reporting date, with special attention to changes before or during the drop window.
 - Retail, rank, and competitor context: 30-90 days when dated history exists, plus current snapshots for offer and listing checks.
 
+Before comparing windows, run the calendar gate and report-system consistency check in [platform-change-calendar.md](platform-change-calendar.md). For SB and SD, 14-day attribution means drop-window sales can keep rising after T-3; follow the settlement rule there.
+
 Do not compare partial current-day data against complete historical windows. If a user supplies exact dates, use those dates and state how they map to baseline, drop, and control-change windows.
 
 ## Repeatable Eight-Flow Diagnosis Checklist
@@ -288,7 +290,7 @@ Likely actions:
 
 ## Placement Mix Diagnosis
 
-For Sponsored Products and other reports where placement data is available, compare Top of Search, Rest of Search, and Product Pages by impressions/day, clicks/day, CPC, CTR, CVR, orders/day, sales/day, ACOS/ROAS, placement modifier, and share of total spend/sales.
+For Sponsored Products and other reports where placement data is available, compare Top of Search, Rest of Search, Product Pages, Sponsored Prompts (US, from 25 Mar 2026), and off-Amazon placements by impressions/day, clicks/day, CPC, CTR, CVR, orders/day, sales/day, ACOS/ROAS, placement modifier, and share of total spend/sales.
 
 Evidence of placement-driven decline:
 
@@ -297,6 +299,8 @@ Evidence of placement-driven decline:
 - Placement CPC rises materially while conversion does not support the higher cost.
 - Placement modifier changes align with the break.
 - A rank-sensitive term loses high-CVR Top of Search exposure.
+- Sponsored Prompts take a growing share of clicks and spend with no control change, CPC rises, and budgets cap earlier in the day.
+- Off-Amazon or creator-content placements take a growing share of spend: CPC falls while CVR falls more, so ACOS can look flat while orders and profit drop. Top of Search and Product Pages modifiers do not control this traffic; the per-campaign off-Amazon setting does.
 
 Likely actions:
 
