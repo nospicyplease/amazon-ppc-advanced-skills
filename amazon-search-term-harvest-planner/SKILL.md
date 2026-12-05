@@ -104,6 +104,7 @@ Classify the row as `BLOCKED` or `NEEDS_DATA`, not `APPROVAL_READY`, when any of
 - Existing exact keyword or product target already covers the normalized term, unless the action is delivery repair for an existing entity.
 - Existing exact exists but is paused, archived, budget-starved, blocked by a negative, or in the wrong destination; classify as `Scale Existing Exact / Delivery Fix`, not duplicate harvest.
 - Existing keyword/target report is missing; classify harvest rows as `NEEDS_DATA`.
+- If clicks or impressions are missing, or the keyword map is partial, harvest rows are `NEEDS_DATA`, never `APPROVAL_REQUIRED`.
 - Current negative map is missing or destination has a negative that would block delivery.
 - Destination campaign/ad group is missing, paused, budget-starved, wrong ASIN, wrong traffic type, or missing exact IDs.
 - Search term is a brand-defense, own-ASIN-defense, launch/rank, or strategic discovery term and the proposed source negative would cut protected traffic.
@@ -120,11 +121,11 @@ Classify the row as `BLOCKED` or `NEEDS_DATA`, not `APPROVAL_READY`, when any of
 Use user-provided thresholds when available. Otherwise use these defaults, adjusted for product price, category, lifecycle stage, and account volume:
 
 - `Harvest Ready`: at least 3 orders, relevant intent, ACoS/CPA within target economics, acceptable CVR, no retail-readiness blocker, duplicate checks passed, current negative checks passed, destination is feasible, and a clear exact destination exists.
-- `Controlled Test`: 1-2 orders or promising CVR/CTR but not enough volume for a confident harvest; use lower bid, limited budget, routing review, or watchlist. Do not default a one-order term to a negative.
+- `Controlled Test`: at least 3 orders (the shared small-step minimum) but not enough volume for a confident harvest; use lower bid, limited budget, routing review, or watchlist. Below 3 orders, use `Watchlist`. Do not default a one-order term to a negative.
 - `Scale Existing Exact`: the term already exists as exact and has enough profitable volume; recommend delivery, bid, budget, state, negative-conflict, or placement review instead of duplicate harvesting.
 - `Product Target Candidate`: search term or purchased ASIN indicates an ASIN target should be tested, with relevance and economics checked.
 - `Bid Down / Keep Learning`: relevant term with orders but above target economics; reduce bid only when current evidence and strategic role support it.
-- `Negative Candidate`: irrelevant or structurally mismatched term, or zero orders and passes both zero-order gates in the shared thresholds (click gate and spend at least 1.5x target CPA) with no strategic defense, launch, ranking, discovery, or recent-order guard reason.
+- `Negative Candidate`: clearly irrelevant term that passes the lower click gate for clearly irrelevant terms and the spend gate in the shared thresholds, or zero orders and passes both zero-order gates in the shared thresholds (click gate and spend at least 1.5x target CPA) with no strategic defense, launch, ranking, discovery, or recent-order guard reason.
 - `Watchlist`: below threshold, missing data, unclear relevance, or strategic role not yet resolved.
 
 Do not overfit tiny samples. If evidence is thin, use `Watchlist`, `Controlled Test`, or `Needs Data`.
@@ -158,6 +159,7 @@ Before recommending an exact harvest, check:
 - The destination campaign/ad group is known or the output clearly proposes one.
 - The destination matches traffic type and business goal: branded, category generic, competitor, own-ASIN defense, rank-growth, profit, discovery, or product targeting.
 - Destination delivery is feasible: enabled state, budget headroom or budget plan, no current negative conflict, correct advertised ASIN/product group, and exact destination IDs when claiming approval readiness.
+- If the planned destination is blocked, keep that row `BLOCKED` and put any alternative destination in a separate row.
 - The advertised ASIN is retail-ready enough for the traffic.
 - The term is relevant to the destination ASIN or product group.
 - The proposed match type, bid direction, budget stance, and negative strategy are explicit.

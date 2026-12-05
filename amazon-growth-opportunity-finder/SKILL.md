@@ -126,6 +126,7 @@ Assign confidence:
 - Good BSR + low ad support = evaluate defense and expansion, but do not assume more ads are incremental.
 - Profitable broad/phrase/auto term = harvest into exact only when order volume, ACoS/CPA, relevance, and traffic type meet threshold.
 - Strong ads + weak reviews/rating/listing = controlled scaling or listing fix, not aggressive scaling.
+- In mixed-ASIN or blended brand/non-brand Sponsored Brands campaigns, recommend segmentation before term-level bid changes unless the matched keyword and CPC are known.
 
 ## Guardrails
 

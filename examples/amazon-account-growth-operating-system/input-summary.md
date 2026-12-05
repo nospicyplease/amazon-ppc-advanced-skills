@@ -5,34 +5,25 @@
 - Marketplace: DE.
 - Brand: anonymized home organization brand.
 - Time window: last 14 complete days versus prior 14 days, with 30-day context.
-- Ad type scope: Sponsored Products complete; Sponsored Brands summary only.
+- Ad type scope: Sponsored Products.
 - Goal: protect revenue and recover profitable growth.
 
 ## Available Upstream Findings
 
-- Drop diagnosis:
-  - ASIN `DE-ORG-01` lost total orders and BSR worsened after a budget cut and coupon expiry.
-  - Exact campaign `SP-DE-ORG-01-EXACT` lost Top of Search traffic.
-  - Actionability is directional because competitor data and full bid history are missing.
+- Drop diagnosis (DE Sponsored Products, last 14 complete days versus prior 14 days):
+  - Campaign `SP-DE-ORG-01-EXACT` (`777777777777`): revenue and BSR worsened after a budget cut and coupon expiry. Confidence medium, gate directional.
 - Growth opportunity finder:
-  - Campaign `SP-DE-ORG-02-AUTO` has two harvestable search terms with 4 and 5 orders.
-  - Campaign `SP-DE-ORG-03-EXACT` is profitable but budget-capped.
+  - Campaign `SP-DE-ORG-03-EXACT` (`999999999999`) is profitable but budget-capped.
   - ASIN `DE-ORG-02` has strong BSR momentum but only 18 days of supply.
-  - Several zero-order terms crossed spend thresholds but may include defensive traffic.
 
-## Available Supporting Data
+## Available Action Candidates
 
-- Campaign, targeting, search term, placement, and Business Reports.
-- Current inventory, Featured Offer / Buy Box status, price, reviews, and rating.
-- BSR history by ASIN.
-- Target ACoS by product group.
+- `account-action-candidates.csv` lists four candidates: budget restoration for `777777777777`, a controlled budget increase for `999999999999`, scale support for `DE-ORG-02`, and a negative phrase for `term-unmapped-01`, a possible defensive zero-order term with no spend or click data.
 
 ## Missing Data
 
-- Competitor price and BSR movement.
-- Organic keyword rank.
-- Exact margin for one child ASIN.
-- Purchased-product leakage data.
+- Competitor price movement and full bid history (named by the drop diagnosis).
+- No raw campaign, search term, placement, inventory, margin, or target ACoS data is supplied; only the upstream findings and action candidates.
 
 ## Assumptions
 

@@ -32,6 +32,8 @@ All data is synthetic. The brand `Fernhollow` and the ASINs `B0SYNTH201` to `B0S
 
 Campaign context: `C-3006` (K-10) was out of budget 25 of 30 days. `C-3004` (K-07) uses dynamic up-and-down bidding with a +50% top-of-search adjustment, which is why its paid CPC ($1.30) is above its bid ($1.00).
 
+K-09's 1.11 blended ratio alone would be just over the 1.10 band and read as a bid decrease; K-09 is held at `NEEDS_DATA` because of the price change, not because of the ratio.
+
 K-09 after the price cut (2026-11-20 to 2026-11-26): 7 days, 28 clicks, 4 orders, $96.00 sales, RPC $3.43. At $24 the margin before ads is 25%, so break-even ACoS now equals the 25% target.
 
 ## Missing Data

@@ -12,22 +12,23 @@
 
 ## Available Data
 
-- Campaign report by day, campaign, budget, spend, impressions, clicks, orders, sales, ACoS, ROAS, CPC, CTR, and CVR.
-- Placement report for Top of Search, Rest of Search, and Product Pages.
-- Search term report for the top 200 search terms by spend.
-- Daily BSR for both child ASINs in the same category.
-- Business Reports by child ASIN: sessions, unit session percentage, ordered units, and ordered revenue.
-- Change notes:
-  - April 30: exact campaign budgets reduced from 90 to 55 and 80 to 50.
-  - May 2: Top of Search modifier reduced from 80% to 25% on one exact campaign.
-  - May 5: coupon expired.
+Two window-total CSVs in `sample-data/`, one row per entity per window:
+
+- `campaign-performance.csv`: for three campaigns, spend, sales, orders, ACoS, daily budget, Top of Search modifier, and budget status (capped or not) per window. Budgets moved from 90 to 55 (`111111111111`) and 80 to 50 (`222222222222`); the Top of Search modifier on `111111111111` moved from 80% to 25%.
+- `business-bsr-readiness.csv`: for `CHILD-A1` and `CHILD-A2`, total ordered units, total revenue, average BSR, Featured Offer win rate, days of supply (A1 45 then 41, A2 32 then 30), target ACoS, and coupon status (active, then expired May 5).
 
 ## Missing Data
 
+- Daily campaign data; impressions, clicks, CPC, CTR, and CVR are not in the export.
+- Placement report and search term report.
+- Daily BSR; only window averages are available.
+- Sessions and unit session percentage.
+- Dated change notes for the budget and Top of Search changes; only the before and after values are known, not the dates.
+- Replenishment lead time.
 - Competitor price, coupon, and BSR movement.
 - Full bid-change history by keyword.
 - Purchased-product report.
-- Exact inventory history by day; current days of supply is available.
+- Exact inventory history by day; days of supply per window is available.
 - Margin by child ASIN; target ACoS is available.
 
 ## Assumptions

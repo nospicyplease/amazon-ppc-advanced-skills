@@ -25,11 +25,13 @@ Counts are per entity (keyword, target, search term, or campaign) inside the dec
 | Decision | Minimum | Below it |
 |---|---|---|
 | Any conclusion beyond "watch" | 30 clicks and 3 orders | `watch` / `hold`, labelled low sample |
-| Small reversible step: harvest to exact at a conservative bid, controlled test, bid decrease of at most 15% | 3 orders | `watch` |
+| Small reversible step: harvest to exact at a conservative bid, controlled test, bid decrease of at most 15% | 3 orders (for a bid decrease, 1-2 orders also qualify when the entity passes the zero-order click gate and ACoS is above break-even) | `watch` |
 | Bid increase of up to 20%, or bid decrease of up to 30% | 10 orders | Smaller step or `watch` |
 | Budget increase on a campaign | 20 orders in the campaign | `hold` with a re-check date |
 | Above-break-even "true waste" with orders | 3 orders and ACoS above break-even, or the zero-order click gate below and ACoS above break-even | Efficiency question, not waste |
 | Scale (raise bid or budget) on a recommendation from an analysis skill | Same as bid increase or budget increase above | `watch` or controlled test |
+
+If the data has no clicks, every click gate is `NEEDS_DATA`. Order counts alone can support `watch`, a controlled test, or a bid decrease of at most 15%; never a negative, pause, harvest marked better than `NEEDS_DATA`, or increase.
 
 ## Zero-Order Waste
 
@@ -54,7 +56,7 @@ Block any negative (exact, phrase, or product target) when the covered traffic h
 
 | Change | Default cap per step |
 |---|---|
-| Bid decrease | 30% (15% with fewer than 10 orders) |
+| Bid decrease | 30% with 10 or more orders; 15% with fewer, including zero-order bid-downs |
 | Bid increase | 20% |
 | Budget decrease | 30% (more only for unused budget that stays above peak daily spend) |
 | Budget increase | 30%, and no more than the out-of-budget headroom estimate |

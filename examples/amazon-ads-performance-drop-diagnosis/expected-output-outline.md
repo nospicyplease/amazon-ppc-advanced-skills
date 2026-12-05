@@ -8,23 +8,24 @@ A good answer should include:
    - Explain whether bid/budget/placement recommendations are action-safe.
 
 2. **Executive Verdict**
-   - Identify the likely timing around April 30 to May 2.
+   - Say the break date can't be determined without daily data and dated change notes; the coupon expiry on May 5 is the only dated event.
    - Separate budget reduction, placement reduction, coupon expiry, and possible competitor factors.
    - Avoid claiming ads caused BSR deterioration unless total unit velocity and timing support the hypothesis.
 
 3. **Drop Timeline**
-   - Show when clicks, orders, total units, CVR, and BSR changed.
-   - Include control changes within +/- 7 days.
+   - Say the timeline can't be determined without daily campaign data, daily BSR, and dated change notes.
+   - Compare the two window totals and list the control changes seen between them (budgets, Top of Search modifier, coupon).
 
 4. **Impact Summary Table**
    - Compare baseline versus drop window using per-day values.
-   - Include traffic, spend, conversion, BSR, and total-sales signals.
+   - Include spend, orders, sales, ACoS, total units, revenue, and average BSR; say traffic and conversion can't be measured without clicks and sessions.
 
 5. **Root-Cause Diagnosis**
    - Separate confirmed facts, likely causes, assumptions, and missing data.
 
 6. **Biggest Losers**
-   - Rank campaigns, placements, search terms, and ASINs by lost orders or sales per day.
+   - Rank campaigns and ASINs by lost orders or sales per day.
+   - Say placement and search-term losers can't be determined without the placement and search term reports.
 
 7. **BSR And Competitor Interpretation**
    - Treat BSR as a velocity signal.
@@ -32,6 +33,7 @@ A good answer should include:
 
 8. **Recommended Actions**
    - Restore or test budget/placement only where history supports qualified traffic.
+   - Block budget increases on the inventory gate: days of supply 41 (A1) and 30 (A2) are below `max(45, lead time + 14)`; lead time is unknown.
    - Do not recommend broad pauses or negatives from partial data.
    - Mark any live write as approval-gated with preflight and readback.
 
