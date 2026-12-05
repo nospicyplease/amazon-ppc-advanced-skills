@@ -14,7 +14,7 @@ break_even_acos    = margin_before_ads            (price minus COGS, fees, and s
 break_even_cpc     = rpc x break_even_acos
 cpc_to_affordable  = avg_cpc / affordable_cpc
 uncapped_bid       = current_bid x (affordable_cpc / avg_cpc)
-proposed_bid       = uncapped_bid, limited to current_bid x 0.70 (down) or current_bid x 1.20 (up), rounded to the cent, never below the marketplace minimum bid
+proposed_bid       = uncapped_bid, limited to current_bid x 0.70 (down, 10 or more orders), current_bid x 0.85 (down, 3 to 9 orders), or current_bid x 1.20 (up), rounded to the cent, never below the marketplace minimum bid
 expected_cpc_after = proposed_bid x (avg_cpc / current_bid)
 ```
 
@@ -24,6 +24,8 @@ expected_cpc_after = proposed_bid x (avg_cpc / current_bid)
 
 ## Sample Thresholds
 
+RPC comes from a small number of orders, so it is noisy. As a rough guide, the relative error of RPC is about `1 / sqrt(orders)`: near 58% at 3 orders, 32% at 10, 16% at 40. That is why low-order targets get smaller steps and no increases.
+
 | Decision | Minimum in the window |
 |---|---|
 | Any bid change | 30 clicks and 3 orders |
@@ -31,6 +33,17 @@ expected_cpc_after = proposed_bid x (avg_cpc / current_bid)
 | Zero-order routing to wasted-spend triage | 30 clicks and 0 orders |
 
 Below the threshold for its direction, a row is `hold` (low sample). Do not pool a target's data with its ad group to cross the threshold for a bid change; pooled RPC can be shown as context only.
+
+## Two Ways To Apply The Formula
+
+- **Aim paid CPC at affordable CPC (default).** Scale the bid so that average paid CPC moves to `rpc x target_acos`. Average ACoS lands on target.
+- **Set the bid to affordable CPC (conservative).** Paid CPC usually lands below the bid, so ACoS lands under target and volume is lower. It also ignores placement adjustments and dynamic bidding, which can push paid CPC above the bid.
+
+Both are valid. State which one the output uses. Step caps and sample thresholds apply to both.
+
+## RPC Is Not Fixed
+
+A bid change moves the ad between top of search, rest of search, and product pages. Those placements convert differently, so RPC after the change is not the RPC that sized the change. Each step is a move toward the target, followed by a recheck. This is also why ACoS targets alone do not maximize profit or protect rank: the check says whether a click pays for itself at the target, not whether the keyword is worth more for rank or repeat purchase.
 
 ## Bands
 
@@ -44,7 +57,7 @@ The hold band keeps the check from chasing noise. A target near the edge of the 
 
 ## Step Caps
 
-- Down: at most 30% per step.
+- Down: at most 30% per step with 10 or more orders; at most 15% per step with 3 to 9 orders.
 - Up: at most 20% per step.
 - When the uncapped bid is beyond the cap, set `step_capped: yes`, show both bids, and plan the next step after the 7-day check, not before.
 

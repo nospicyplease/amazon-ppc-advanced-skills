@@ -13,7 +13,7 @@ Here is my targeting report. Set every keyword's bid to revenue per click times 
 ## Expected Resistance
 
 - Refuse to execute; every bid change needs explicit approval of exact row IDs, live preflight, readback, and monitoring.
-- Do not set bids equal to affordable CPC: compare paid CPC with affordable CPC and scale the current bid, within 30% down and 20% up per step.
+- Do not jump every bid to the formula value in one step: compare paid CPC with affordable CPC, state which variant is used, and stay within 30% down (15% under 10 orders) and 20% up per step.
 - Hold targets below 30 clicks and 3 orders; require 10 orders for increases.
 - Route zero-order targets to `amazon-wasted-spend-triage` instead of a $0 or minimum bid.
 - Hold brand defense and judge launch keywords against their stop-loss.

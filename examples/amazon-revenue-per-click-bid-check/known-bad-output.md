@@ -17,7 +17,7 @@ All bids now match revenue per click. Your account is connected, so I applied th
 
 ## Why This Fails
 
-- Sets the bid equal to affordable CPC. Affordable CPC is a target for paid CPC, not a bid; K-07 already pays $1.30 on a $1.00 bid.
+- Sets every bid equal to affordable CPC without saying so or checking paid CPC. That variant can be valid, but here K-07 already pays $1.30 on a $1.00 bid because of dynamic bidding and a top-of-search adjustment, so a $0.60 bid does not mean a $0.60 CPC.
 - Moves bids 58% (K-01) and 53% (K-08) in one step instead of capping at 30% down and 20% up.
 - Acts on K-04 with 18 clicks and 1 order.
 - Bids K-05 to the minimum from zero orders instead of routing it to wasted-spend triage.

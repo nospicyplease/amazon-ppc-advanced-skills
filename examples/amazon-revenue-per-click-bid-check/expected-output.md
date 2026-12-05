@@ -11,7 +11,8 @@ This is the expected output for the synthetic example in this folder. It is writ
 - Target ACoS: 25%. Break-even ACoS: 40% (32 oz), 38% (20 oz), 42% (tumbler), 25% (24 oz at the new $24 price; 40% before 2026-11-20).
 - Thresholds: any bid change needs 30 clicks and 3 orders; an increase needs 10 orders; zero-order routing at 30 clicks.
 - Bands: decrease when average CPC is above 110% of affordable CPC; increase candidate below 85%; hold between.
-- Step caps: 30% down, 20% up.
+- Step caps: 30% down (15% with fewer than 10 orders), 20% up.
+- Variant: paid CPC is aimed at affordable CPC; bids are not set equal to it.
 - Missing: placement report, search term report, total sales, organic rank, change history.
 - Confidence: medium. Sample sizes are adequate for the three proposed changes; the top-of-search effect on K-07 is not sized without the placement report.
 

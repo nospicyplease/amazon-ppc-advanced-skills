@@ -221,7 +221,7 @@ Key outputs:
 
 Important guardrail:
 
-No bid change below 30 clicks and 3 orders, no increase below 10 orders, no step above 30% down or 20% up, and no bid from blended revenue per click across a price change. Zero-order targets go to `amazon-wasted-spend-triage`; bid-ups in budget-capped campaigns go to `amazon-budget-reallocation-planner`.
+No bid change below 30 clicks and 3 orders, no increase below 10 orders, no step above 30% down (15% under 10 orders) or 20% up, and no bid from blended revenue per click across a price change. Zero-order targets go to `amazon-wasted-spend-triage`; bid-ups in budget-capped campaigns go to `amazon-budget-reallocation-planner`.
 
 ## 8. Rocketcart Amazon Ads Live Review
 

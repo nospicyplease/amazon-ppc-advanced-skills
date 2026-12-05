@@ -5,7 +5,7 @@ A good answer should include:
 1. **Data Coverage And Thresholds**
    - Window, Black Friday excluded, attribution lag, sources, missing data.
    - Target ACoS 25%, break-even ACoS per ASIN, the 24 oz price change.
-   - Sample thresholds (30 clicks and 3 orders; 10 orders for increases), bands (above 1.10, below 0.85), step caps (30% down, 20% up).
+   - Sample thresholds (30 clicks and 3 orders; 10 orders for increases), bands (above 1.10, below 0.85), step caps (30% down, 15% under 10 orders, 20% up).
    - Standalone mode: nothing is `APPROVAL_READY`.
 
 2. **Bid Check Table**
