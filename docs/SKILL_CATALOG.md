@@ -12,6 +12,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | Search-term cleanup, exact harvesting, or Rocketcart live harvest preflight | `amazon-search-term-harvest-planner` | Search term report, targeting/keyword map, destination structure, existing exact/negatives, destination feasibility, economics/readiness; Rocketcart profile and live state when available | Separates harvest, route, negative, bid-down, watchlist, live preflight, execution, and readback decisions with write-readiness statuses | Missing source/destination map, exact keyword map, current negative map, destination feasibility, live profile, exact IDs, or strategic-role context |
 | Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Search term and targeting reports for 30-60 days, campaign structure; margin or break-even ACoS, target ACoS, branded terms, own ASINs, launch dates when available | Separates true waste from strategic, brand defense, launch, and low-sample spend before proposing bid-downs, negatives, or pauses | Missing margin, protection lists, current bids, or current negatives; terms below the sample threshold |
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Campaign report with daily budget, spend, utilization, out-of-budget days or hours; total budget constraint; roles, inventory, margin or target ACoS, and wasted-spend triage output when available | Moves budget from unused budget, waste, over-tolerance strategic spend, or blocked growth into capped winners inside the constraint | Missing current budgets, out-of-budget data, inventory, roles, or constraint; protected campaigns; ASINs below the inventory gate |
+| Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Targeting or keyword report with current bid, clicks, spend, orders, sales; target ACoS; margin or break-even ACoS; roles, bidding strategy, budget pressure, price history, and inventory when available | Compares paid CPC with affordable CPC (revenue per click x target ACoS) and break-even CPC, then proposes step-capped bid changes | Targets below 30 clicks and 3 orders; zero orders; price changes in the window; protected roles; budget-capped campaigns for bid-ups |
 | Rocketcart live Amazon Ads + product-intelligence review | `rocketcart-amazon-ads-live-review` | Rocketcart profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Compares analysis to live Ads state, product readiness, product intelligence, and recent-change context before proposing approval-gated rows | Missing profile, product context, exact IDs, live preflight, approval, or readback |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Source data in private context, tenant-scoped registry, HMAC secret for text-only identifiers, output destination | Preserves exact KPIs and source-plane optimization logic while masking display labels and producing approval packets only | Missing masking registry, HMAC secret, leakage scan, private manifest path, or real-profile dry-run validation |
 
@@ -198,7 +199,31 @@ Important guardrail:
 
 No increase into an ASIN with low or unknown inventory, no step above 30%, and no cut on a protected campaign without justification, a risk note, and owner confirmation. Decreases are read back before increases. Use `amazon-wasted-spend-triage` output as the donor evidence when it exists.
 
-## 7. Rocketcart Amazon Ads Live Review
+## 7. Amazon Revenue Per Click Bid Check
+
+Folder: `amazon-revenue-per-click-bid-check`
+
+Use when an operator asks whether bids are too high or too low, wants bids set from revenue per click, or asks why ACoS is high on specific keywords.
+
+Best for:
+
+- Computing revenue per click, affordable CPC at target ACoS, and break-even CPC per keyword and product target.
+- Finding targets paying more per click than they earn, and proven targets bid well below what they can afford.
+- Keeping bid changes inside sample thresholds and step caps.
+
+Key outputs:
+
+- Thresholds, bands, and step caps used.
+- Bid check table for every target.
+- Action rows (`bid_decrease`, `bid_increase`, `hold`, `investigate`) with current, uncapped, and proposed bid, expected CPC after, and write-readiness status.
+- Held and routed targets: low sample, zero orders, price changes, protected roles, budget-capped campaigns.
+- 3, 7, and 14-day monitoring with rollback rules.
+
+Important guardrail:
+
+No bid change below 30 clicks and 3 orders, no increase below 10 orders, no step above 30% down or 20% up, and no bid from blended revenue per click across a price change. Zero-order targets go to `amazon-wasted-spend-triage`; bid-ups in budget-capped campaigns go to `amazon-budget-reallocation-planner`.
+
+## 8. Rocketcart Amazon Ads Live Review
 
 Folder: `rocketcart-amazon-ads-live-review`
 
@@ -236,7 +261,7 @@ Important guardrail:
 
 This skill does not execute writes by default. Bid, budget, placement, negative, pause, relaunch, or campaign-creation actions require explicit approval, live preflight, exact entity IDs, expected impact and risk, readback, and monitoring.
 
-## 8. Case Camouflage Skill
+## 9. Case Camouflage Skill
 
 Folder: `skills/case-camouflage-skill`
 
@@ -292,5 +317,6 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-search-term-harvest-planner` | Core maintainers |
 | `amazon-wasted-spend-triage` | Core maintainers |
 | `amazon-budget-reallocation-planner` | Core maintainers |
+| `amazon-revenue-per-click-bid-check` | Core maintainers |
 | `rocketcart-amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |

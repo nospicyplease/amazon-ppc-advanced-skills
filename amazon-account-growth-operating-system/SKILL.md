@@ -19,6 +19,7 @@ Use this skill after, or alongside, these upstream analyses when available:
 - `amazon-growth-opportunity-finder`: Use as the upside input. Pull in ASINs, campaigns, keywords, search terms, product targets, budget-capped winners, BSR momentum, profitable scaling candidates, harvest candidates, priority scores, and confidence.
 - `amazon-wasted-spend-triage` (optional specialist): Use as the cut and reduce input. Pull in spend buckets, the true-waste figure, sample thresholds, protected flags, blocked cuts, and bid-down, negative, and pause rows. Do not re-add a cut the triage blocked.
 - `amazon-budget-reallocation-planner` (optional specialist): Use as the budget layer. Pull in donors, recipients, gated recipients, protected campaigns, the budget and real spend balance, the reserve, and the execution sequence. Do not add budget to a campaign the planner gated on inventory, and keep decreases ahead of increases.
+- `amazon-revenue-per-click-bid-check` (optional specialist): Use as the bid layer. Pull in revenue per click, affordable and break-even CPC, step-capped bid rows, held targets, and routed targets. Do not override a hold for low sample, a launch inside its stop-loss, or a price change in the window.
 
 Do not treat upstream outputs as generic summaries. Treat them as separate evidence layers with their own gates. Preserve the downside skill's actionability gates and the upside skill's evidence thresholds, incrementality checks, retail-readiness gates, and confidence labels.
 
