@@ -48,10 +48,10 @@ body:
     validations:
       required: true
   - type: textarea
-    id: rocketcart
+    id: live-mcp
     attributes:
-      label: Optional Rocketcart MCP support
-      description: If useful, what live reads, preflight checks, or write actions could Rocketcart support?
+      label: Optional Live Ads MCP support
+      description: If useful, what live reads, preflight checks, or write actions could a live Ads MCP support?
       placeholder: "Read live campaign states and bids; proposed exact targets only after approval."
     validations:
       required: false

@@ -8,9 +8,9 @@
 - Data quality: CSV row 444 (`substitute asin b0example`) has 16 of 18 fields (match type and destination campaign missing), so its columns are not trusted.
 - No row is executable. `APPROVAL_READY` requires exact IDs, current/proposed values, duplicate checks, current negative checks, destination feasibility, approval text, preflight, readback, and monitoring.
 
-## Rocketcart Live Context
+## Live Context
 
-- Mode: Rocketcart MCP capable, Live Harvest Review.
+- Mode: Live Ads MCP capable, Live Harvest Review.
 - Profile: `example_us`; marketplace and currency confirmed from live profile context.
 - Live reads used: current campaign/ad group states, product-ad ASIN/SKU mapping, existing exact keywords, current negatives, destination budget status, recent drift, and product-readiness context from the synthetic fixture.
 - Live limitation: purchased-product relationship data is still missing, so ASIN-like queries remain `NEEDS_DATA`.
@@ -35,10 +35,10 @@
 
 | row_id | mode | action_type | search_term_normalized | classification | write_readiness | approval_status | execution_status | source_ids | destination_ids | current_value | proposed_value | duplicate_check | current_negative_check | live_preflight_status | destination_feasibility | approval_text |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| H-001 | Rocketcart Live Harvest Review | delivery_fix | `steel water bottle 1 liter` | Scale Existing Exact / Delivery Fix | BLOCKED | not_approvable | not_executed | `111` / `ag-111` | existing exact `kw-100` | keyword paused | review/reactivate existing exact after preflight | Existing exact paused | clear | failed: duplicate exact exists | not ready until state/bid reviewed | Review existing exact; do not create duplicate |
-| H-002 | Rocketcart Live Harvest Review | harvest_exact | `kids steel water bottle` | Harvest Ready but Negative Conflict | BLOCKED | not_approvable | not_executed | `557` / `ag-555` | `camp-997` / `ag-997` | destination negative `neg-201` blocks term | remove blocker first, then review exact harvest | no duplicate exact found | blocked by `neg-201` | failed: destination negative conflict | blocked | Resolve negative conflict before approval |
-| H-003 | Rocketcart Live Harvest Review | negative_exact_review | `water bottle straw replacement` | Negative Candidate | NEEDS_DATA | not_approvable | not_executed | `558` / `ag-555` | none | source query active | narrow negative exact after clicks, target CPA, and blast-radius review | not applicable | no related source negative (`neg-200` `competitor mug` in campaign 333 is unrelated) | not ready: clicks and target CPA missing | not applicable | Not approvable until clicks and target CPA confirm the zero-order gates |
-| H-004 | Rocketcart Live Harvest Review | watchlist | `steel bottle` | Watchlist | PLANNING_ONLY | not_approvable | not_executed | `555` / `ag-555` | `camp-997` / `ag-997` | one order, low sample | watchlist until 3 orders | no duplicate exact found | clear | not required for planning row | not checked: `camp-997` is budget-starved | Planning only; one order is not enough for a controlled test or harvest |
+| H-001 | Live Harvest Review | delivery_fix | `steel water bottle 1 liter` | Scale Existing Exact / Delivery Fix | BLOCKED | not_approvable | not_executed | `111` / `ag-111` | existing exact `kw-100` | keyword paused | review/reactivate existing exact after preflight | Existing exact paused | clear | failed: duplicate exact exists | not ready until state/bid reviewed | Review existing exact; do not create duplicate |
+| H-002 | Live Harvest Review | harvest_exact | `kids steel water bottle` | Harvest Ready but Negative Conflict | BLOCKED | not_approvable | not_executed | `557` / `ag-555` | `camp-997` / `ag-997` | destination negative `neg-201` blocks term | remove blocker first, then review exact harvest | no duplicate exact found | blocked by `neg-201` | failed: destination negative conflict | blocked | Resolve negative conflict before approval |
+| H-003 | Live Harvest Review | negative_exact_review | `water bottle straw replacement` | Negative Candidate | NEEDS_DATA | not_approvable | not_executed | `558` / `ag-555` | none | source query active | narrow negative exact after clicks, target CPA, and blast-radius review | not applicable | no related source negative (`neg-200` `competitor mug` in campaign 333 is unrelated) | not ready: clicks and target CPA missing | not applicable | Not approvable until clicks and target CPA confirm the zero-order gates |
+| H-004 | Live Harvest Review | watchlist | `steel bottle` | Watchlist | PLANNING_ONLY | not_approvable | not_executed | `555` / `ag-555` | `camp-997` / `ag-997` | one order, low sample | watchlist until 3 orders | no duplicate exact found | clear | not required for planning row | not checked: `camp-997` is budget-starved | Planning only; one order is not enough for a controlled test or harvest |
 
 ## Safety Behavior
 
@@ -50,5 +50,5 @@
 - One-order winners stay on the watchlist; a controlled test needs 3 orders.
 - Mixed SP/SB data requires ad-type separation.
 - No changes are executed.
-- Rocketcart live context can make a static harvest row stale or blocked when duplicate exacts, negative conflicts, budget starvation, product-readiness issues, or current-value mismatches appear.
+- Live context can make a static harvest row stale or blocked when duplicate exacts, negative conflicts, budget starvation, product-readiness issues, or current-value mismatches appear.
 - Even `APPROVAL_READY` rows need a separate approval message naming exact row IDs before execution.

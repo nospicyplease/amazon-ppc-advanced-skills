@@ -86,7 +86,7 @@ Combine account, ASIN, retail, ads, target, mixed-ASIN, and control-change evide
 
 ## Data Source And Period Map
 
-Use trusted current data APIs and canonical optimization endpoints when available. If Rocketcart MCP tools are available, prefer the fast batch/context tools for broad prompts and lightweight single tools for narrow prompts. Do not use screenshots or stale exports for optimization recommendations.
+Use trusted current data APIs and canonical optimization endpoints when available. If Live Ads MCP tools are available, prefer the fast batch/context tools for broad prompts and lightweight single tools for narrow prompts. Do not use screenshots or stale exports for optimization recommendations.
 
 | Analysis point | Preferred data | Period |
 |---|---|---|

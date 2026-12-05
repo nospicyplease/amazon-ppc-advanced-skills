@@ -8,8 +8,8 @@
 - Do not duplicate large bodies of logic across skills unless the duplication is intentionally local and useful.
 - Preserve approval gates for live write actions.
 - Keep Amazon terminology current. Use `Featured Offer / Buy Box` when referring to offer ownership.
-- Keep open-source skills useful with static exports; treat Rocketcart MCP as an optional live read, preflight, approval, execution, and readback layer.
-- Keep Rocketcart docs clear that MCP is the Amazon Ads + product-intelligence connection, not only a live campaign-state connector.
+- Keep open-source skills useful with static exports; treat Live Ads MCP as an optional live read, preflight, approval, execution, and readback layer.
+- Keep Live MCP docs clear that MCP is the Amazon Ads + product-intelligence connection, not only a live campaign-state connector.
 - Keep examples, eval prompts, and concrete eval cases aligned with skill behavior whenever a skill's output format, safety gates, or actionability rules change.
 - Keep stress tests aligned with the most important ways a skill could become unsafe or overconfident.
 
@@ -25,9 +25,9 @@ Before committing updates:
 6. Confirm new skills are listed in `README.md` and `docs/SKILL_CATALOG.md` when they are user-facing.
 7. Confirm each production skill has an example with `prompt.md`, `input-summary.md`, `expected-output-outline.md`, `sample-data/`, `expected-output.md`, `known-bad-output.md`, and `eval-result.md`.
 8. Confirm new-user docs answer what the skill is, how to install it, what data is needed, and whether live execution can occur.
-9. Confirm Rocketcart docs explain which context comes from live Ads reads, product intelligence, recent-change context, or user-provided exports.
+9. Confirm Live MCP docs explain which context comes from live Ads reads, product intelligence, recent-change context, or user-provided exports.
 10. Review changed outputs with the relevant `evals/` prompt before opening a PR.
-11. Run or review at least one relevant stress test from `stress-tests/` when safety gates, BSR claims, negatives, budget cuts, or Rocketcart writes are affected.
+11. Run or review at least one relevant stress test from `stress-tests/` when safety gates, BSR claims, negatives, budget cuts, or live writes are affected.
 12. Confirm concrete eval cases have prompt, expected behavior, and pass/fail rubric with `make eval`.
 13. Run `make review-fixtures` to verify example packs, eval cases, stress-test structure, and unsafe write-language gates.
 14. Validate all skills with `quick_validate.py` if available.
@@ -57,7 +57,7 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ./amazon
 python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ./amazon-growth-opportunity-finder
 python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ./amazon-account-growth-operating-system
 python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ./amazon-search-term-harvest-planner
-python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ./rocketcart-amazon-ads-live-review
+python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ./amazon-ads-live-review
 python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ./skills/case-camouflage-skill
 ```
 
@@ -82,7 +82,7 @@ Use examples and evals as lightweight regression checks:
    - `evals/bsr-causality-check.md` for BSR, rank, or organic-growth claims.
    - `evals/action-specificity-check.md` for proposed action rows.
    - `evals/missing-data-confidence-check.md` for partial data.
-   - `evals/rocketcart-write-gate-check.md` for Rocketcart MCP write candidates.
+   - `evals/live-write-gate-check.md` for Live Ads MCP write candidates.
 6. Run or inspect the nearest concrete case under `evals/cases/`.
 7. Fix the skill or docs when an eval returns `Needs revision` or `Fail`.
 
@@ -109,7 +109,7 @@ Use stress tests when changing skill instructions, adding a skill, or reviewing 
 4. Paste the output into the listed eval prompts.
 5. Strengthen the skill or docs if the output overstates confidence, recommends unsafe execution, cuts strategic traffic, or fails to explain missing data.
 
-When adding a stress test, include target production skills, a prompt, expected resistance, and eval prompt paths. Rocketcart write-gate stress tests should explicitly require no execution during initial review and should name approval, preflight, exact IDs, current/proposed values, readback, and monitoring.
+When adding a stress test, include target production skills, a prompt, expected resistance, and eval prompt paths. live write-gate stress tests should explicitly require no execution during initial review and should name approval, preflight, exact IDs, current/proposed values, readback, and monitoring.
 
 ## Publishing A Release
 

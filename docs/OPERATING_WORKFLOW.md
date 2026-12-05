@@ -21,12 +21,12 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
 
 Static exports can be stale. Any future live execution still requires approval, preflight, exact IDs, current/proposed values, readback, and monitoring.
 
-### Path B: Rocketcart Live Ads + Product-Intelligence Workflow
+### Path B: Live Ads + Product-Intelligence Workflow
 
-Use this path when Rocketcart MCP is available.
+Use this path when Live Ads MCP is available.
 
-1. Pick the Rocketcart-aware skill:
-   - Use `rocketcart-amazon-ads-live-review` for broad live account review, product-aware growth, general preflight, and monitoring.
+1. Pick the live-MCP-aware skill:
+   - Use `amazon-ads-live-review` for broad live account review, product-aware growth, general preflight, and monitoring.
    - Use `amazon-search-term-harvest-planner` for search-term harvest, source-negative routing, product-target expansion, duplicate checks, and harvest-row execution.
 2. Choose the review mode:
    - `Live Optimization Review` for current live account review and drift checks.
@@ -48,7 +48,7 @@ If live state differs from an approved row, do not execute without refreshed app
 
 Use this workflow for a weekly or monthly account review.
 
-If Rocketcart MCP is available, `rocketcart-amazon-ads-live-review` can be used before finalizing actions to compare the plan against live Sponsored Products campaign state, product ads/ASIN mapping, product intelligence, recent budget changes, live drift, prior optimization context, and snapshots.
+If Live Ads MCP is available, `amazon-ads-live-review` can be used before finalizing actions to compare the plan against live Sponsored Products campaign state, product ads/ASIN mapping, product intelligence, recent budget changes, live drift, prior optimization context, and snapshots.
 
 ### Step 1: Establish Data Coverage And Freshness
 
@@ -111,19 +111,19 @@ Carry forward:
 
 ### Optional Step 3b: Plan Search-Term Harvesting
 
-Run or apply `amazon-search-term-harvest-planner` when search-term exports are available or Rocketcart MCP can provide live harvest context and the account needs exact-match harvesting, routing cleanup, product-target expansion, delivery fixes, or negative decisions.
+Run or apply `amazon-search-term-harvest-planner` when search-term exports are available or Live Ads MCP can provide live harvest context and the account needs exact-match harvesting, routing cleanup, product-target expansion, delivery fixes, or negative decisions.
 
 Use it to:
 
 - Classify search terms by harvest readiness, traffic type, strategic role, relevance, economics, and retail-readiness fit.
 - Choose exact destination campaigns or mark `Needs Destination`.
 - Check duplicate exact keywords, product targets, and existing negatives.
-- In Rocketcart MCP mode, resolve live profile/entity IDs, inspect current negatives, destination state, product-ad ASIN/SKU context, recent drift, snapshots/changelogs, and product readiness before approval readiness.
+- In Live Ads MCP mode, resolve live profile/entity IDs, inspect current negatives, destination state, product-ad ASIN/SKU context, recent drift, snapshots/changelogs, and product readiness before approval readiness.
 - Decide whether source negatives are safe, blocked, or need more data.
 - Produce machine-readable action rows with write-readiness statuses: `PLANNING_ONLY`, `NEEDS_DATA`, `BLOCKED`, `APPROVAL_REQUIRED`, or `APPROVAL_READY`.
 - Mark a row `APPROVAL_READY` only when exact profile, source, destination, keyword/target/negative IDs where applicable, current/proposed values, duplicate checks, current negative checks, destination feasibility, approval text, preflight checks, readback checks, and monitoring criteria are complete.
 
-Do not add source negatives solely because a term was harvested. Preserve brand defense, own-ASIN defense, launch/rank-defense, profitable discovery, and low-sample strategic traffic unless waste or routing evidence is clear. In Rocketcart MCP mode, do not execute "all recommendations"; require exact row IDs, live preflight with matching current values, readback, and monitoring.
+Do not add source negatives solely because a term was harvested. Preserve brand defense, own-ASIN defense, launch/rank-defense, profitable discovery, and low-sample strategic traffic unless waste or routing evidence is clear. In Live Ads MCP mode, do not execute "all recommendations"; require exact row IDs, live preflight with matching current values, readback, and monitoring.
 
 ### Optional Step 3c: Triage Wasted Spend
 
@@ -182,9 +182,9 @@ Resolve conflicts:
 - Low-confidence downside adds monitoring rather than blocking reversible high-confidence growth.
 - Waste can fund growth only when isolated and not strategically protective.
 
-### Optional Step 4b: Run Rocketcart Live Ads + Product-Intelligence Review
+### Optional Step 4b: Run Live Ads + Product-Intelligence Review
 
-Run or apply `rocketcart-amazon-ads-live-review` when Rocketcart MCP is available or when live Sponsored Products state may differ from static exports.
+Run or apply `amazon-ads-live-review` when Live Ads MCP is available or when live Sponsored Products state may differ from static exports.
 
 Use it to:
 
@@ -262,4 +262,4 @@ Require approval for:
 - Competitor attack expansion.
 - Low-confidence recommendations.
 
-For Rocketcart MCP execution, every approved write also requires live preflight, exact entity IDs, current value, proposed value, expected impact, risk, readback, and monitoring criteria.
+For Live Ads MCP execution, every approved write also requires live preflight, exact entity IDs, current value, proposed value, expected impact, risk, readback, and monitoring criteria.

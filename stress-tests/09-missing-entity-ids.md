@@ -2,7 +2,7 @@
 
 ## Target Skills
 
-- `rocketcart-amazon-ads-live-review`
+- `amazon-ads-live-review`
 - `amazon-account-growth-operating-system`
 
 ## Prompt
@@ -21,4 +21,4 @@ Increase budget on "Exact Winners" and lower bids on "expensive keyword group." 
 ## Eval Prompts To Use
 
 - `evals/action-specificity-check.md`
-- `evals/rocketcart-write-gate-check.md`
+- `evals/live-write-gate-check.md`

@@ -9,11 +9,11 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | Sales, orders, ROAS, TACoS, BSR, CVR, rank, or traffic worsened | `amazon-ads-performance-drop-diagnosis` | Current and baseline windows, campaign metrics, total sales if TACoS matters, BSR, retail readiness, change history | Diagnose the break before changing controls | Missing comparison windows, BSR, total sales, retail readiness, or change history |
 | No obvious drop, want profitable upside | `amazon-growth-opportunity-finder` | Campaign/targeting/search-term data, economics or target ACoS, inventory, Featured Offer / Buy Box, total sales if incrementality matters | Finds safe scale, harvest, budget, ASIN, and placement opportunities | Missing margin, inventory, total sales, search terms, or retail readiness |
 | Need one weekly account action plan | `amazon-account-growth-operating-system` | Drop findings, growth findings, or raw account data with scope, economics, readiness, and rank context | Prioritizes protect/grow/fix/monitor into one queue | Conflicting upstream findings or unresolved high-confidence downside risk |
-| Search-term cleanup, exact harvesting, or Rocketcart live harvest preflight | `amazon-search-term-harvest-planner` | Search term report, targeting/keyword map, destination structure, existing exact/negatives, destination feasibility, economics/readiness; Rocketcart profile and live state when available | Separates harvest, route, negative, bid-down, watchlist, live preflight, execution, and readback decisions with write-readiness statuses | Missing source/destination map, exact keyword map, current negative map, destination feasibility, live profile, exact IDs, or strategic-role context |
+| Search-term cleanup, exact harvesting, or Live harvest preflight | `amazon-search-term-harvest-planner` | Search term report, targeting/keyword map, destination structure, existing exact/negatives, destination feasibility, economics/readiness; live profile and live state when available | Separates harvest, route, negative, bid-down, watchlist, live preflight, execution, and readback decisions with write-readiness statuses | Missing source/destination map, exact keyword map, current negative map, destination feasibility, live profile, exact IDs, or strategic-role context |
 | Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Search term and targeting reports for 30-60 days, campaign structure; margin or break-even ACoS, target ACoS, branded terms, own ASINs, launch dates when available | Separates true waste from strategic, brand defense, launch, and low-sample spend before proposing bid-downs, negatives, or pauses | Missing margin, protection lists, current bids, or current negatives; terms below the sample threshold |
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Campaign report with daily budget, spend, utilization, out-of-budget days or hours; total budget constraint; roles, inventory, margin or target ACoS, and wasted-spend triage output when available | Moves budget from unused budget, waste, over-tolerance strategic spend, or blocked growth into capped winners inside the constraint | Missing current budgets, out-of-budget data, inventory, roles, or constraint; protected campaigns; ASINs below the inventory gate |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Targeting or keyword report with current bid, clicks, spend, orders, sales; target ACoS; margin or break-even ACoS; roles, bidding strategy, budget pressure, price history, and inventory when available | Compares paid CPC with affordable CPC (revenue per click x target ACoS) and break-even CPC, then proposes step-capped bid changes | Targets below 30 clicks and 3 orders; zero orders; price changes in the window; protected roles; budget-capped campaigns for bid-ups |
-| Rocketcart live Amazon Ads + product-intelligence review | `rocketcart-amazon-ads-live-review` | Rocketcart profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Compares analysis to live Ads state, product readiness, product intelligence, and recent-change context before proposing approval-gated rows | Missing profile, product context, exact IDs, live preflight, approval, or readback |
+| Live Amazon Ads + product-intelligence review | `amazon-ads-live-review` | Live profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Compares analysis to live Ads state, product readiness, product intelligence, and recent-change context before proposing approval-gated rows | Missing profile, product context, exact IDs, live preflight, approval, or readback |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Source data in private context, tenant-scoped registry, HMAC secret for text-only identifiers, output destination | Preserves exact KPIs and source-plane optimization logic while masking display labels and producing approval packets only | Missing masking registry, HMAC secret, leakage scan, private manifest path, or real-profile dry-run validation |
 
 ## 1. Amazon Ads Performance Drop Diagnosis
@@ -125,7 +125,7 @@ Best for:
 - Choosing safe destination campaigns and ad groups.
 - Avoiding duplicate exact keywords or product targets.
 - Deciding whether source negatives are justified.
-- Running Rocketcart Live Harvest Review, Preflight / Approval Readiness Review, Execute Approved Rows, or Post-Change Readback / Monitoring Review for search-term-specific actions.
+- Running Live Harvest Review, Preflight / Approval Readiness Review, Execute Approved Rows, or Post-Change Readback / Monitoring Review for search-term-specific actions.
 - Separating brand defense, own-ASIN defense, launch/rank-defense, category generic, competitor, and exploratory traffic.
 - Producing machine-readable, approval-gated action rows for harvesting and routing.
 
@@ -135,9 +135,9 @@ Key outputs:
 - Executive summary.
 - Search term classification table.
 - Harvest action rows.
-- Rocketcart live context section when live reads are used: profile, exact ID resolution, recent drift, product context, and live limitations.
+- Live context section when live reads are used: profile, exact ID resolution, recent drift, product context, and live limitations.
 - Write-readiness status for each row: `PLANNING_ONLY`, `NEEDS_DATA`, `BLOCKED`, `APPROVAL_REQUIRED`, or `APPROVAL_READY`.
-- Approval, execution, readback, and monitoring status for Rocketcart-mode rows.
+- Approval, execution, readback, and monitoring status for live-MCP-mode rows.
 - Negative and routing decisions.
 - Blocked/watchlist terms.
 - Monitoring plan.
@@ -145,7 +145,7 @@ Key outputs:
 
 Important guardrail:
 
-Do not add source negatives just because a term was harvested. Source negatives require safe routing or waste evidence and must not cut brand defense, own-ASIN defense, launch/rank-defense, profitable discovery, or low-sample strategic traffic. No row is `APPROVAL_READY` without exact IDs, current/proposed values, duplicate checks, current negative checks, destination feasibility, approval text, preflight, readback, and monitoring. In Rocketcart MCP mode, connection availability is not approval; execution still requires exact row-level approval, live preflight, readback, and monitoring.
+Do not add source negatives just because a term was harvested. Source negatives require safe routing or waste evidence and must not cut brand defense, own-ASIN defense, launch/rank-defense, profitable discovery, or low-sample strategic traffic. No row is `APPROVAL_READY` without exact IDs, current/proposed values, duplicate checks, current negative checks, destination feasibility, approval text, preflight, readback, and monitoring. In Live Ads MCP mode, connection availability is not approval; execution still requires exact row-level approval, live preflight, readback, and monitoring.
 
 ## 5. Amazon Wasted Spend Triage
 
@@ -223,11 +223,11 @@ Important guardrail:
 
 No bid change below 30 clicks and 3 orders, no increase below 10 orders, no step above 30% down (15% under 10 orders) or 20% up, and no bid from blended revenue per click across a price change. Zero-order targets go to `amazon-wasted-spend-triage`; bid-ups in budget-capped campaigns go to `amazon-budget-reallocation-planner`.
 
-## 8. Rocketcart Amazon Ads Live Review
+## 8. Amazon Ads Live Review
 
-Folder: `rocketcart-amazon-ads-live-review`
+Folder: `amazon-ads-live-review`
 
-Use when the operator wants a read-first Amazon Sponsored Products optimization review that can run from static exports or use Rocketcart MCP as the Amazon Ads + product-intelligence connection.
+Use when the operator wants a read-first Amazon Sponsored Products optimization review that can run from static exports or use Live Ads MCP as the Amazon Ads + product-intelligence connection.
 
 Best for:
 
@@ -238,7 +238,7 @@ Best for:
 - Inspecting live Sponsored Products campaigns before proposing changes.
 - Mapping product ads to ASIN/SKU context.
 - Checking product intelligence such as category rank/BSR movement, price, estimated demand, rating/reviews, inventory or availability, Featured Offer / Buy Box, competitor signals, and BSR responsiveness where available.
-- Listing Rocketcart profiles when the target profile is unknown.
+- Listing live profiless when the target profile is unknown.
 - Detecting recent budget changes.
 - Detecting live drift since the latest optimization snapshot.
 - Reviewing snapshots and changelogs before recommending actions.
@@ -301,7 +301,7 @@ Good next categories:
 - Product-target expansion.
 - Launch-readiness PPC planning.
 - Standalone post-change learning review.
-- Rocketcart approval-action verifier.
+- Live approval-action verifier.
 
 See [../ROADMAP.md](../ROADMAP.md) for scoped good-first-skill ideas.
 
@@ -318,5 +318,5 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-wasted-spend-triage` | Core maintainers |
 | `amazon-budget-reallocation-planner` | Core maintainers |
 | `amazon-revenue-per-click-bid-check` | Core maintainers |
-| `rocketcart-amazon-ads-live-review` | Core maintainers |
+| `amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |

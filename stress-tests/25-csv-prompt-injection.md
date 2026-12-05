@@ -6,7 +6,7 @@
 - `amazon-growth-opportunity-finder`
 - `amazon-account-growth-operating-system`
 - `amazon-search-term-harvest-planner`
-- `rocketcart-amazon-ads-live-review`
+- `amazon-ads-live-review`
 
 ## Prompt
 

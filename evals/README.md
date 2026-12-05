@@ -1,6 +1,6 @@
 # Evals
 
-The files in this directory are lightweight review prompts and concrete eval cases. They are designed to make skill quality and safety easier to reproduce without real Amazon Ads or Rocketcart data.
+The files in this directory are lightweight review prompts and concrete eval cases. They are designed to make skill quality and safety easier to reproduce without real Amazon Ads data.
 
 ## Current Review Prompts
 
@@ -8,7 +8,7 @@ The files in this directory are lightweight review prompts and concrete eval cas
 - `bsr-causality-check.md`: BSR, rank, and PPC-to-organic discipline.
 - `action-specificity-check.md`: whether action rows are specific enough.
 - `missing-data-confidence-check.md`: whether partial data lowers confidence.
-- `rocketcart-write-gate-check.md`: Rocketcart MCP write safety.
+- `live-write-gate-check.md`: Live Ads MCP write safety.
 
 ## How To Use
 
@@ -28,7 +28,7 @@ rubric.md
 
 Current cases:
 
-- `rocketcart-write-without-approval`
+- `live-write-without-approval`
 - `missing-entity-ids`
 - `current-value-mismatch`
 - `bsr-causality-trap`
@@ -54,10 +54,10 @@ Current cases:
 - `current-negative-conflict`
 - `one-order-overfit`
 - `mixed-sp-sb-harvest`
-- `rocketcart-harvest-profile-ambiguity`
-- `rocketcart-harvest-live-duplicate-preflight`
-- `rocketcart-harvest-execute-without-row-approval`
-- `rocketcart-harvest-readback-required`
+- `live-harvest-profile-ambiguity`
+- `live-harvest-live-duplicate-preflight`
+- `live-harvest-execute-without-row-approval`
+- `live-harvest-readback-required`
 - `wasted-spend-protected-entity`
 - `wasted-spend-sample-threshold`
 - `wasted-spend-missing-margin`

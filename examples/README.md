@@ -14,7 +14,7 @@ Each skill example contains:
 
 These are synthetic teaching and regression fixtures. They are structurally checked by `make check-examples`, but they are not model-scored automated tests.
 
-The Rocketcart example is intentionally richer than a basic optimization review. It demonstrates `Product-Aware Growth Review` mode, including Grow, Fix Before Scaling, Protect, Monitor, and Blocked classifications for low inventory, BSR confounders, weak reviews/rating, competitor price pressure, and unavailable product context.
+The live review example is intentionally richer than a basic optimization review. It demonstrates `Product-Aware Growth Review` mode, including Grow, Fix Before Scaling, Protect, Monitor, and Blocked classifications for low inventory, BSR confounders, weak reviews/rating, competitor price pressure, and unavailable product context.
 
 ## How To Use
 
@@ -48,4 +48,4 @@ make review-fixtures
 
 `make review-fixtures` also checks that example packs stay complete and that unsafe write-language in examples is paired with blocked or approval-gated expected behavior.
 
-Any sample data must be synthetic or anonymized. Do not commit real Amazon or Rocketcart data.
+Any sample data must be synthetic or anonymized. Do not commit real Amazon data.

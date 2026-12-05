@@ -19,7 +19,7 @@ Do not depend on or name any specific third-party retail-data vendor. Refer gene
 
 ## Repeatable Drop Analysis Flow
 
-Use this flow in order for every account, ASIN, campaign, marketplace, or product performance-drop diagnosis unless the user explicitly narrows the scope. If Rocketcart tools are available, use Rocketcart trusted data/API paths and canonical optimization endpoints. Screenshots and stale exports are validation inputs only and must not drive optimization recommendations.
+Use this flow in order for every account, ASIN, campaign, marketplace, or product performance-drop diagnosis unless the user explicitly narrows the scope. If live MCP tools are available, use its trusted data/API paths and canonical optimization endpoints. Screenshots and stale exports are validation inputs only and must not drive optimization recommendations.
 
 ### Default Periods
 

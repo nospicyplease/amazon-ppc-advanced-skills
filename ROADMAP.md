@@ -9,14 +9,14 @@ Amazon PPC Advanced Skills should become an open-source library of expert agent 
 - Diagnosing performance drops and account risks.
 - Finding profitable growth opportunities.
 - Turning findings into approval-ready action queues.
-- Teaching safe live-operation patterns for Rocketcart MCP and other execution layers.
+- Teaching safe live-operation patterns for Live Ads MCP and other execution layers.
 
-The skills must remain useful with static exports in Codex or Claude. Rocketcart MCP should be additive: live Amazon Ads reads, product intelligence, recent-change context, preflight checks, snapshots, guarded execution, and readback.
+The skills must remain useful with static exports in Codex or Claude. Live Ads MCP should be additive: live Amazon Ads reads, product intelligence, recent-change context, preflight checks, snapshots, guarded execution, and readback.
 
 ## Near-Term Priorities
 
 1. Contributor foundation: templates, issue templates, roadmap, and clearer install docs.
-2. Harden the Rocketcart MCP bridge skill with anonymized examples and evaluation prompts.
+2. Harden the live review skill with anonymized examples and evaluation prompts.
 3. Add sample prompts and expected outputs for each existing skill.
 4. Add more specialist PPC skills that plug into the existing operating system.
 5. Add validation and evaluation examples that show what good outputs look like.
@@ -32,7 +32,7 @@ The skills must remain useful with static exports in Codex or Claude. Rocketcart
 | `amazon-wasted-spend-triage` | Good-first-skill complete | Sponsored Brands and Sponsored Display examples; an example with missing protection lists. |
 | `amazon-budget-reallocation-planner` | Good-first-skill complete | Portfolio-level budget caps, Sponsored Brands and Sponsored Display budgets, and an example with missing out-of-budget data. |
 | `amazon-revenue-per-click-bid-check` | Good-first-skill complete | Sponsored Brands and Sponsored Display bids, product-target examples, and an example with missing margin. |
-| `rocketcart-amazon-ads-live-review` | Product-aware Rocketcart bridge draft | More full-cycle examples for preflight/readback outcomes and broader Sponsored Brands/Sponsored Display boundaries. |
+| `amazon-ads-live-review` | Product-aware live review skill draft | More full-cycle examples for preflight/readback outcomes and broader Sponsored Brands/Sponsored Display boundaries. |
 
 ## Needed Before v1
 
@@ -89,7 +89,7 @@ Next good first skills:
 
 7. `amazon-post-change-learning-review`
    - Reviews approved PPC changes after execution and classifies each action as worked, failed, inconclusive, or needs more data.
-   - Should work standalone from exports and stay compatible with the Rocketcart bridge's readback, 3-day, 7-day, and 14-day monitoring rules.
+   - Should work standalone from exports and stay compatible with the live review skill's readback, 3-day, 7-day, and 14-day monitoring rules.
 
 ## Advanced Skill Ideas
 
@@ -101,11 +101,11 @@ Next good first skills:
 - Listing-before-spend audit using sessions, CVR, reviews, rating, price, and content signals.
 - Agency account review pack that prepares a client-facing weekly summary.
 
-## Rocketcart MCP Direction
+## Live Ads MCP Direction
 
-The main bridge skill is `rocketcart-amazon-ads-live-review`. It should stay the single entry point for live Sponsored Products optimization review, product-aware growth review, preflight readiness, and post-change readback/monitoring. Future Rocketcart-specific skills should be justified only when they cover a distinct workflow that would make this bridge too broad.
+The main bridge skill is `amazon-ads-live-review`. It should stay the single entry point for live Sponsored Products optimization review, product-aware growth review, preflight readiness, and post-change readback/monitoring. Future live-MCP-specific skills should be justified only when they cover a distinct workflow that would make this bridge too broad.
 
-Rocketcart-aware workflows should follow the same read-first pattern:
+Live-MCP-aware workflows should follow the same read-first pattern:
 
 1. Read live Ads state and historical analytics.
 2. Join product intelligence: ASIN/SKU context, inventory, Featured Offer / Buy Box, category rank/BSR movement, price, reviews/rating, competitor signals, and product readiness where available.
@@ -116,19 +116,18 @@ Rocketcart-aware workflows should follow the same read-first pattern:
 7. Execute only the approved changes.
 8. Read back the resulting state and define monitoring windows.
 
-Open-source skills should describe the workflow even when Rocketcart MCP is unavailable.
+Open-source skills should describe the workflow even when Live Ads MCP is unavailable.
 
-## Rocketcart Upper-Funnel Goals
+## Live Workflow Principles
 
-- Let operators prove value with static exports before they connect live tooling.
-- Make Rocketcart feel like the natural next layer for live Ads reads, product intelligence, drift detection, preflight, readback, and monitoring.
-- Keep trust high by making no-write-by-default behavior obvious in README, examples, evals, and Rocketcart-specific skills.
-- Encourage agencies and AI builders to customize open-source skills while preserving Rocketcart-compatible action rows.
-- Turn repeated contributor ideas into Rocketcart-aware workflows only when live state materially improves safety or execution quality.
+- Let operators get value from static exports before they connect any live tooling.
+- Keep trust high by making no-write-by-default behavior obvious in README, examples, evals, and live-MCP-specific skills.
+- Keep action rows tool-neutral so they work with any MCP server or execution layer that supports preflight and readback.
+- Turn repeated contributor ideas into live-MCP-aware workflows only when live state materially improves safety or execution quality.
 
 ## Success Signals
 
 - Operators can install the repo and run a useful review in under 10 minutes.
 - Contributors can add a new skill without asking how the repo is structured.
 - Skills produce action-ready recommendations without pretending uncertain data is certain.
-- Rocketcart users can graduate from static skill outputs to live guarded execution.
+- Operators can move from static skill outputs to live, approval-gated execution with the MCP tooling they already use.
