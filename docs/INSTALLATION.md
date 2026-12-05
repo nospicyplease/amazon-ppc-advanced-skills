@@ -102,6 +102,10 @@ Installing these open-source skills is separate from connecting Rocketcart MCP. 
 To smoke-test the Rocketcart bridge after install:
 
 ```text
+Use $amazon-revenue-per-click-bid-check to check every keyword and product-target bid against revenue per click for the last 30 days of Sponsored Products data at a 25% target ACoS. Hold low-sample targets, protect brand defense, judge launches against their stop-loss, cap each step, and propose approval-gated rows only. Do not execute anything.
+```
+
+```text
 Use $rocketcart-amazon-ads-live-review in Live Optimization Review mode. I do not have Rocketcart MCP connected yet. Run in standalone mode and tell me the exact Amazon Ads and product data you need for a safe first review. Do not execute anything.
 ```
 

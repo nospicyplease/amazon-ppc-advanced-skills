@@ -1,0 +1,29 @@
+{
+  "_note": "Synthetic fixture. Brand, ASINs, and all numbers are invented.",
+  "account": "example_us",
+  "marketplace": "US",
+  "currency": "USD",
+  "ad_type": "SP",
+  "window": {"start": "2026-10-28", "end": "2026-11-26", "days": 30, "pulled_on": "2026-12-01", "note": "Ends before Black Friday on purpose. Last days before the pull excluded for attribution lag."},
+  "target_acos": 0.25,
+  "branded_terms": ["fernhollow", "fern hollow"],
+  "own_asins": ["B0SYNTH201", "B0SYNTH202", "B0SYNTH203", "B0SYNTH204"],
+  "products": [
+    {"asin": "B0SYNTH201", "name": "Fernhollow insulated water bottle 32 oz", "price": 30.00, "margin_before_ads": 0.40, "days_of_supply": 80, "replenishment_lead_time_days": 40},
+    {"asin": "B0SYNTH202", "name": "Fernhollow insulated water bottle 20 oz", "price": 24.00, "margin_before_ads": 0.38, "days_of_supply": 60, "replenishment_lead_time_days": 40},
+    {"asin": "B0SYNTH203", "name": "Fernhollow insulated tumbler 30 oz", "price": 35.00, "margin_before_ads": 0.42, "days_of_supply": 120, "replenishment_lead_time_days": 40, "launch_date": "2026-10-10", "launch_stop_loss_acos": 0.60},
+    {"asin": "B0SYNTH204", "name": "Fernhollow leakproof bottle 24 oz", "price": 24.00, "margin_before_ads": 0.25, "days_of_supply": 90, "replenishment_lead_time_days": 40,
+     "price_history": [{"from": "2026-10-28", "to": "2026-11-19", "price": 30.00, "margin_before_ads": 0.40}, {"from": "2026-11-20", "price": 24.00, "margin_before_ads": 0.25}],
+     "split_after_price_change": {"days": 7, "clicks": 28, "spend": 28.00, "orders": 4, "sales": 96.00}}
+  ],
+  "campaigns": [
+    {"campaign_id": "C-3001", "role": "scale", "bidding_strategy": "dynamic_down_only", "top_of_search_adjustment": 0, "days_out_of_budget": 2},
+    {"campaign_id": "C-3002", "role": "discovery", "bidding_strategy": "dynamic_down_only", "top_of_search_adjustment": 0, "days_out_of_budget": 0},
+    {"campaign_id": "C-3003", "role": "brand_defense", "bidding_strategy": "fixed", "top_of_search_adjustment": 0, "days_out_of_budget": 0},
+    {"campaign_id": "C-3004", "role": "scale", "bidding_strategy": "dynamic_up_and_down", "top_of_search_adjustment": 0.50, "days_out_of_budget": 1},
+    {"campaign_id": "C-3005", "role": "launch", "bidding_strategy": "dynamic_down_only", "top_of_search_adjustment": 0, "days_out_of_budget": 3},
+    {"campaign_id": "C-3006", "role": "scale", "bidding_strategy": "dynamic_down_only", "top_of_search_adjustment": 0, "days_out_of_budget": 25},
+    {"campaign_id": "C-3007", "role": "scale", "bidding_strategy": "dynamic_down_only", "top_of_search_adjustment": 0, "days_out_of_budget": 0}
+  ],
+  "missing": ["placement_report", "search_term_report", "total_sales_business_report", "organic_rank", "change_history"]
+}

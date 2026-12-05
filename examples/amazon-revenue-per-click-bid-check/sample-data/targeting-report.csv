@@ -1,0 +1,11 @@
+target_id,campaign_id,campaign_name,ad_group_id,ad_type,target_text,match_type,state,advertised_asin,current_bid,impressions,clicks,spend,orders,sales
+K-01,C-3001,SP-32OZ-EXACT,AG-3101,SP,insulated water bottle,exact,enabled,B0SYNTH201,1.80,21000,400,640.00,40,1200.00
+K-02,C-3001,SP-32OZ-EXACT,AG-3101,SP,water bottle 32 oz,exact,enabled,B0SYNTH201,1.20,15500,300,300.00,45,1350.00
+K-03,C-3002,SP-32OZ-PHRASE-BROAD,AG-3201,SP,insulated bottle with straw,phrase,enabled,B0SYNTH201,0.90,19800,250,175.00,30,900.00
+K-04,C-3002,SP-32OZ-PHRASE-BROAD,AG-3201,SP,stainless steel water bottle,broad,enabled,B0SYNTH201,1.00,2100,18,16.20,1,30.00
+K-05,C-3002,SP-32OZ-PHRASE-BROAD,AG-3201,SP,kids water bottle,broad,enabled,B0SYNTH201,0.85,9600,120,96.00,0,0.00
+K-06,C-3003,SP-BRAND-DEFENSE,AG-3301,SP,fernhollow,exact,enabled,B0SYNTH201,0.70,9000,500,250.00,100,3000.00
+K-07,C-3004,SP-20OZ-EXACT,AG-3401,SP,20 oz water bottle,exact,enabled,B0SYNTH202,1.00,12400,200,260.00,20,480.00
+K-08,C-3005,SP-TUMBLER-LAUNCH,AG-3501,SP,insulated tumbler 30 oz,exact,enabled,B0SYNTH203,1.50,10200,150,210.00,12,420.00
+K-09,C-3007,SP-24OZ-EXACT,AG-3701,SP,leakproof water bottle,exact,enabled,B0SYNTH204,1.10,9800,160,160.00,20,576.00
+K-10,C-3006,SP-32OZ-EXACT-HANDLE,AG-3601,SP,water bottle with handle,exact,enabled,B0SYNTH201,0.80,14000,220,154.00,33,990.00

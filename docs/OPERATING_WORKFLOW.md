@@ -13,6 +13,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Search-term harvest: `amazon-search-term-harvest-planner`.
    - Wasted spend: `amazon-wasted-spend-triage`.
    - Budget reallocation: `amazon-budget-reallocation-planner`.
+   - Bid check: `amazon-revenue-per-click-bid-check`.
    - Unified plan: `amazon-account-growth-operating-system`.
 3. State missing data and confidence limits before recommendations.
 4. Produce approval-ready action rows, not live writes.
@@ -149,6 +150,18 @@ Use it to:
 - Leave brand defense, rank defense, and launch campaigns alone unless there is a stated reason and a risk note.
 
 Carry its rows into Step 4 with their execution sequence: decreases read back before increases.
+
+### Optional Step 3e: Check Bids Against Revenue Per Click
+
+Run or apply `amazon-revenue-per-click-bid-check` when ACoS is off target on specific keywords, or the operator asks whether bids are too high or too low.
+
+Use it to:
+
+- Compare each target's paid CPC with its affordable CPC (revenue per click x target ACoS) and break-even CPC.
+- Propose step-capped bid decreases and increases only above the sample threshold.
+- Hand zero-order targets to Step 3c and budget-capped bid-ups to Step 3d.
+
+Carry its rows into Step 4. Do not stack a bid change and a budget change on the same campaign in one cycle without saying which one the monitoring is measuring.
 
 ### Step 4: Orchestrate The Account
 

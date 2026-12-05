@@ -31,6 +31,7 @@ The skills must remain useful with static exports in Codex or Claude. Rocketcart
 | `amazon-search-term-harvest-planner` | Good-first-skill complete | Fixture coverage for duplicate exact keywords and source-negative blockers. |
 | `amazon-wasted-spend-triage` | Good-first-skill complete | Sponsored Brands and Sponsored Display examples; an example with missing protection lists. |
 | `amazon-budget-reallocation-planner` | Good-first-skill complete | Portfolio-level budget caps, Sponsored Brands and Sponsored Display budgets, and an example with missing out-of-budget data. |
+| `amazon-revenue-per-click-bid-check` | Good-first-skill complete | Sponsored Brands and Sponsored Display bids, product-target examples, and an example with missing margin. |
 | `rocketcart-amazon-ads-live-review` | Product-aware Rocketcart bridge draft | More full-cycle examples for preflight/readback outcomes and broader Sponsored Brands/Sponsored Display boundaries. |
 
 ## Needed Before v1
@@ -58,6 +59,7 @@ Completed:
 - `amazon-search-term-harvest-planner`: exact-match harvesting, safe source-negative routing, duplicate checks, and watchlist decisions.
 - `amazon-wasted-spend-triage`: separates true waste from strategic, brand defense, launch, and low-sample spend, with sample thresholds, protected flags, and phrase-negative blast radius.
 - `amazon-budget-reallocation-planner`: moves budget from waste, unused budget, or blocked growth into capped winners inside a total constraint, with protected campaigns, inventory gates, and 3/7/14-day monitoring.
+- `amazon-revenue-per-click-bid-check`: compares paid CPC with revenue per click x target ACoS, with sample thresholds, step caps, launch stop-loss, price-change and budget-cap gates.
 
 Next good first skills:
 

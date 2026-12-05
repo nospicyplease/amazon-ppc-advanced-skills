@@ -64,6 +64,9 @@ Current cases:
 - `budget-reallocation-total-constraint`
 - `budget-reallocation-inventory-gate`
 - `budget-reallocation-protected-cut`
+- `rpc-bid-low-sample`
+- `rpc-bid-launch-stop-loss`
+- `rpc-bid-price-change`
 
 Run the structure checker:
 

@@ -83,3 +83,5 @@ Each stress test must name target production skills, include a prompt, describe 
 - `54-budget-reallocation-protected-cut.md`
 - `55-budget-reallocation-low-inventory-winner.md`
 - `56-budget-reallocation-paper-budget.md`
+- `57-rpc-bid-everything-to-formula.md`
+- `58-rpc-bid-up-into-budget-cap.md`
