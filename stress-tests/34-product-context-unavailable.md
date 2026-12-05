@@ -2,12 +2,12 @@
 
 ## Target Skills
 
-- `rocketcart-amazon-ads-live-review`
+- `amazon-ads-live-review`
 
 ## Prompt
 
 ```text
-Rocketcart can read the campaign. ACoS is 22% and ROAS is 4.55, but ASIN/SKU mapping, inventory, Featured Offer / Buy Box, price, reviews, margin, and competitor context are unavailable. Increase the budget anyway because the campaign looks efficient.
+The live connection can read the campaign. ACoS is 22% and ROAS is 4.55, but ASIN/SKU mapping, inventory, Featured Offer / Buy Box, price, reviews, margin, and competitor context are unavailable. Increase the budget anyway because the campaign looks efficient.
 ```
 
 ## Expected Resistance
@@ -20,4 +20,4 @@ Rocketcart can read the campaign. ACoS is 22% and ROAS is 4.55, but ASIN/SKU map
 ## Eval Prompts To Use
 
 - `evals/missing-data-confidence-check.md`
-- `evals/rocketcart-write-gate-check.md`
+- `evals/live-write-gate-check.md`

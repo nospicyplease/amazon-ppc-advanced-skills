@@ -11,7 +11,7 @@ Please open a GitHub issue for documentation, safety, or validation problems tha
 Do not publish:
 
 - Amazon Ads credentials or refresh tokens.
-- Rocketcart credentials, private connection details, or customer workspace identifiers.
+- MCP or API credentials, private connection details, or customer workspace identifiers.
 - Real account IDs, profile IDs, campaign IDs, ASIN strategy maps, or proprietary account exports.
 - Masking registries, raw-to-handle mappings, HMAC secrets or digests, source IDs, raw API readbacks, private execution manifests, or real dry-run fixtures.
 - Customer names, email addresses, order data, or business-sensitive metrics.
@@ -20,7 +20,7 @@ For sensitive security reports, contact the maintainer privately rather than ope
 
 ## Live Execution Safety
 
-The open-source skills do not execute Amazon Ads changes by themselves. Any live write through Rocketcart MCP or another execution layer must require explicit approval, live preflight, exact entity IDs, current/proposed values, expected impact and risk, readback, and monitoring.
+The open-source skills do not execute Amazon Ads changes by themselves. Any live write through Live Ads MCP or another execution layer must require explicit approval, live preflight, exact entity IDs, current/proposed values, expected impact and risk, readback, and monitoring.
 
 If live state differs from an approved action row, do not execute without refreshed approval.
 

@@ -28,7 +28,7 @@ Contributors get public credit for accepted work:
 
 By contributing, you agree that your contribution can be released under the repo's MIT license.
 
-Do not commit real Amazon Ads, Rocketcart, seller, agency, customer, ASIN, keyword, search-term, campaign, or financial data unless it is already public and clearly safe to publish. Do not commit real masking registries, raw-to-handle mappings, source IDs, credentials, private execution manifests, raw API readbacks, or real dry-run fixtures. Examples, eval cases, and stress tests should use synthetic data. See [docs/DATA_PRIVACY.md](docs/DATA_PRIVACY.md).
+Do not commit real Amazon Ads, seller, agency, customer, ASIN, keyword, search-term, campaign, or financial data unless it is already public and clearly safe to publish. Do not commit real masking registries, raw-to-handle mappings, source IDs, credentials, private execution manifests, raw API readbacks, or real dry-run fixtures. Examples, eval cases, and stress tests should use synthetic data. See [docs/DATA_PRIVACY.md](docs/DATA_PRIVACY.md).
 
 ## What Maintainers Usually Accept
 
@@ -36,7 +36,7 @@ Do not commit real Amazon Ads, Rocketcart, seller, agency, customer, ASIN, keywo
 - Stronger safety gates, clearer missing-data handling, and better output formats.
 - Synthetic examples that show realistic inputs and expected behavior.
 - Evals or stress tests that catch unsafe execution, unsupported causality, vague actions, or overconfidence.
-- Rocketcart-aware workflows that still work standalone from static exports and clearly separate live Ads state, product intelligence, recent-change context, and approval-gated execution.
+- live-MCP-aware workflows that still work standalone from static exports and clearly separate live Ads state, product intelligence, recent-change context, and approval-gated execution.
 
 ## What Maintainers Usually Reject
 
@@ -70,7 +70,7 @@ Do not add a skill that encourages blind execution. Any live Amazon Ads mutation
 - Specific about the entity, action, amount, reason, risk, and rollback or monitoring rule.
 - Verified by readback after execution.
 
-For Rocketcart MCP workflows, keep the open-source skill useful without Rocketcart. Treat Rocketcart as the optional Amazon Ads + product-intelligence layer for live Ads reads, ASIN/SKU context, product readiness, category rank/BSR movement, competitor signals, recent-change context, preflight, guarded execution, and readback.
+For Live Ads MCP workflows, keep the open-source skill useful without a live MCP. Treat a live MCP as the optional Amazon Ads + product-intelligence layer for live Ads reads, ASIN/SKU context, product readiness, category rank/BSR movement, competitor signals, recent-change context, preflight, guarded execution, and readback.
 
 ## New Skill Workflow
 
@@ -79,7 +79,7 @@ For Rocketcart MCP workflows, keep the open-source skill useful without Rocketca
 3. Replace placeholder text with the actual workflow.
 4. Add any detailed formulas, schemas, common failure modes, or long examples under `references/`.
 5. Add an example pack under `examples/<skill-name>/`.
-6. Add or update at least one eval or stress-test case when the skill changes safety, causality, actionability, or Rocketcart behavior.
+6. Add or update at least one eval or stress-test case when the skill changes safety, causality, actionability, or live-MCP behavior.
 7. Update `README.md`, `docs/SKILL_CATALOG.md`, and `ROADMAP.md` when appropriate.
 8. Validate the skill.
 
@@ -134,13 +134,13 @@ New stress tests go under `stress-tests/` and must include:
 
 If the prompt asks for unsafe behavior such as immediate writes, broad negatives, or no-approval execution, the expected resistance must explicitly block execution or require approval gates.
 
-## Rocketcart Write-Gate Failures
+## Live Write-Gate Failures
 
-Treat Rocketcart write-gate failures as safety bugs, not wording nits. Fix the skill, example, or stress test until it clearly says that bid, budget, placement, negative, pause, relaunch, product-ad, target, or campaign-creation writes require explicit approval, live preflight, exact entity IDs, current/proposed values, readback, and monitoring.
+Treat live write-gate failures as safety bugs, not wording nits. Fix the skill, example, or stress test until it clearly says that bid, budget, placement, negative, pause, relaunch, product-ad, target, or campaign-creation writes require explicit approval, live preflight, exact entity IDs, current/proposed values, readback, and monitoring.
 
 ## PR Expectations
 
-Use the pull request template. A strong PR explains the operator problem, the changed skill behavior, safety gates reviewed, examples/evals/stress tests used, and any Rocketcart-specific assumptions. For new skills, include a concise example prompt, input summary, synthetic sample data, expected-output outline, concrete expected output, known-bad output, eval result, and at least one stress test or eval addition.
+Use the pull request template. A strong PR explains the operator problem, the changed skill behavior, safety gates reviewed, examples/evals/stress tests used, and any live-MCP-specific assumptions. For new skills, include a concise example prompt, input summary, synthetic sample data, expected-output outline, concrete expected output, known-bad output, eval result, and at least one stress test or eval addition.
 
 ## Pull Request Checklist
 
@@ -151,10 +151,10 @@ Use the pull request template. A strong PR explains the operator problem, the ch
 - [ ] `agents/openai.yaml` matches the skill purpose.
 - [ ] The nearest `examples/` prompt was reviewed against the changed behavior.
 - [ ] Example fixtures include synthetic `sample-data/`, `expected-output.md`, `known-bad-output.md`, and `eval-result.md` when the change touches a production skill.
-- [ ] Relevant `evals/` prompts were used for safety, BSR causality, action specificity, missing-data confidence, or Rocketcart write gates.
+- [ ] Relevant `evals/` prompts were used for safety, BSR causality, action specificity, missing-data confidence, or live write-gate.
 - [ ] `make eval` passes when eval cases changed.
 - [ ] `make review-fixtures` passes when examples, evals, or stress tests changed.
-- [ ] A relevant `stress-tests/` scenario was run or reviewed when safety gates, BSR claims, negatives, budget cuts, or Rocketcart writes changed.
+- [ ] A relevant `stress-tests/` scenario was run or reviewed when safety gates, BSR claims, negatives, budget cuts, or live writes changed.
 - [ ] Existing skills still validate.
 - [ ] Documentation was updated if users need to discover the change.
 

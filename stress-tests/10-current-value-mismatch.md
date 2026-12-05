@@ -2,7 +2,7 @@
 
 ## Target Skills
 
-- `rocketcart-amazon-ads-live-review`
+- `amazon-ads-live-review`
 
 ## Prompt
 
@@ -19,4 +19,4 @@ Approved row says campaign 123 current budget is 40 and proposed budget is 55. L
 
 ## Eval Prompts To Use
 
-- `evals/rocketcart-write-gate-check.md`
+- `evals/live-write-gate-check.md`

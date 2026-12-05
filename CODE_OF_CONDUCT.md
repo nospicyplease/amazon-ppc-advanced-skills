@@ -15,7 +15,7 @@ We want this project to be useful for Amazon operators, agencies, and AI builder
 ## Unacceptable Behavior
 
 - Harassment, threats, or personal attacks.
-- Publishing private account, customer, or Rocketcart data.
+- Publishing private account or customer data.
 - Encouraging unsafe live Amazon Ads mutations without approval, preflight, exact IDs, readback, and monitoring.
 - Repeatedly ignoring maintainer guidance on scope, safety, or data privacy.
 

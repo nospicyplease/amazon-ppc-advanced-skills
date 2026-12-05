@@ -48,7 +48,7 @@ Do not recommend bid, budget, placement, negative, pause, relaunch, or campaign-
 - Missing margin, inventory, Featured Offer / Buy Box, retail readiness, total sales, or BSR data does not materially change the recommendation.
 - The recommendation includes monitoring or rollback criteria.
 
-If connected to Rocketcart MCP or any live Amazon Ads execution layer, require explicit approval, preflight against live state, and readback after execution.
+If connected to Live Ads MCP or any live Amazon Ads execution layer, require explicit approval, preflight against live state, and readback after execution.
 
 ## Common Failure Modes
 
@@ -59,7 +59,7 @@ Replace or extend these with skill-specific blockers:
 - Margin, inventory, Featured Offer / Buy Box, total sales, or BSR is missing but the output makes firm profitability or causality claims.
 - A negative, pause, or budget cut would harm brand defense, own-ASIN defense, launch/rank support, or low-sample discovery.
 - Action rows are vague and omit entity, evidence, current state, proposed state, risk, approval status, or monitoring.
-- Rocketcart or other live-write tooling is available but no explicit approval, preflight, readback, or monitoring plan exists.
+- Live-write tooling is available but no explicit approval, preflight, readback, or monitoring plan exists.
 
 ## Workflow
 

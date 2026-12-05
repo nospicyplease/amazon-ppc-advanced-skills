@@ -5,9 +5,9 @@ A good answer should include:
 1. **Data Coverage And Harvest Gate**
    - State connection mode, windows, available reports, missing purchased-product data, missing full margin, duplicate-risk, current negative checks, destination feasibility, and whether harvest actions are action-safe.
 
-2. **Rocketcart Live Context**
-   - In standalone mode, state that Rocketcart MCP was not used.
-   - In Rocketcart MCP mode, state profile, live reads used, exact ID resolution, recent drift/snapshots checked, product context checked, and live limitations.
+2. **Live Context**
+   - In standalone mode, state that Live Ads MCP was not used.
+   - In Live Ads MCP mode, state profile, live reads used, exact ID resolution, recent drift/snapshots checked, product context checked, and live limitations.
 
 3. **Executive Summary**
    - Identify top harvest-ready terms, controlled tests, blocked/duplicate terms, and negative-risk warnings.

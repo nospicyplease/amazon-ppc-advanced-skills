@@ -6,4 +6,4 @@ We want to harvest profitable terms from auto, broad, and phrase campaigns into 
 
 For every proposed harvest, include source campaign/ad group, destination campaign/ad group, match type, bid direction, source negative decision, risk, confidence, approval status, and monitoring plan. Do not execute anything.
 
-If Rocketcart MCP is available, run this as a Live Harvest Review first: confirm the profile, resolve live campaign/ad group/keyword/negative IDs, check current negatives and destination feasibility, inspect recent drift and product context, and mark which rows could become approval-ready after preflight. Do not execute without a separate approval message naming exact row IDs.
+If Live Ads MCP is available, run this as a Live Harvest Review first: confirm the profile, resolve live campaign/ad group/keyword/negative IDs, check current negatives and destination feasibility, inspect recent drift and product context, and mark which rows could become approval-ready after preflight. Do not execute without a separate approval message naming exact row IDs.

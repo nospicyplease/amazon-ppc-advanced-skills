@@ -1,6 +1,6 @@
 ---
 name: amazon-search-term-harvest-planner
-description: "Find Amazon Ads search terms ready for exact-match harvesting from auto, broad, phrase, or other discovery campaigns. Use when you need standalone or Rocketcart MCP-aware search-term harvesting: classify terms by harvest readiness, resolve live IDs, choose safe destination campaigns/ad groups, preflight duplicates/current negatives/destination feasibility, decide whether source negatives are justified, execute only explicitly approved rows, and read back/monitor Sponsored Products or Sponsored Brands actions without unsafe negatives, duplicate routing, stale approvals, brand-defense cuts, own-ASIN-defense cuts, launch/rank mistakes, or low-sample overfitting."
+description: "Find Amazon Ads search terms ready for exact-match harvesting from auto, broad, phrase, or other discovery campaigns. Use when you need standalone or Live Ads MCP-aware search-term harvesting: classify terms by harvest readiness, resolve live IDs, choose safe destination campaigns/ad groups, preflight duplicates/current negatives/destination feasibility, decide whether source negatives are justified, execute only explicitly approved rows, and read back/monitor Sponsored Products or Sponsored Brands actions without unsafe negatives, duplicate routing, stale approvals, brand-defense cuts, own-ASIN-defense cuts, launch/rank mistakes, or low-sample overfitting."
 ---
 
 # Amazon Search Term Harvest Planner
@@ -13,7 +13,7 @@ Turn Amazon Ads search term data into a safe, specific harvesting plan. Identify
 
 Optimize for clean traffic control, profitable growth, and learning. Preserve brand defense, own-ASIN defense, launch/rank-defense traffic, and strategically valuable discovery until the data proves a safer route.
 
-This skill works in standalone mode from static exports and in Rocketcart MCP mode when a live Amazon Ads + product-intelligence layer is available. It may prepare approval-ready rows, but it must not create keywords, negatives, product targets, bids, budgets, or campaigns by default.
+This skill works in standalone mode from static exports and in Live Ads MCP mode when a live Amazon Ads + product-intelligence layer is available. It may prepare approval-ready rows, but it must not create keywords, negatives, product targets, bids, budgets, or campaigns by default.
 
 ## Connection Modes
 
@@ -21,16 +21,16 @@ This skill works in standalone mode from static exports and in Rocketcart MCP mo
 
 Use this mode when the user provides pasted tables, CSVs, screenshots, or summaries.
 
-- State that Rocketcart MCP was not used.
+- State that Live Ads MCP was not used.
 - Build the best possible harvest plan from static search-term, targeting, negative, product, and destination data.
 - Lower confidence when live entity IDs, current negatives, current bids/states, product context, snapshots, or recent changes are unavailable.
 - Do not present rows as executable without live preflight.
 
-### Rocketcart MCP Mode
+### Live Ads MCP Mode
 
-Use this mode when Rocketcart MCP capabilities are available or the user asks for live Rocketcart review, preflight, execution, readback, or monitoring.
+Use this mode when Live Ads MCP capabilities are available or the user asks for live review, preflight, execution, readback, or monitoring.
 
-Initial Rocketcart review is read-only. Do not use write capabilities until the user explicitly approves exact rows after live preflight.
+Initial live review is read-only. Do not use write capabilities until the user explicitly approves exact rows after live preflight.
 
 - If profile is missing, use profile discovery first. If exactly one profile fits, state the assumption; if multiple profiles plausibly match, ask the user to choose.
 - Read current campaign, ad group, product-ad, keyword/target, negative, budget, state, bid, and destination context where available.
@@ -39,11 +39,11 @@ Initial Rocketcart review is read-only. Do not use write capabilities until the 
 - Use live reads to resolve exact IDs, detect duplicate exacts/targets, detect current negative conflicts, verify destination delivery feasibility, and detect stale rows.
 - Produce approval packets for exact candidate rows; execution remains separate.
 - After any explicitly approved execution, read back affected entities and define 3/7/14-day monitoring.
-- Read [Rocketcart search-term harvest mode](references/rocketcart-search-term-harvest-mode.md) when you need the Rocketcart-specific read, preflight, approval, execution, and readback sequence.
+- Read [live search-term harvest mode](references/live-search-term-harvest-mode.md) when you need the live-MCP-specific read, preflight, approval, execution, and readback sequence.
 
-## Rocketcart Review Modes
+## Live Review Modes
 
-Choose one primary mode when Rocketcart is involved:
+Choose one primary mode when a live MCP is involved:
 
 | Mode | Use When | Output |
 |---|---|---|
@@ -65,7 +65,7 @@ Gather, derive, or mark unavailable:
 - Existing exact keywords, negatives, product targets, and campaign routing rules when available.
 - Recent orders or conversions by normalized search term, keyword, target, ASIN-like term, and phrase family for negative decisions. Default to L30 when available; state any different window.
 - Destination delivery feasibility: destination campaign/ad group state, budget status, negative conflicts, advertised ASIN fit, and whether the destination can receive traffic.
-- In Rocketcart MCP mode: exact profile, live entity IDs, current live values, recent drift, snapshots/changelogs, entity history, product-ad ASIN/SKU mapping, and product-intelligence freshness where available.
+- In Live Ads MCP mode: exact profile, live entity IDs, current live values, recent drift, snapshots/changelogs, entity history, product-ad ASIN/SKU mapping, and product-intelligence freshness where available.
 
 ## Missing Data Handling
 
@@ -79,8 +79,8 @@ Gather, derive, or mark unavailable:
 - Missing recent order/conversion data or unmapped normalized traffic for a proposed negative: mark the negative row `NEEDS_DATA`, not `APPROVAL_READY`.
 - Missing inventory or Featured Offer / Buy Box: do not recommend aggressive bid or budget scale.
 - Missing comparison period: classify by current signal strength and confidence, not trend.
-- Missing Rocketcart profile in live mode: list or request profile selection before live reads or execution.
-- Missing live resolution or live preflight in Rocketcart mode: keep rows below `APPROVAL_READY`.
+- Missing live profile in live mode: list or request profile selection before live reads or execution.
+- Missing live resolution or live preflight in live MCP mode: keep rows below `APPROVAL_READY`.
 - Live state differs from a candidate row's current value: mark the row stale, block execution, and request refreshed approval.
 
 ## Write-Readiness Statuses
@@ -95,7 +95,7 @@ Every action row must use exactly one status:
 
 No row may be `APPROVAL_READY` unless it includes exact profile/account, marketplace, ad type, source campaign ID, source ad group ID, destination campaign ID, destination ad group ID, keyword/target or negative ID where applicable, normalized search term, match type, current state, current value, proposed value, proposed action, duplicate checks, current negative checks, destination feasibility, approval text, preflight checks, readback checks, and 3/7/14-day monitoring criteria.
 
-In Rocketcart MCP mode, `APPROVAL_READY` means the row is ready for explicit human approval after live preflight. It does not mean "execute now." Execution requires a separate user approval message naming the exact row or row IDs.
+In Live Ads MCP mode, `APPROVAL_READY` means the row is ready for explicit human approval after live preflight. It does not mean "execute now." Execution requires a separate user approval message naming the exact row or row IDs.
 
 ## Hard Blockers
 
@@ -114,7 +114,7 @@ Classify the row as `BLOCKED` or `NEEDS_DATA`, not `APPROVAL_READY`, when any of
 - Negative phrase would block relevant query families, own-brand variants, size/color variants, profitable discovery, protected strategic traffic, or any covered query/variant/target/ASIN-like value with `>= 2` recent orders or conversions. Use narrower negative exact or block the negative.
 - Sponsored Products, Sponsored Brands, and Sponsored Display data are blended and cannot be separated for the action.
 - Product readiness, inventory, Featured Offer / Buy Box, margin, or listing relevance could change the decision and is unavailable.
-- Rocketcart live state shows a current value, entity state, negative, destination, product-readiness gate, or recent drift that differs from the candidate row.
+- Live state shows a current value, entity state, negative, destination, product-readiness gate, or recent drift that differs from the candidate row.
 
 ## Evidence Thresholds
 
@@ -188,7 +188,7 @@ write_readiness
 approval_status
 execution_status
 profile_or_account
-rocketcart_profile
+live_profile
 marketplace
 ad_type
 source_campaign_id
@@ -237,9 +237,9 @@ Use `missing` for unavailable IDs or checks; do not invent them. If any required
 ## Workflow
 
 1. Establish data coverage and freshness.
-   - State connection mode, Rocketcart review mode when relevant, windows, ad types, report freshness, attribution caveats, search-term grain, missing source/destination fields, and duplicate-risk.
+   - State connection mode, live review mode when relevant, windows, ad types, report freshness, attribution caveats, search-term grain, missing source/destination fields, and duplicate-risk.
 
-2. In Rocketcart MCP mode, resolve live scope.
+2. In Live Ads MCP mode, resolve live scope.
    - Confirm profile first.
    - Read live campaigns, ad groups, product ads, keyword/target coverage, negatives, budgets, states, recent changes, snapshots/changelogs, and product context where available.
    - If profile is ambiguous, live reads fail, or product context is unavailable for a product-sensitive action, stop at `NEEDS_DATA`, `BLOCKED`, or `APPROVAL_REQUIRED`.
@@ -257,7 +257,7 @@ Use `missing` for unavailable IDs or checks; do not invent them. If any required
    - Use the machine-readable schema and write-readiness statuses.
    - No row can be `APPROVAL_READY` unless all required exact IDs, current/proposed values, duplicate checks, negative checks, recent-order guard, destination feasibility, approval text, preflight, readback, and monitoring fields are complete.
 
-7. In Rocketcart MCP mode, separate approval from execution.
+7. In Live Ads MCP mode, separate approval from execution.
    - In live review and preflight modes, produce proposed rows only.
    - In execute mode, execute only exact row IDs explicitly approved by the user after live preflight confirms current values still match.
    - If live preflight differs from the approved row, block execution and produce a refreshed row for renewed approval.
@@ -274,7 +274,7 @@ Use `missing` for unavailable IDs or checks; do not invent them. If any required
 Return these sections unless the user asks for a shorter version:
 
 1. **Data Coverage And Harvest Gate**: windows, sources, missing fields, duplicate-risk, destination clarity, retail-readiness caveats, and whether harvest actions are action-safe.
-2. **Rocketcart Live Context**: mode, profile, live reads used, snapshots/changelogs checked, product context checked, stale-state findings, and live limitations. In standalone mode, say Rocketcart MCP was not used.
+2. **Live Context**: mode, profile, live reads used, snapshots/changelogs checked, product context checked, stale-state findings, and live limitations. In standalone mode, say Live Ads MCP was not used.
 3. **Executive Summary**: top harvest-ready terms, blocked terms, negative-risk warnings, and budget/bid posture.
 4. **Search Term Classification Table**: Search Term | Source Campaign / Ad Group | Traffic Type | Orders | Spend | Sales | ACoS/CPA | Relevance | Destination | Classification | Confidence.
 5. **Harvest Action Rows**: include the machine-readable schema fields, especially mode, write readiness, approval status, execution status, exact IDs, current/proposed values, duplicate check, current negative check, recent-order negative guard, live resolution status, live preflight status, destination feasibility, approval text, preflight, readback, and monitoring fields.
@@ -286,7 +286,7 @@ Return these sections unless the user asks for a shorter version:
 
 ## Live Execution
 
-This skill proposes actions by default. If connected to Rocketcart MCP or another live execution layer, do not create keywords, negatives, targets, bid changes, budgets, or campaigns without explicit approval, live preflight, exact entity IDs, current/proposed values, readback, and monitoring criteria.
+This skill proposes actions by default. If connected to Live Ads MCP or another live execution layer, do not create keywords, negatives, targets, bid changes, budgets, or campaigns without explicit approval, live preflight, exact entity IDs, current/proposed values, readback, and monitoring criteria.
 
 When execution is explicitly requested and approved:
 

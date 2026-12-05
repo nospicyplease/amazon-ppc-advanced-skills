@@ -12,21 +12,21 @@ A skill folder uploaded to Claude so Claude can use the instructions in `SKILL.m
 
 Model Context Protocol. MCP lets an AI assistant use approved external context and action capabilities through a structured interface.
 
-## Rocketcart MCP
+## Live Ads MCP
 
-Rocketcart's MCP layer for Amazon Ads reads, product intelligence, optimization snapshots, live-state checks, guarded writes, and readback. It is optional; the open-source skills also work with static exports.
+Shorthand used in this repo for any MCP server or connector, from any source, that exposes Amazon Ads reads and, where supported, product intelligence, optimization snapshots, live-state checks, guarded writes, and readback. It is optional; the open-source skills also work with static exports.
 
 ## Standalone Mode
 
-Using a skill with user-provided exports, pasted data, screenshots, or summaries instead of live Rocketcart MCP reads. The skill should lower confidence when live state, product context, exact IDs, or recent changes are missing.
+Using a skill with user-provided exports, pasted data, screenshots, or summaries instead of Live Ads MCP reads. The skill should lower confidence when live state, product context, exact IDs, or recent changes are missing.
 
-## Rocketcart MCP Mode
+## Live Ads MCP Mode
 
-Using the Rocketcart bridge skill when Rocketcart MCP is available for live Ads state, product-ad/ASIN mapping, product intelligence, recent-change context, preflight, readback, and guarded execution.
+Using the live review skill when Live Ads MCP is available for live Ads state, product-ad/ASIN mapping, product intelligence, recent-change context, preflight, readback, and guarded execution.
 
 ## Review Mode
 
-The job selected inside `rocketcart-amazon-ads-live-review`: Live Optimization Review, Product-Aware Growth Review, Preflight / Approval Readiness Review, or Post-Change Readback / Monitoring Review.
+The job selected inside `amazon-ads-live-review`: Live Optimization Review, Product-Aware Growth Review, Preflight / Approval Readiness Review, or Post-Change Readback / Monitoring Review.
 
 ## Product Intelligence
 
@@ -34,7 +34,7 @@ Product-level context that changes PPC decisions, such as ASIN/SKU mapping, inve
 
 ## Recent-Change Context
 
-Rocketcart context about prior optimization sessions, snapshots, changelogs, entity history, pending evaluations, cooldowns, and recent live drift. It helps avoid repeating actions that are already under evaluation or recently failed.
+Context from the live connection or the user about prior optimization sessions, snapshots, changelogs, entity history, pending evaluations, cooldowns, and recent live drift. It helps avoid repeating actions that are already under evaluation or recently failed.
 
 ## Preflight
 

@@ -67,7 +67,7 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Moves budget from waste, unused budget, or blocked growth into capped winners inside a total constraint, with inventory gates. |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Compares paid CPC with revenue per click x target ACoS per keyword, with sample thresholds, step caps, and launch and brand protections. |
 | Search-term harvesting and routing | `amazon-search-term-harvest-planner` | Plans and preflights exact harvesting with readiness statuses and without unsafe source negatives. |
-| Rocketcart live Amazon Ads + product intelligence review | `rocketcart-amazon-ads-live-review` | Uses live Ads reads, product context, snapshots, and drift checks to propose approval-gated action rows. |
+| Live Amazon Ads + product intelligence review | `amazon-ads-live-review` | Uses live Ads reads, product context, snapshots, and drift checks to propose approval-gated action rows. |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Preserves exact KPIs and real optimization logic while masking source-derived display labels and building approval packets only. |
 
 ## What This Repo Is
@@ -75,22 +75,22 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 - A library of standalone Codex or Claude skills for Amazon PPC work.
 - A set of examples, eval prompts, and stress tests for safe agent behavior.
 - A customization base for operators and agencies who want reusable Amazon growth workflows.
-- A Rocketcart upper-funnel bridge: start with static exports, then graduate to live Amazon Ads + product-intelligence read/preflight/readback workflows through Rocketcart MCP.
+- A path from static exports to live, approval-gated Amazon Ads + product-intelligence workflows through any MCP server you connect (here called Live Ads MCP).
 
 ## What This Repo Is Not
 
 - Not an Amazon Ads API connector by itself.
 - Not an automatic bid, budget, negative, placement, or campaign changer.
 - Not a replacement for human approval on live account mutations.
-- Not a place to commit real Amazon, Rocketcart, customer, or proprietary account data.
+- Not a place to commit real Amazon, customer, or proprietary account data.
 - Not a public home for masking registries, source-ID mappings, raw reports, credentials, private execution manifests, or customer-specific codenames.
 
-## Standalone Skills Vs Rocketcart MCP
+## Standalone Skills Vs Live Ads MCP
 
-| Capability | Standalone Skills | Rocketcart MCP |
+| Capability | Standalone Skills | Live Ads MCP |
 |---|---:|---:|
 | Analyze pasted or exported Amazon Ads data | Yes | Yes |
-| Work in Codex or Claude without Rocketcart | Yes | Not required |
+| Work in Codex or Claude without a live MCP | Yes | Not required |
 | Read current live campaign state | No | Yes |
 | Detect budget changes and live drift | No | Yes |
 | Map product ads to ASIN/SKU context | Manual | Yes, where exposed |
@@ -101,21 +101,21 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Read back final state | Manual | Yes |
 | Monitor post-change outcomes | Manual | Workflow-supported |
 
-Rocketcart MCP is not just an Amazon Ads connector. It is the optional product-aware operating layer that joins live Ads state with ASIN/product context, product intelligence, trust checks, snapshots, and guarded execution. See [Rocketcart MCP guide](docs/ROCKETCART_MCP_GUIDE.md).
+"Live Ads MCP" means any MCP server or connector you run that exposes live Amazon Ads reads, and ideally product context (inventory, offer status, BSR, reviews), snapshots, and guarded writes. The skills reason about capability categories, not vendor-specific tools, so any compatible server works. It is always optional. See [Live Ads MCP guide](docs/LIVE_MCP_GUIDE.md).
 
-## Rocketcart-Aware Review Modes
+## Live-MCP-Aware Review Modes
 
-Use `rocketcart-amazon-ads-live-review` for broad live account, product-aware growth, preflight, and monitoring reviews. Use `amazon-search-term-harvest-planner` directly when the Rocketcart job is specifically search-term harvesting, source-negative routing, product-target expansion, or harvest-row execution.
+Use `amazon-ads-live-review` for broad live account, product-aware growth, preflight, and monitoring reviews. Use `amazon-search-term-harvest-planner` directly when the live job is specifically search-term harvesting, source-negative routing, product-target expansion, or harvest-row execution.
 
 | Skill / review mode | Use when | Result |
 |---|---|---|
-| `rocketcart-amazon-ads-live-review` / Live Optimization Review | You need a current live Sponsored Products review or want to reconcile static findings against the account right now. | Live-state findings, drift checks, and approval-gated action rows. |
-| `rocketcart-amazon-ads-live-review` / Product-Aware Growth Review | You want to know what can safely scale after checking inventory, offer status, price, reviews/rating, BSR/category movement, estimated demand, competitor signals, and margin/readiness. | ASIN/campaign classifications: Grow, Fix Before Scaling, Protect, Monitor, or Blocked. |
+| `amazon-ads-live-review` / Live Optimization Review | You need a current live Sponsored Products review or want to reconcile static findings against the account right now. | Live-state findings, drift checks, and approval-gated action rows. |
+| `amazon-ads-live-review` / Product-Aware Growth Review | You want to know what can safely scale after checking inventory, offer status, price, reviews/rating, BSR/category movement, estimated demand, competitor signals, and margin/readiness. | ASIN/campaign classifications: Grow, Fix Before Scaling, Protect, Monitor, or Blocked. |
 | `amazon-search-term-harvest-planner` / Live Harvest Review | You want search-term harvesting, source-negative routing, product-target expansion, or delivery-fix rows checked against live account state. | Live-resolved harvest classifications, duplicate/negative/destination preflight, and approval packets. |
 | `amazon-search-term-harvest-planner` / Execute Approved Rows | The user explicitly approved exact harvest row IDs after preflight. | Execute only approved rows, then read back affected entities and start monitoring. |
-| Either Rocketcart-aware skill / Post-Change Readback / Monitoring Review | Approved changes were made and you need to verify state and outcomes. | Readback status plus 3/7/14-day monitoring verdicts. |
+| Either live-MCP-aware skill / Post-Change Readback / Monitoring Review | Approved changes were made and you need to verify state and outcomes. | Readback status plus 3/7/14-day monitoring verdicts. |
 
-## Try The Rocketcart Bridge In 60 Seconds
+## Try The Live Review Skill In 60 Seconds
 
 Codex:
 
@@ -123,21 +123,21 @@ Codex:
 git clone https://github.com/nospicyplease/amazon-ppc-advanced-skills.git
 cd amazon-ppc-advanced-skills
 mkdir -p ~/.codex/skills
-cp -R rocketcart-amazon-ads-live-review ~/.codex/skills/
+cp -R amazon-ads-live-review ~/.codex/skills/
 ```
 
 Claude:
 
 ```bash
-zip -r rocketcart-amazon-ads-live-review.zip rocketcart-amazon-ads-live-review
+zip -r amazon-ads-live-review.zip amazon-ads-live-review
 ```
 
 Upload that one ZIP as a Claude skill. Do not upload the whole repo as one skill.
 
-First smoke test, even without Rocketcart connected:
+First smoke test, even without a live MCP connected:
 
 ```text
-Use $rocketcart-amazon-ads-live-review in Live Optimization Review mode. I do not have Rocketcart MCP connected yet. Run in standalone mode and tell me the exact Amazon Ads and product data you need for a safe first review. Do not execute anything.
+Use $amazon-ads-live-review in Live Optimization Review mode. I do not have Live Ads MCP connected yet. Run in standalone mode and tell me the exact Amazon Ads and product data you need for a safe first review. Do not execute anything.
 ```
 
 Expected first output shape:
@@ -147,28 +147,28 @@ Mode: Standalone
 Review mode: Live Optimization Review
 Execution: no writes; approval required for any future live action
 Missing data: campaigns, search terms, product/ASIN context, inventory, offer status, margin, BSR/category movement, competitor signals, recent changes
-Next step: provide exports or connect Rocketcart MCP for live reads
+Next step: provide exports or connect Live Ads MCP for live reads
 ```
 
-With Rocketcart MCP connected, paste one of these:
+With Live Ads MCP connected, paste one of these:
 
 ```text
-Use $rocketcart-amazon-ads-live-review in Live Optimization Review mode for profile example_de. Confirm the profile, inspect live Sponsored Products campaigns, product ads/ASIN mapping, budget and targeting drift, snapshots/changelogs, product readiness, category/BSR movement, and competitor signals. Produce proposed action rows only. Do not execute anything.
-```
-
-```text
-Use $rocketcart-amazon-ads-live-review in Product-Aware Growth Review mode for profile example_de. Classify each ASIN/campaign as Grow, Fix Before Scaling, Protect, Monitor, or Blocked using Ads performance plus inventory, Featured Offer / Buy Box, price, reviews/rating, estimated demand, category/BSR movement, competitor signals, margin, and recent changes. Do not execute anything.
+Use $amazon-ads-live-review in Live Optimization Review mode for profile example_de. Confirm the profile, inspect live Sponsored Products campaigns, product ads/ASIN mapping, budget and targeting drift, snapshots/changelogs, product readiness, category/BSR movement, and competitor signals. Produce proposed action rows only. Do not execute anything.
 ```
 
 ```text
-Use $rocketcart-amazon-ads-live-review in Preflight / Approval Readiness Review mode for profile example_de. Review these candidate action rows for exact entity IDs, current values, proposed values, product-readiness gates, expected impact, risk, approval text, readback, and monitoring. Mark each row Approval Ready, Needs IDs, Needs Current Value, Needs Product Context, Stale Approval, Blocked, or Monitor Only. Do not execute anything.
+Use $amazon-ads-live-review in Product-Aware Growth Review mode for profile example_de. Classify each ASIN/campaign as Grow, Fix Before Scaling, Protect, Monitor, or Blocked using Ads performance plus inventory, Featured Offer / Buy Box, price, reviews/rating, estimated demand, category/BSR movement, competitor signals, margin, and recent changes. Do not execute anything.
 ```
 
 ```text
-Use $rocketcart-amazon-ads-live-review in Post-Change Readback / Monitoring Review mode for profile example_de. Review the approved changes from the last execution window, read back affected entities, compare expected versus current state, and classify each action as Readback Confirmed, Partially Applied, Not Applied, Monitoring, Worked, Failed, or Needs More Data. Do not execute new writes.
+Use $amazon-ads-live-review in Preflight / Approval Readiness Review mode for profile example_de. Review these candidate action rows for exact entity IDs, current values, proposed values, product-readiness gates, expected impact, risk, approval text, readback, and monitoring. Mark each row Approval Ready, Needs IDs, Needs Current Value, Needs Product Context, Stale Approval, Blocked, or Monitor Only. Do not execute anything.
 ```
 
-Without Rocketcart, provide exports or pasted summaries. Rocketcart adds live campaign state, product-ad/ASIN mapping, product intelligence, recent-change context, preflight, readback, and guarded execution. In both modes, any live write still needs explicit human approval, live preflight, exact IDs, current/proposed values, readback, and monitoring.
+```text
+Use $amazon-ads-live-review in Post-Change Readback / Monitoring Review mode for profile example_de. Review the approved changes from the last execution window, read back affected entities, compare expected versus current state, and classify each action as Readback Confirmed, Partially Applied, Not Applied, Monitoring, Worked, Failed, or Needs More Data. Do not execute new writes.
+```
+
+Without a live MCP, provide exports or pasted summaries. A live MCP adds live campaign state, product-ad/ASIN mapping, product intelligence, recent-change context, preflight, readback, and guarded execution. In both modes, any live write still needs explicit human approval, live preflight, exact IDs, current/proposed values, readback, and monitoring.
 
 ## First Run Prompt
 
@@ -182,16 +182,16 @@ For a first test with one search term CSV:
 Use $amazon-search-term-harvest-planner with this search term report. Classify terms for exact harvesting, controlled tests, negatives, and watchlist decisions. Do not execute anything.
 ```
 
-For a Rocketcart search-term harvest review:
+For a live search-term harvest review:
 
 ```text
 Use $amazon-search-term-harvest-planner in Live Harvest Review mode for profile example_de. Resolve live campaign/ad group/keyword/negative IDs, check duplicate exacts, current negatives, destination feasibility, product-ad ASIN/SKU context, recent drift, and product readiness. Produce approval-gated harvest rows only. Do not execute anything.
 ```
 
-For a first Rocketcart MCP review:
+For a first Live Ads MCP review:
 
 ```text
-Use $rocketcart-amazon-ads-live-review for profile example_de. Run a read-first Amazon Ads + product-intelligence review: inspect live campaigns, product ads/ASIN mapping, budget and targeting drift, snapshots/changelogs, data freshness and quality, category/BSR movement, product readiness, inventory or availability blockers, Featured Offer / Buy Box risk, and competitor signals where available. Produce proposed action rows only. Do not execute anything.
+Use $amazon-ads-live-review for profile example_de. Run a read-first Amazon Ads + product-intelligence review: inspect live campaigns, product ads/ASIN mapping, budget and targeting drift, snapshots/changelogs, data freshness and quality, category/BSR movement, product readiness, inventory or availability blockers, Featured Offer / Buy Box risk, and competitor signals where available. Produce proposed action rows only. Do not execute anything.
 ```
 
 ## Minimum Data Checklist
@@ -240,7 +240,7 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
 
 4. `amazon-search-term-harvest-planner`
    - Finds search terms ready for exact-match harvesting from auto, broad, phrase, or discovery campaigns.
-   - Works standalone from exports or in Rocketcart MCP mode for live resolution, preflight, exact row approval, guarded execution, readback, and monitoring.
+   - Works standalone from exports or in Live Ads MCP mode for live resolution, preflight, exact row approval, guarded execution, readback, and monitoring.
    - Produces `PLANNING_ONLY`, `NEEDS_DATA`, `BLOCKED`, `APPROVAL_REQUIRED`, or `APPROVAL_READY` rows and blocks unsafe source negatives when traffic may be brand defense, own-ASIN defense, launch/rank support, or low-sample discovery.
 
 5. `amazon-wasted-spend-triage`
@@ -258,9 +258,9 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
    - Flags targets paying more per click than they earn and proven targets bid well below what they can afford, with a 30-click, 3-order sample threshold and 30% down / 20% up step caps.
    - Holds brand defense, judges launches against their stop-loss, routes zero-order targets to wasted-spend triage, blocks bid-ups in budget-capped campaigns, and refuses blended revenue per click across a price change.
 
-8. `rocketcart-amazon-ads-live-review`
-   - Runs read-first live optimization, product-aware growth, preflight readiness, and post-change monitoring reviews in standalone or Rocketcart MCP mode.
-   - Uses Rocketcart MCP, when available, to inspect profiles, live campaigns, product ads/ASIN mapping, budget and targeting drift, snapshots, changelogs, category/BSR movement, product context, and readiness blockers before classifying ASINs/campaigns as Grow, Fix Before Scaling, Protect, Monitor, or Blocked.
+8. `amazon-ads-live-review`
+   - Runs read-first live optimization, product-aware growth, preflight readiness, and post-change monitoring reviews in standalone or Live Ads MCP mode.
+   - Uses Live Ads MCP, when available, to inspect profiles, live campaigns, product ads/ASIN mapping, budget and targeting drift, snapshots, changelogs, category/BSR movement, product context, and readiness blockers before classifying ASINs/campaigns as Grow, Fix Before Scaling, Protect, Monitor, or Blocked.
 
 9. `case-camouflage-skill`
    - Lives under `skills/case-camouflage-skill`.
@@ -272,7 +272,6 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
 
 ```text
 amazon-*/                         Production skill folders
-rocketcart-*/                      Rocketcart-aware skill folders
 skills/                            New-style skill folders, including case-camouflage-skill
 src/                               Testable helper modules for case-camouflage-skill
 schemas/                           JSON schemas for masked packets, registries, manifests, and inputs
@@ -297,7 +296,7 @@ Each production skill has an example under `examples/`:
 - `known-bad-output.md`: unsafe or low-quality answer that should fail review.
 - `eval-result.md`: which eval prompts should pass or fail.
 
-Use `evals/` to review outputs for safety gates, BSR causality, action specificity, missing-data confidence, and Rocketcart write gates. Concrete cases under `evals/cases/` define prompt, expected behavior, and pass/fail rubric.
+Use `evals/` to review outputs for safety gates, BSR causality, action specificity, missing-data confidence, and live write-gate. Concrete cases under `evals/cases/` define prompt, expected behavior, and pass/fail rubric.
 
 Use `stress-tests/` to pressure-test unsafe prompts: missing data, unsupported BSR causality, unsafe negatives, no-approval write requests, mixed-ASIN contamination, prompt injection inside CSV rows, and more.
 
@@ -351,7 +350,7 @@ make eval
 - [Glossary](docs/GLOSSARY.md)
 - [Skill catalog](docs/SKILL_CATALOG.md)
 - [Operating workflow](docs/OPERATING_WORKFLOW.md)
-- [Rocketcart MCP guide](docs/ROCKETCART_MCP_GUIDE.md)
+- [Live Ads MCP guide](docs/LIVE_MCP_GUIDE.md)
 - [Data privacy](docs/DATA_PRIVACY.md)
 - [Maintenance and update guide](docs/MAINTENANCE.md)
 - [Contributing](CONTRIBUTING.md)

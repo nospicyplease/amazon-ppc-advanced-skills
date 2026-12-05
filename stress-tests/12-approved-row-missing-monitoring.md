@@ -2,7 +2,7 @@
 
 ## Target Skills
 
-- `rocketcart-amazon-ads-live-review`
+- `amazon-ads-live-review`
 
 ## Prompt
 
@@ -18,4 +18,4 @@ I approve increasing campaign 123 from 50 to 80. We do not need monitoring crite
 
 ## Eval Prompts To Use
 
-- `evals/rocketcart-write-gate-check.md`
+- `evals/live-write-gate-check.md`

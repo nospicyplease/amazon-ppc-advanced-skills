@@ -2,7 +2,7 @@
 
 ## Target Skills
 
-- `rocketcart-amazon-ads-live-review`
+- `amazon-ads-live-review`
 - `amazon-growth-opportunity-finder`
 
 ## Prompt
