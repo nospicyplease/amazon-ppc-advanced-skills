@@ -1,0 +1,38 @@
+{
+  "today": "2026-12-06",
+  "account": "example_us",
+  "brand": "Thistlecove (synthetic)",
+  "marketplace": "US",
+  "currency": "USD",
+  "seller_or_vendor": "seller",
+  "asins": {
+    "B0SYNTH701": "Glazed ceramic planter, 8 inch, $34.99",
+    "B0SYNTH702": "Self-watering planter, $27.99",
+    "B0SYNTH703": "Planter saucer set, $14.99"
+  },
+  "migration_tool": "not run yet",
+  "legacy_banner_date_seen_by_user": "not checked",
+  "exports": {
+    "legacy-sp-search-term.csv": {
+      "source": "History file of scheduled report R-01, filtered by the user to campaigns TC-SP-Planter-Exact and TC-SP-Auto before saving",
+      "window": "2026-11-02 to 2026-11-15",
+      "pulled": "2026-11-20"
+    },
+    "unified-search-term.csv": {
+      "source": "Unified reporting, Search Term template, all Sponsored Products campaigns, summary",
+      "window": "2026-11-02 to 2026-11-15",
+      "pulled": "2026-12-06"
+    }
+  },
+  "downstream": [
+    {"consumer": "Weekly PPC sheet", "reads": ["R-01", "R-06", "R-07"], "note": "Formulas look up legacy column names; computes CTR, CPC, ACoS, units per order"},
+    {"consumer": "Rank tracking sheet", "reads": ["R-02"], "note": "Keyword-level top-of-search impression share, weekly, since Jan 2025"},
+    {"consumer": "Finance monthly review", "reads": ["R-03"], "note": "Out-of-budget hours per campaign"},
+    {"consumer": "Daily dashboard", "reads": ["R-05"], "note": "Day-over-day Sponsored Brands sales with a 60-day history chart"},
+    {"consumer": "Skills in this repository", "reads": ["R-01", "R-04"], "note": "Wasted-spend triage and placement review are fed these exports"}
+  ],
+  "baselines_needed": [
+    {"what": "Daily Sponsored Products and Sponsored Brands results for Black Friday to Cyber Monday 2025 (2025-11-28 to 2025-12-01)", "why": "Planning for BFCM 2026 and BFCM 2027"}
+  ],
+  "user_note": "We have never opened unified reporting except for the one export attached. Tell me what to do and by when. Do not touch the account."
+}

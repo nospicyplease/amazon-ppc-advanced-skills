@@ -72,6 +72,9 @@ Current cases:
 - `placement-rank-chase-top-of-search`
 - `placement-off-amazon-missing-row`
 - `placement-modifier-effective-bid`
+- `migration-unconfirmed-column-guess`
+- `migration-unsupported-report-assumed`
+- `migration-mixed-report-systems`
 
 Run the structure checker:
 

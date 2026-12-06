@@ -15,6 +15,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Budget reallocation: `amazon-budget-reallocation-planner`.
    - Bid check: `amazon-revenue-per-click-bid-check`.
    - Placements and off-Amazon setting: `amazon-placement-optimization-review`.
+   - Legacy report pages going away, or legacy and unified numbers disagree: `amazon-ads-report-migration-check`.
    - Unified plan: `amazon-account-growth-operating-system`.
 3. State missing data and confidence limits before recommendations.
 4. Produce approval-ready action rows, not live writes.
@@ -52,6 +53,8 @@ Use this workflow for a weekly or monthly account review.
 If Live Ads MCP is available, `amazon-ads-live-review` can be used before finalizing actions to compare the plan against live Sponsored Products campaign state, product ads/ASIN mapping, product intelligence, recent budget changes, live drift, prior optimization context, and snapshots.
 
 ### Step 1: Establish Data Coverage And Freshness
+
+If the baseline and the current window come from different report systems (legacy report pages and unified reporting), run `amazon-ads-report-migration-check` first, or re-pull both windows from one system.
 
 Collect or state missing:
 

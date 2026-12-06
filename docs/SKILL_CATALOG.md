@@ -14,6 +14,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Campaign report with daily budget, spend, utilization, out-of-budget days or hours; total budget constraint; roles, inventory, margin or target ACoS, and wasted-spend triage output when available | Moves budget from unused budget, waste, over-tolerance strategic spend, or blocked growth into capped winners inside the constraint | Missing current budgets, out-of-budget data, inventory, roles, or constraint; protected campaigns; ASINs below the inventory gate |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Targeting or keyword report with current bid, clicks, spend, orders, sales; target ACoS; margin or break-even ACoS; roles, bidding strategy, budget pressure, price history, and inventory when available | Compares paid CPC with affordable CPC (revenue per click x target ACoS) and break-even CPC, then proposes step-capped bid changes | Targets below 30 clicks and 3 orders; zero orders; price changes in the window; protected roles; budget-capped campaigns for bid-ups |
 | Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | Placement report by campaign; current placement adjustments, bidding strategy, and off-Amazon setting per campaign; target ACoS; margin, roles, budget pressure, and inventory when available | Compares each placement's paid CPC with its affordable CPC, proposes step-capped placement adjustment changes, and decides the off-Amazon setting per campaign | Placements below 30 clicks and 3 orders; missing modifiers, strategy, or Off Amazon row; protected roles; 0% placements over target; budget-capped or low-inventory increases |
+| Legacy report pages are going away and you need to keep your reports and baselines | `amazon-ads-report-migration-check` | List of legacy reports relied on (type, schedule, state, created and last-run dates, columns used, consumers); a legacy export; a unified export of the same window when available | Sorts each report by migration outcome, maps used columns with source labels, reconciles legacy and unified totals, and lists dated export tasks | Unconfirmed column names; report types not yet in unified reporting; schedules after 17 Dec 2026; missing unified export |
 | Live Amazon Ads + product-intelligence review | `amazon-ads-live-review` | Live profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Compares analysis to live Ads state, product readiness, product intelligence, and recent-change context before proposing approval-gated rows | Missing profile, product context, exact IDs, live preflight, approval, or readback |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Source data in private context, tenant-scoped registry, HMAC secret for text-only identifiers, output destination | Preserves exact KPIs and source-plane optimization logic while masking display labels and producing approval packets only | Missing masking registry, HMAC secret, leakage scan, private manifest path, or real-profile dry-run validation |
 
@@ -247,7 +248,29 @@ Important guardrail:
 
 No change on a placement below 30 clicks and 3 orders, no increase below 10 orders, no step above 30% down (15% under 10 orders) or 20% up on the effective bid, and no Top of Search increase on a placement that converts worse than the rest of the campaign. Placement adjustments do not reach off-Amazon placements. A missing Off Amazon row is `NEEDS_DATA`, not zero.
 
-## 9. Amazon Ads Live Review
+## 9. Amazon Ads Report Migration Check
+
+Folder: `amazon-ads-report-migration-check`
+
+Use when an operator asks which legacy Sponsored ads or DSP reports will survive the move to unified reporting, what the old columns are called now, what has no equivalent, what to download, or why old and new numbers differ. Amazon stops new and edited legacy reports on 17 December 2026 and deletes the legacy pages, schedules, and history on 31 January 2027 (dates relayed from Amazon's migration page; "subject to change").
+
+Best for:
+
+- Sorting legacy reports into `MIGRATES`, `MIGRATES_WITH_CHANGES`, `NO_EQUIVALENT_YET`, `NOT_AUTO_MIGRATED`, or `NEEDS_CONFIRMATION`.
+- Mapping legacy columns to unified names with a source label, and confirming unsourced names by matching totals between exports.
+- Building a dated P1 (before 17 Dec), P2 (before 31 Jan), P3 (after) checklist.
+
+Key outputs:
+
+- Deadline table with days left and source strength.
+- Report inventory, column map, and reconciliation.
+- Export checklist and downstream updates for sheets, dashboards, and other skills.
+
+Important guardrail:
+
+No unified column name is given as fact without a source or a value match; unconfirmed names stay `NEEDS_CONFIRMATION`. Legacy and unified numbers are never compared as a performance change. The skill never runs the migration tool or changes reports.
+
+## 10. Amazon Ads Live Review
 
 Folder: `amazon-ads-live-review`
 
@@ -285,7 +308,7 @@ Important guardrail:
 
 This skill does not execute writes by default. Bid, budget, placement, negative, pause, relaunch, or campaign-creation actions require explicit approval, live preflight, exact entity IDs, expected impact and risk, readback, and monitoring.
 
-## 10. Case Camouflage Skill
+## 11. Case Camouflage Skill
 
 Folder: `skills/case-camouflage-skill`
 
@@ -343,5 +366,6 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-budget-reallocation-planner` | Core maintainers |
 | `amazon-revenue-per-click-bid-check` | Core maintainers |
 | `amazon-placement-optimization-review` | Core maintainers |
+| `amazon-ads-report-migration-check` | Core maintainers |
 | `amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |

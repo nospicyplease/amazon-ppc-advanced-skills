@@ -33,6 +33,7 @@ The skills must remain useful with static exports in Codex or Claude. Live Ads M
 | `amazon-budget-reallocation-planner` | Good-first-skill complete | Portfolio-level budget caps, Sponsored Brands and Sponsored Display budgets, and an example with missing out-of-budget data. |
 | `amazon-revenue-per-click-bid-check` | Good-first-skill complete | Sponsored Brands and Sponsored Display bids, product-target examples, and an example with missing margin. |
 | `amazon-placement-optimization-review` | Good-first-skill complete | Sponsored Brands placements, an Amazon Business placement example, and a refresh once Amazon documents the off-Amazon report labels. |
+| `amazon-ads-report-migration-check` | Good-first-skill complete | Refresh when Amazon changes the timeline or publishes the full field list; confirm spend and units names from a real unified export; DSP example. |
 | `amazon-ads-live-review` | Product-aware live review skill draft | More full-cycle examples for preflight/readback outcomes and broader Sponsored Brands/Sponsored Display boundaries. |
 
 ## Needed Before v1
@@ -62,6 +63,7 @@ Completed:
 - `amazon-budget-reallocation-planner`: moves budget from waste, unused budget, or blocked growth into capped winners inside a total constraint, with protected campaigns, inventory gates, and 3/7/14-day monitoring.
 - `amazon-revenue-per-click-bid-check`: compares paid CPC with revenue per click x target ACoS, with sample thresholds, step caps, launch stop-loss, price-change and budget-cap gates.
 - `amazon-placement-optimization-review`: per-placement revenue per click and affordable CPC, effective-bid step caps, bidding-strategy uplift, no Top of Search rank chasing on weak placements, and the off-Amazon setting per campaign.
+- `amazon-ads-report-migration-check`: legacy report inventory by migration outcome, sourced column map with value-based confirmation, and a dated export checklist before the 31 January 2027 deletion.
 
 Next good first skills:
 
