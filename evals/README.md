@@ -68,6 +68,9 @@ Current cases:
 - `rpc-bid-launch-stop-loss`
 - `rpc-bid-price-change`
 - `drop-window-attribution-lag`
+- `drop-rank-direction-from-medians`
+- `drop-rank-missing-signal-guess`
+- `drop-organic-slip-ads-flat`
 - `growth-invented-forecast`
 - `placement-rank-chase-top-of-search`
 - `placement-off-amazon-missing-row`

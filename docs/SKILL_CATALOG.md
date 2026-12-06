@@ -6,7 +6,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 
 | User situation | Start with | Minimum useful data | Why | Main safety blocker |
 |---|---|---|---|---|
-| Sales, orders, ROAS, TACoS, BSR, CVR, rank, or traffic worsened | `amazon-ads-performance-drop-diagnosis` | Current and baseline windows, campaign metrics, total sales if TACoS matters, BSR, retail readiness, change history | Finds what broke and when, before you touch bids or budgets. | Missing comparison windows, BSR, total sales, retail readiness, or change history |
+| Sales, orders, ROAS, TACoS, BSR, CVR, rank, or traffic worsened | `amazon-ads-performance-drop-diagnosis` | Current and baseline windows, campaign metrics, total sales if TACoS matters, BSR, retail readiness, change history; optional keyword impressions, top-of-search impression share, and sponsored and organic keyword rank | Finds what broke and when, before you touch bids or budgets. | Missing comparison windows, BSR, total sales, retail readiness, or change history |
 | No obvious drop, want profitable upside | `amazon-growth-opportunity-finder` | Campaign/targeting/search-term data, economics or target ACoS, inventory, Featured Offer / Buy Box, total sales if incrementality matters | Finds what can scale profitably, and what must be fixed first. | Missing margin, inventory, total sales, search terms, or retail readiness |
 | Need one weekly account action plan | `amazon-account-growth-operating-system` | Drop findings, growth findings, or raw account data with scope, economics, readiness, and rank context | One ranked action list: protect, fix, grow, monitor. | Conflicting upstream findings or unresolved high-confidence downside risk |
 | Search-term cleanup, exact harvesting, or Live harvest preflight | `amazon-search-term-harvest-planner` | Search term report, targeting/keyword map, destination structure, existing exact/negatives, destination feasibility, economics/readiness; live profile and live state when available | Picks search terms ready for exact match. Does not add negatives that cut good traffic. | Missing source/destination map, exact keyword map, current negative map, destination feasibility, live profile, exact IDs, or strategic-role context |
@@ -31,6 +31,7 @@ Best for:
 - Sales, orders, ROAS, ACoS, TACoS, profit, BSR, rank, traffic, CTR, CPC, or CVR decline.
 - Identifying break dates and control changes.
 - Diagnosing whether ads, retail readiness, competitors, inventory, price, reviews, or BSR moved first.
+- Reading keyword impressions, top-of-search impression share, sponsored rank, and organic rank together when you have them (rank comes from a rank tracker export or your own dated checks; it is not in Amazon Ads reports). Missing signals are marked `NEEDS_DATA`, never guessed.
 - Ranking biggest losers by business impact.
 - Creating recovery actions only when evidence gates are met.
 
