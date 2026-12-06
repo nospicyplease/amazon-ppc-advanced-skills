@@ -15,6 +15,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Budget reallocation: `amazon-budget-reallocation-planner`.
    - Bid check: `amazon-revenue-per-click-bid-check`.
    - Placements and off-Amazon setting: `amazon-placement-optimization-review`.
+   - AI prompt ads: `amazon-prompt-ads-audit`.
    - Unified plan: `amazon-account-growth-operating-system`.
 3. State missing data and confidence limits before recommendations.
 4. Produce approval-ready action rows, not live writes.
@@ -175,6 +176,18 @@ Use it to:
 - Hand over-target placements already at 0% to Step 3e, and budget-capped increases to Step 3d.
 
 Carry its rows into Step 4. Do not change a campaign's placement adjustments and its keyword bids in the same cycle unless the rows say how one was recomputed for the other.
+
+### Optional Step 3g: Audit Prompt Ads
+
+Run or apply `amazon-prompt-ads-audit` when US spend rose with no setup change, the operator asks what AI shopping prompt ads cost, or prompts need a keep-or-pause decision.
+
+Use it to:
+
+- Reconcile the Prompts report with the campaign report and report prompt spend share per campaign.
+- Keep, hold, or propose pausing each prompt on its own evidence.
+- Hand campaigns whose non-prompt traffic is also above break-even to Step 3e and wasted-spend triage.
+
+Carry its rows into Step 4. A prompt pause and a bid change on the same campaign in one cycle make the 7-day check hard to read; say which one the monitoring measures.
 
 ### Step 4: Orchestrate The Account
 

@@ -1,0 +1,27 @@
+{
+  "_note": "Synthetic fixture. Brand, ASINs, prompts, and all numbers are invented.",
+  "account": "example_us",
+  "marketplace": "US",
+  "currency": "USD",
+  "window": {"start": "2026-10-27", "end": "2026-11-25", "days": 30, "pulled_on": "2026-12-06", "note": "Ends before Thanksgiving and Black Friday to Cyber Monday on purpose. Every day is after 2026-03-25, so every prompt click was billed."},
+  "target_acos": 0.30,
+  "branded_terms": ["brindlecove", "brindle cove"],
+  "own_asins": ["B0SYNTH401", "B0SYNTH402", "B0SYNTH403"],
+  "products": [
+    {"asin": "B0SYNTH401", "name": "Brindlecove rechargeable camping lantern", "price": 35.00, "margin_before_ads": 0.45,
+     "listing_facts": ["Water resistance IPX4: splash-resistant, not for heavy rain or submersion", "No USB output; cannot charge other devices"]},
+    {"asin": "B0SYNTH402", "name": "Brindlecove LED headlamp 2-pack", "price": 25.00, "margin_before_ads": 0.40,
+     "listing_facts": ["White and red light modes", "Rated for walking and camping"]},
+    {"asin": "B0SYNTH403", "name": "Brindlecove solar string lights 48 ft", "price": 30.00, "margin_before_ads": 0.50,
+     "listing_facts": ["Solar panel charges in direct sun; slower on cloudy days"]}
+  ],
+  "campaigns": [
+    {"campaign_id": "C-5001", "campaign_name": "SP-LANTERN-EXACT", "ad_type": "SP", "advertised_asins": ["B0SYNTH401"], "role": "scale"},
+    {"campaign_id": "C-5002", "campaign_name": "SP-HEADLAMP-AUTO", "ad_type": "SP", "advertised_asins": ["B0SYNTH402"], "role": "discovery"},
+    {"campaign_id": "C-5003", "campaign_name": "SP-LANTERN-BRAND", "ad_type": "SP", "advertised_asins": ["B0SYNTH401"], "role": "brand_defense"},
+    {"campaign_id": "C-5004", "campaign_name": "SB-BRINDLECOVE-STORE", "ad_type": "SB", "advertised_asins": [], "landing": "Brand Store home page", "role": "scale"},
+    {"campaign_id": "C-5005", "campaign_name": "SP-STRINGLIGHTS-PAT", "ad_type": "SP", "advertised_asins": ["B0SYNTH403"], "role": "scale",
+     "note": "Missing from the campaign report export: the export was filtered to campaigns with a budget change in the window."}
+  ],
+  "missing": ["C-5005 campaign report row", "search_term_report", "change_history", "total_sales_business_report"]
+}

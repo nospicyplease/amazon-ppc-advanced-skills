@@ -67,6 +67,7 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Moves budget from waste, unused budget, or blocked growth into capped winners inside a total constraint, with inventory gates. |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Compares paid CPC with revenue per click x target ACoS per keyword, with sample thresholds, step caps, and launch and brand protections. |
 | Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | Compares Top of Search, Rest of Search, Product Pages, and off-Amazon results per campaign, with per-placement sample thresholds, effective-bid step caps, and the off-Amazon setting. |
+| AI prompt ads are charging clicks and you want to know if they pay | `amazon-prompt-ads-audit` | Shows what Sponsored Products and Sponsored Brands prompt clicks cost and earn against the rest of each campaign, and which individual prompts the evidence says to pause. |
 | Search-term harvesting and routing | `amazon-search-term-harvest-planner` | Plans and preflights exact harvesting with readiness statuses and without unsafe source negatives. |
 | Live Amazon Ads + product intelligence review | `amazon-ads-live-review` | Uses live Ads reads, product context, snapshots, and drift checks to propose approval-gated action rows. |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Preserves exact KPIs and real optimization logic while masking source-derived display labels and building approval packets only. |
@@ -264,11 +265,16 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
    - Sizes placement adjustment changes on the effective bid, with a 30-click, 3-order threshold per placement, 10 orders for increases, step caps, and the dynamic up-and-down uplift shown.
    - Refuses to raise Top of Search for rank on a placement that converts worse, routes 0% placements that are over target to the bid check, and decides the off-Amazon setting per campaign, returning `NEEDS_DATA` when the Off Amazon row is missing.
 
-9. `amazon-ads-live-review`
+9. `amazon-prompt-ads-audit`
+   - Reconciles the Prompts report with the campaign report and shows prompt spend share and prompt versus rest-of-campaign revenue per click, without adding prompt spend on top of campaign spend.
+   - Judges each prompt alone: zero-order gates, a hold on 1-2 orders, and a pause with orders only above break-even ACoS; brand defense held.
+   - Says plainly that Amazon documents no campaign-level opt-out and no prompt bid, flags prompts that contradict the listing, and returns `NEEDS_DATA` when the Prompts report or a matching campaign row is missing.
+
+10. `amazon-ads-live-review`
    - Runs read-first live optimization, product-aware growth, preflight readiness, and post-change monitoring reviews in standalone or Live Ads MCP mode.
    - Uses Live Ads MCP, when available, to inspect profiles, live campaigns, product ads/ASIN mapping, budget and targeting drift, snapshots, changelogs, category/BSR movement, product context, and readiness blockers before classifying ASINs/campaigns as Grow, Fix Before Scaling, Protect, Monitor, or Blocked.
 
-10. `case-camouflage-skill`
+11. `case-camouflage-skill`
    - Lives under `skills/case-camouflage-skill`.
    - Keeps analytical-plane optimization logic on raw source IDs and exact KPIs, then masks only user-facing display labels and identifiers.
    - Provides a Python reference package under `src/case_camouflage_skill/` for registry providers, masking, metric validation, approval packets, private manifests, scanners, synthetic E2E tests, real-profile dry-run gating, and readiness reporting.
