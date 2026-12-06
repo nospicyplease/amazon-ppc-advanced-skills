@@ -1,8 +1,8 @@
 # Amazon PPC Advanced Skills
 
-Open-source Claude and Codex skills that review Amazon Ads data and return a list of specific, approval-gated actions: what to protect, fix, harvest, test, or cut.
+Open-source Claude and Codex skills for Amazon Ads PPC. Give one a report and get a list of exact changes: what to cut, fund, harvest, or leave alone.
 
-They work on exports you paste or upload. They never change your Amazon Ads account by themselves.
+They work from exported reports, or live through an Amazon Ads MCP server. Nothing changes in your account without your approval.
 
 ## Example
 
@@ -60,17 +60,17 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 
 | What you need | Use this skill first | Why |
 |---|---|---|
-| Something dropped: sales, orders, ROAS, TACoS, BSR, CVR, rank, or traffic | `amazon-ads-performance-drop-diagnosis` | Diagnose before changing bids, budgets, negatives, or launches. |
-| Profitable growth ideas | `amazon-growth-opportunity-finder` | Finds safe scale, harvest, placement, ASIN, and budget opportunities. |
-| One weekly or monthly account plan | `amazon-account-growth-operating-system` | Combines protect, grow, fix, monitor, and approval actions. |
-| Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Separates true waste from strategic, brand defense, launch, and low-sample spend before proposing cuts. |
-| Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Moves budget from waste, unused budget, or blocked growth into capped winners inside a total constraint, with inventory gates. |
-| Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Compares paid CPC with revenue per click x target ACoS per keyword, with sample thresholds, step caps, and launch and brand protections. |
-| Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | Compares Top of Search, Rest of Search, Product Pages, and off-Amazon results per campaign, with per-placement sample thresholds, effective-bid step caps, and the off-Amazon setting. |
-| AI prompt ads are charging clicks and you want to know if they pay | `amazon-prompt-ads-audit` | Shows what Sponsored Products and Sponsored Brands prompt clicks cost and earn against the rest of each campaign, and which individual prompts the evidence says to pause. |
-| Search-term harvesting and routing | `amazon-search-term-harvest-planner` | Plans and preflights exact harvesting with readiness statuses and without unsafe source negatives. |
-| Live Amazon Ads + product intelligence review | `amazon-ads-live-review` | Uses live Ads reads, product context, snapshots, and drift checks to propose approval-gated action rows. |
-| Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Preserves exact KPIs and real optimization logic while masking source-derived display labels and building approval packets only. |
+| Something dropped: sales, orders, ROAS, TACoS, BSR, CVR, rank, or traffic | `amazon-ads-performance-drop-diagnosis` | Finds what broke and when, before you touch bids or budgets. |
+| Profitable growth ideas | `amazon-growth-opportunity-finder` | Finds what can scale profitably, and what must be fixed first. |
+| One weekly or monthly account plan | `amazon-account-growth-operating-system` | One ranked action list: protect, fix, grow, monitor. |
+| Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Puts a dollar figure on true waste. Brand, launch, and low-sample spend are not waste. |
+| Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Moves budget from waste into winners that run out of budget. The total stays inside your limit. No money into low stock. |
+| Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Affordable CPC = revenue per click x target ACoS. Flags bids above it and proven targets far below it. No change under 30 clicks and 3 orders. |
+| Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | The same math per placement: Top of Search, Rest of Search, Product Pages, and off-Amazon. |
+| AI prompt ads are charging clicks and you want to know if they pay | `amazon-prompt-ads-audit` | What prompt clicks cost and earn next to the rest of the campaign. Pauses only the prompts that lose money. |
+| Search-term harvesting and routing | `amazon-search-term-harvest-planner` | Picks search terms ready for exact match. Does not add negatives that cut good traffic. |
+| Live Amazon Ads + product intelligence review | `amazon-ads-live-review` | Reads the live account through an MCP server and checks product context before proposing changes. |
+| Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Hides real brand, product, and campaign names and keeps the numbers exact, so results are safe to share. Never applies changes. |
 
 ## What This Repo Is
 
@@ -229,56 +229,58 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
 ## Skills
 
 1. `amazon-ads-performance-drop-diagnosis`
-   - Diagnoses why Amazon Ads, retail sales, BSR, conversion, TACoS, ROAS, or rank performance declined.
-   - Protects sales velocity and organic momentum before recommending bid, budget, negative, pause, or relaunch actions.
+   - Finds why sales, ROAS, TACoS, BSR, conversion, or rank dropped, and when.
+   - No bid, budget, negative, or pause advice until the data supports a cause.
 
 2. `amazon-growth-opportunity-finder`
-   - Finds ASIN, campaign, keyword, search term, product-target, placement, BSR, and organic-rank opportunities that can grow profitably.
-   - Checks margin, incrementality, retail readiness, Featured Offer / Buy Box, inventory, reviews, conversion, and BSR context before scale.
+   - Finds ASINs, campaigns, keywords, search terms, and placements that can scale profitably.
+   - Checks margin, inventory, Featured Offer / Buy Box, reviews, and conversion first. Low ACoS alone is not a reason to scale.
 
 3. `amazon-account-growth-operating-system`
-   - Orchestrates downside and upside evidence into one prioritized account action queue.
-   - Decides what to protect, fix, scale, reduce, harvest, launch, monitor, and approval-gate.
+   - Combines drop and growth findings into one ranked action list.
+   - When findings conflict, it protects existing sales first.
 
 4. `amazon-search-term-harvest-planner`
-   - Finds search terms ready for exact-match harvesting from auto, broad, phrase, or discovery campaigns.
-   - Works standalone from exports or in Live Ads MCP mode for live resolution, preflight, exact row approval, guarded execution, readback, and monitoring.
-   - Produces `PLANNING_ONLY`, `NEEDS_DATA`, `BLOCKED`, `APPROVAL_REQUIRED`, or `APPROVAL_READY` rows and blocks unsafe source negatives when traffic may be brand defense, own-ASIN defense, launch/rank support, or low-sample discovery.
+   - Finds search terms ready for exact match in auto, broad, phrase, and discovery campaigns.
+   - Every row gets a status: `PLANNING_ONLY`, `NEEDS_DATA`, `BLOCKED`, `APPROVAL_REQUIRED`, or `APPROVAL_READY`.
+   - Blocks source negatives on brand defense, own-ASIN, launch, and low-sample traffic.
+   - With a Live Ads MCP it can apply the rows you approved, then read them back.
 
 5. `amazon-wasted-spend-triage`
-   - Classifies spend as true waste, strategic, brand defense, launch support, or low-sample noise, and puts a dollar figure on true waste.
-   - Uses an explicit click and spend threshold, flags branded, own-ASIN, and launch-tagged entities as protected, and lists the blast radius of every phrase negative.
-   - Produces approval-gated `bid_down`, `negative_exact`, `negative_phrase`, `pause`, `monitor`, and `investigate` rows.
+   - Sorts spend into true waste, strategic, brand defense, launch support, and low-sample noise. Puts a dollar figure on true waste.
+   - Nothing is waste below an explicit click and spend threshold. Every phrase negative lists what else it would block.
+   - Outputs `bid_down`, `negative_exact`, `negative_phrase`, `pause`, `monitor`, and `investigate` rows for you to approve.
 
 6. `amazon-budget-reallocation-planner`
-   - Moves daily budget from unused budget, triage-confirmed waste, strategic spend over tolerance, or inventory-blocked growth into budget-capped, efficient winners.
-   - Keeps the sum of budgets and expected real spend inside the stated constraint, holds leftover in reserve, and never cuts brand defense, rank defense, or launch campaigns without justification and a risk note.
-   - Blocks increases into ASINs with low or unknown inventory and produces a from-to table with approval-gated rows, an execution sequence, and 3, 7, and 14-day monitoring.
+   - Moves daily budget from unused budget and confirmed waste into efficient campaigns that run out of budget.
+   - The total stays inside your limit. No step above 30%. Leftover is held in reserve.
+   - No increase into ASINs with low or unknown inventory. Brand defense, rank defense, and launch campaigns are not cut without a stated reason.
 
 7. `amazon-revenue-per-click-bid-check`
-   - Computes revenue per click, affordable CPC (revenue per click x target ACoS), and break-even CPC for each keyword and product target.
-   - Flags targets paying more per click than they earn and proven targets bid well below what they can afford, with a 30-click, 3-order sample threshold and 30% down / 20% up step caps.
-   - Holds brand defense, judges launches against their stop-loss, routes zero-order targets to wasted-spend triage, blocks bid-ups in budget-capped campaigns, and refuses blended revenue per click across a price change.
+   - Affordable CPC = revenue per click x target ACoS. Computed per keyword and product target, with break-even CPC.
+   - Flags targets that pay more per click than they earn, and proven targets bid far below what they can afford.
+   - No change under 30 clicks and 3 orders. Steps are capped at 30% down and 20% up. Zero-order targets go to wasted-spend triage.
 
 8. `amazon-placement-optimization-review`
-   - Computes revenue per click and affordable CPC for each campaign and placement: Top of Search, Rest of Search, Product Pages, and Off Amazon.
-   - Sizes placement adjustment changes on the effective bid, with a 30-click, 3-order threshold per placement, 10 orders for increases, step caps, and the dynamic up-and-down uplift shown.
-   - Refuses to raise Top of Search for rank on a placement that converts worse, routes 0% placements that are over target to the bid check, and decides the off-Amazon setting per campaign, returning `NEEDS_DATA` when the Off Amazon row is missing.
+   - The same revenue-per-click math for each placement: Top of Search, Rest of Search, Product Pages, and Off Amazon.
+   - No change under 30 clicks and 3 orders per placement. Increases need 10 orders. Steps are capped on the effective bid.
+   - Does not raise Top of Search on a placement that converts worse. A missing Off Amazon row is `NEEDS_DATA`, not zero.
 
 9. `amazon-prompt-ads-audit`
-   - Reconciles the Prompts report with the campaign report and shows prompt spend share and prompt versus rest-of-campaign revenue per click, without adding prompt spend on top of campaign spend.
-   - Judges each prompt alone: zero-order gates, a hold on 1-2 orders, and a pause with orders only above break-even ACoS; brand defense held.
-   - Says plainly that Amazon documents no campaign-level opt-out and no prompt bid, flags prompts that contradict the listing, and returns `NEEDS_DATA` when the Prompts report or a matching campaign row is missing.
+   - Shows what AI prompt clicks cost and earn, next to the rest of the same campaign. Prompt spend is already inside campaign spend, so it is never added on top.
+   - Pauses a prompt only with no orders past the click and spend gates, or 3+ orders above break-even ACoS. 1-2 orders: hold.
+   - Amazon has no campaign-level off switch and no prompt bid. A missing Prompts report is `NEEDS_DATA`, not an estimate.
 
 10. `amazon-ads-live-review`
-   - Runs read-first live optimization, product-aware growth, preflight readiness, and post-change monitoring reviews in standalone or Live Ads MCP mode.
-   - Uses Live Ads MCP, when available, to inspect profiles, live campaigns, product ads/ASIN mapping, budget and targeting drift, snapshots, changelogs, category/BSR movement, product context, and readiness blockers before classifying ASINs/campaigns as Grow, Fix Before Scaling, Protect, Monitor, or Blocked.
+   - Reviews live Sponsored Products campaigns through any Amazon Ads MCP server, or from exports without one.
+   - Checks budget changes, recent drift, inventory, Featured Offer / Buy Box, and BSR, then labels each ASIN or campaign Grow, Fix Before Scaling, Protect, Monitor, or Blocked.
+   - Read-first. No writes without explicit approval.
 
 11. `case-camouflage-skill`
    - Lives under `skills/case-camouflage-skill`.
-   - Keeps analytical-plane optimization logic on raw source IDs and exact KPIs, then masks only user-facing display labels and identifiers.
-   - Provides a Python reference package under `src/case_camouflage_skill/` for registry providers, masking, metric validation, approval packets, private manifests, scanners, synthetic E2E tests, real-profile dry-run gating, and readiness reporting.
-   - Does not mutate Amazon Ads. It may produce masked approval packets and private execution manifests for a separate approved execution tool.
+   - Replaces real brand, product, campaign, and keyword names with masked labels. The KPIs stay exact, so the result is safe to share publicly.
+   - Ships a Python package under `src/case_camouflage_skill/` for masking, metric validation, leak scanning, and tests.
+   - Never changes Amazon Ads. It outputs a masked list of proposed changes, and the real IDs stay in a private file.
 
 ## Repository Layout
 
