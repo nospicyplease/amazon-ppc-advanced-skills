@@ -15,6 +15,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Budget reallocation: `amazon-budget-reallocation-planner`.
    - Bid check: `amazon-revenue-per-click-bid-check`.
    - Placements and off-Amazon setting: `amazon-placement-optimization-review`.
+   - Did last cycle's changes work: `amazon-post-change-learning-review`.
    - AI prompt ads: `amazon-prompt-ads-audit`.
    - Unified plan: `amazon-account-growth-operating-system`.
 3. State missing data and confidence limits before recommendations.
@@ -259,6 +260,8 @@ Typical windows:
 - 7 days: early ACoS, CVR, orders, and BSR response.
 - 14 days: performance validation and budget adjustment.
 - 30 days: TACoS, BSR, organic sales, profitability, and strategic direction.
+
+Run or apply `amazon-post-change-learning-review` at those checkpoints to score each change from exports: readback first, equal windows around the change day, outcomes only on settled data, overlapping changes read as a bundle, and keep, revert, extend, wait, or investigate rows. Feed its pending reverts, wait dates, and lessons into the next Step 4.
 
 ## Daily Short Workflow
 

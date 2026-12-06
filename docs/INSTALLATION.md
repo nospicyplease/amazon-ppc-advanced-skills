@@ -102,6 +102,10 @@ Installing these open-source skills is separate from connecting Live Ads MCP. If
 To smoke-test the live review skill after install:
 
 ```text
+Use $amazon-post-change-learning-review to check whether the bid, budget, placement, and negative changes in my change log worked. Target ACoS 25%. Read back each change against today's bulk export, compare equal windows before and after each change day on settled data, flag overlapping changes, and propose keep, revert, or next-step rows only. Do not execute anything.
+```
+
+```text
 Use $amazon-prompt-ads-audit to audit AI shopping prompt ads for the last 30 days of US Sponsored Products and Sponsored Brands data at a 30% target ACoS, from the Prompts report and the campaign report for the same window. Reconcile prompt and campaign totals, judge each prompt alone, hold low-order prompts and brand defense, and propose approval-gated rows only. Do not execute anything.
 ```
 
