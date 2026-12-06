@@ -1,11 +1,13 @@
 ---
 name: amazon-revenue-per-click-bid-check
-description: "Check Amazon Ads keyword and product-target bids against what each click earns. Computes revenue per click (sales / clicks), the affordable CPC at target ACoS (revenue per click x target ACoS), and the break-even CPC, then flags targets paying more per click than they earn and proven targets bid well below what they can afford. Use when an operator asks whether bids are too high or too low, wants bids set from revenue per click (RPC bidding), or asks why ACoS is high on specific keywords. Produces approval-gated bid_decrease, bid_increase, hold, and investigate rows with step caps, sample thresholds, protected roles, and 3, 7, and 14-day monitoring. Works from targeting or keyword reports with clicks, spend, orders, sales, and current bid; lowers confidence when margin, price history, bidding strategy, or placement data is missing."
+description: "Check Amazon Ads keyword and product-target bids against what a click earns: revenue per click x target ACoS = affordable CPC. Use when bids look too high or too low, or ACoS is high on specific keywords. Proposes capped bid changes only above 30 clicks and 3 orders. Works from a targeting report with current bids."
 ---
 
 # Amazon Revenue Per Click Bid Check
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 

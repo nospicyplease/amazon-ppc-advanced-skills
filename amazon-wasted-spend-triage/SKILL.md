@@ -1,11 +1,13 @@
 ---
 name: amazon-wasted-spend-triage
-description: "Triage Amazon Ads spend into true waste, strategic spend, brand defense, launch support, and low-sample noise, then propose approval-gated bid-down, negative exact/phrase, pause, monitor, or investigate rows. Use when an operator asks where ad spend is wasted, what to cut, which search terms or targets to negate or pause, or how to lower ACoS without cutting branded, own-ASIN, launch, or strategic traffic. Works from 30-60 day search term, targeting, and campaign structure exports, with optional margin, target ACoS, branded terms, own ASINs, and launch dates; lowers confidence when those are missing."
+description: "Find Amazon Ads spend that buys nothing and propose what to cut: bid-downs, negative keywords, or pauses. Use when spend or ACoS is too high or the user asks what to negate. Keeps brand, own-ASIN, launch, and low-sample spend out of the waste figure. Works from search term and targeting reports."
 ---
 
 # Amazon Wasted Spend Triage
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 

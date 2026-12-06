@@ -24,7 +24,7 @@ Output from `amazon-search-term-harvest-planner` (shortened from [`expected-outp
 | `steel water bottle 1 liter` | Scale existing exact / delivery fix | BLOCKED | Exact keyword already exists but is paused. Repair it instead of creating a duplicate. |
 | `delta bottle replacement lid` | Scale existing exact / brand defense | APPROVAL_REQUIRED | Brand-defense exact exists. A source negative could cut defense traffic. |
 | `kids steel water bottle` | Harvest ready, negative conflict | BLOCKED | An exact negative in the destination ad group blocks delivery. |
-| `steel bottle` | Controlled test | PLANNING_ONLY | One order is too small a sample to harvest. |
+| `steel bottle` | Watchlist | PLANNING_ONLY | One order. A controlled test needs 3. |
 | `water bottle straw replacement` | Negative candidate | APPROVAL_REQUIRED | Zero orders, irrelevant query. Check blast radius before a phrase negative. |
 
 Every example in [`examples/`](examples) has a prompt, synthetic data, an expected output, and a known-bad output for comparison.
@@ -54,7 +54,7 @@ Use $amazon-search-term-harvest-planner with this search term report. Classify t
 
 Upload one skill at a time, not the whole repository. Full steps for every skill are in [Installation](docs/INSTALLATION.md).
 
-**Safety invariant:** These skills do not execute Amazon Ads changes by themselves. Any live write requires explicit human approval, live preflight, exact entity IDs, current/proposed values, readback, and monitoring. If any requirement is missing, the action is not executable.
+**What can change your account:** Only `amazon-search-term-harvest-planner` can apply changes, only the rows you approve by row ID, and only through an Amazon Ads MCP server you connect. It checks current values first and reads the result back. Every other skill only proposes changes.
 
 ## Start Here
 
@@ -101,7 +101,7 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Read product intelligence such as category rank/BSR movement, price, rating, review depth, estimated demand, inventory/availability, and competitor signals | User-provided | Yes, where exposed |
 | Check prior optimization context and cooldowns | User-provided | Yes |
 | Preflight exact entity IDs and current values | Manual | Yes |
-| Execute approved writes | No | Yes, only after approval |
+| Apply approved changes | No | Harvest planner only, for rows you approve by ID |
 | Read back final state | Manual | Yes |
 | Monitor post-change outcomes | From exports, with `amazon-post-change-learning-review` | Workflow-supported |
 

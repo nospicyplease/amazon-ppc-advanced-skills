@@ -1,11 +1,13 @@
 ---
 name: amazon-search-term-harvest-planner
-description: "Find Amazon Ads search terms ready for exact-match harvesting from auto, broad, phrase, or other discovery campaigns. Use when you need standalone or Live Ads MCP-aware search-term harvesting: classify terms by harvest readiness, resolve live IDs, choose safe destination campaigns/ad groups, preflight duplicates/current negatives/destination feasibility, decide whether source negatives are justified, execute only explicitly approved rows, and read back/monitor Sponsored Products or Sponsored Brands actions without unsafe negatives, duplicate routing, stale approvals, brand-defense cuts, own-ASIN-defense cuts, launch/rank mistakes, or low-sample overfitting."
+description: "Pick search terms from auto, broad, and phrase campaigns that are ready to move to exact match, and say where each should go. Use for search term harvesting or exact-match routing. Checks for existing keywords and negatives first and avoids negatives that cut good traffic. With a connected Amazon Ads MCP server it can apply rows the user approves by ID."
 ---
 
 # Amazon Search Term Harvest Planner
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 

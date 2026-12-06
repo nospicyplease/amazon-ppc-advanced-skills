@@ -1,11 +1,13 @@
 ---
 name: amazon-ads-report-migration-check
-description: "Plan the move from Amazon's legacy Sponsored ads and DSP report pages to unified reporting before the legacy pages and their report history are deleted (31 January 2027; no new or edited legacy reports from 17 December 2026). Use when an operator asks which of their reports will migrate, what the old columns are called now, what has no equivalent, what to download before the deadline, or why old and new numbers differ. Takes a list of the reports they rely on, a legacy export, and optionally a unified export for the same dates. Produces a dated report inventory (MIGRATES, MIGRATES_WITH_CHANGES, NO_EQUIVALENT_YET, NOT_AUTO_MIGRATED, NEEDS_CONFIRMATION), a column map with a source label per row, a value reconciliation between the two exports, and a prioritized export checklist. Never guesses an unconfirmed column name and never changes the account."
+description: "Plan the move from Amazon's legacy ads report pages to unified reporting before legacy pages and history are deleted (31 January 2027). Use when the user asks which reports migrate, what old columns are called now, what to download before the deadline, or why old and new numbers differ. Never guesses an unconfirmed column name."
 ---
 
 # Amazon Ads Report Migration Check
 
 Shared defaults for data windows and gates: [Evidence thresholds](references/evidence-thresholds.md). Dates, report types, column names, and sources: [Report migration map](references/report-migration-map.md). Where this file and the map differ on a date or a name, the map wins; where the account's own exports differ from the map, the exports win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 

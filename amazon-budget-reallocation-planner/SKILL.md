@@ -1,11 +1,13 @@
 ---
 name: amazon-budget-reallocation-planner
-description: "Plan Amazon Ads daily budget moves from isolated waste, unused budget, over-tolerance strategic spend, or inventory-blocked growth into proven, budget-capped winners, inside a stated total budget constraint. Use when an operator asks where to move budget, which campaigns to cut to fund winners, how to rebalance budgets without adding spend, or how to fund campaigns that run out of budget. Produces a from-to reallocation table with current and proposed budgets, protected campaigns that were not cut, inventory gates, and approval-gated rows with 3, 7, and 14-day monitoring. Works from campaign-level exports with budget, spend, and out-of-budget data; optional wasted-spend triage output, inventory days of supply, and campaign roles; lowers confidence when those are missing."
+description: "Move Amazon Ads daily budget from unused or wasted budget into profitable campaigns that run out of budget, without raising the total. Use when the user asks where to move budget, what to cut to fund winners, or how to rebalance budgets. Skips low-stock ASINs and protected campaigns. Works from a campaign report with budgets."
 ---
 
 # Amazon Budget Reallocation Planner
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 

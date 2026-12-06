@@ -1,11 +1,13 @@
 ---
 name: amazon-account-growth-operating-system
-description: Act as a senior Amazon account growth operator that combines Amazon performance-drop analytics, Amazon growth-opportunity analytics, Amazon Ads data, retail readiness, BSR/rank signals, margin, inventory, and campaign/search-term evidence into a prioritized profitable growth action plan. Use when you need to decide what to protect, fix, scale, reduce, pause, harvest, launch, or monitor for an Amazon brand, agency, marketplace, ASIN set, or account; when building daily, weekly, or monthly Amazon account operating plans; when reallocating ad budget; when deciding which ASINs are safe or risky to push; or when turning performance-drop and growth-opportunity findings into approval-gated actions with success/failure criteria.
+description: "Combine findings from the other Amazon Ads skills, or raw account data, into one ranked weekly or monthly plan: protect, fix, grow, monitor. Use when the user wants one account plan rather than one specific analysis. When findings conflict, protects existing sales first. For budget moves alone use amazon-budget-reallocation-planner."
 ---
 
 # Amazon Account Growth Operating System
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 

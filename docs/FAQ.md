@@ -60,7 +60,7 @@ When available, Live Ads MCP can read or cross-check live campaign state, produc
 
 ## Can this change my Amazon Ads account?
 
-Not by itself. These open-source skills do not execute Amazon Ads changes. Any live write requires explicit approval, live preflight, exact entity IDs, current/proposed values, readback, and monitoring.
+Only one skill can, and only when you connect an Amazon Ads MCP server. `amazon-search-term-harvest-planner` applies the rows you approve by row ID, after it checks current values, and reads the result back. Every other skill only proposes changes.
 
 ## Which skill should I start with?
 

@@ -20,7 +20,7 @@ For sensitive security reports, contact the maintainer privately rather than ope
 
 ## Live Execution Safety
 
-The open-source skills do not execute Amazon Ads changes by themselves. Any live write through Live Ads MCP or another execution layer must require explicit approval, live preflight, exact entity IDs, current/proposed values, expected impact and risk, readback, and monitoring.
+Only `amazon-search-term-harvest-planner` can apply Amazon Ads changes, and only through an MCP server the user connects. Every other skill only proposes changes. Any live write must require explicit approval, live preflight, exact entity IDs, current/proposed values, expected impact and risk, readback, and monitoring.
 
 If live state differs from an approved action row, do not execute without refreshed approval.
 

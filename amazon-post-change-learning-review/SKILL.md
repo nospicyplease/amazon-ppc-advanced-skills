@@ -1,11 +1,13 @@
 ---
 name: amazon-post-change-learning-review
-description: "Review Amazon Ads changes after they were made and classify each one as worked, failed, inconclusive, or needs more data, with readback, the 3, 7, and 14-day checks, and follow-up keep, revert, extend, wait, or investigate rows. Use when an operator asks whether last week's bid, budget, placement, negative, or harvest changes worked, wants the 3, 7, and 14-day monitoring that other skills promise actually scored, or wants lessons for the next review. Works from a change log (entity, change type, before and approved values, date), a current-value export for readback, and daily performance for each changed entity plus account totals; flags overlapping changes, settles orders at T-3, applies sample and noise thresholds, and lowers confidence or returns NEEDS_DATA when readback, windows, or samples are short."
+description: "Check whether past Amazon Ads changes worked: confirm each bid, budget, placement, negative, or harvest change landed, then compare equal windows before and after on settled data. Use when the user asks if last week's or last month's changes worked. Says worked, failed, inconclusive, or needs more data. Works from a change log and daily performance."
 ---
 
 # Amazon Post-Change Learning Review
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 

@@ -1,11 +1,13 @@
 ---
 name: amazon-ads-live-review
-description: Use for read-first Amazon Sponsored Products optimization, product-aware growth, preflight readiness, and post-change monitoring reviews that can run standalone from static exports or use Live Ads MCP as an optional Amazon Ads plus product-intelligence layer. Guides the agent to inspect live profiles, live SP campaigns, product ads/ASIN context, category rank/BSR movement, competitor signals, product readiness, budget and targeting drift, snapshots/changelogs, and proposed approval-gated action rows without executing writes by default.
+description: "Review Sponsored Products campaigns through a connected Amazon Ads MCP server: read current campaign state, budgets, and recent changes, and check proposed changes against them before approval. Use when the user has an Ads MCP server connected and wants a live account check. Without one, it works from exports. Proposes changes only; it does not apply them."
 ---
 
 # Amazon Ads Live Review
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 

@@ -1,11 +1,13 @@
 ---
 name: amazon-ads-performance-drop-diagnosis
-description: Diagnose why Amazon advertising performance declined for a product, ASIN, campaign, marketplace, or account. Use when the user asks why sales, orders, ROAS, ACOS, TACoS, profit, BSR, rank, traffic, conversion rate, or campaign performance dropped, asks for dropped campaigns, says investigate drop/drop analysis, or asks about wasted spend, negative keywords, negative targets, keywords, targets, or search terms in a drop context.
+description: "Find why Amazon sales, orders, ROAS, ACoS, TACoS, conversion, BSR, rank, or traffic dropped, and when it started, before any bid or budget change. Use when the user asks why performance fell. Checks ad changes, listing, price, stock, Buy Box, and Amazon platform changes. For cutting wasted spend without a drop, use amazon-wasted-spend-triage."
 ---
 
 # Amazon Ads Performance Drop Diagnosis
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Objective
 

@@ -1,11 +1,13 @@
 ---
 name: amazon-growth-opportunity-finder
-description: Analyze Amazon product, sales, Amazon Ads, retail-readiness, and Best Seller Rank data to find commercially actionable growth opportunities. Use when you need to identify which ASINs, campaigns, keywords, search terms, product targets, placements, categories, or BSR movements deserve more investment, optimization, harvesting, bid/budget changes, retail-readiness fixes, investigation, protection, or controlled scaling across Sponsored Products, Sponsored Brands, Sponsored Display, search term reports, targeting reports, campaign reports, placement reports, advertised/purchased product reports, Business Reports, organic performance, and BSR history.
+description: "Find which ASINs and campaigns can grow profitably and what must be fixed first (stock, Buy Box, reviews, conversion). Use for open questions like where to grow or what deserves more spend. For a specific job use the narrow skill: bids amazon-revenue-per-click-bid-check, budgets amazon-budget-reallocation-planner, harvesting amazon-search-term-harvest-planner, placements amazon-placement-optimization-review."
 ---
 
 # Amazon Growth Opportunity Finder
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 
