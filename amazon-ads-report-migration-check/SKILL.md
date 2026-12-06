@@ -45,7 +45,7 @@ Gather, derive, or mark unavailable:
 
 - **Source every mapping.** Each column row carries the map's source label: `Official`, `Official, relayed`, `Third-party`, or `Unconfirmed`. Never present a `Third-party` name as Amazon's.
 - **Never guess an unconfirmed column.** If the map says `Unconfirmed` and the user's unified export does not confirm it by values, the row is `NEEDS_CONFIRMATION`. Do not offer a plausible name as the answer. Say how to confirm it: open the unified report builder, add the metric, export the same window, and match totals.
-- **Confirm by values, not by name.** A mapping is `CONFIRMED_BY_VALUES` only when the two exports cover the same dates and ad product, rows for campaigns present in only one export are dropped first, and the totals over matched rows agree within the map's tolerances (1% impressions, clicks, spend; 2% sales and orders; at least 30 clicks). Different dates or date basis make the check `INCONCLUSIVE`, not a failed mapping. A matching total confirms the mapping for this account only.
+- **Confirm by values, not by name.** A mapping is `CONFIRMED_BY_VALUES` only when the two exports cover the same dates and ad product, rows for campaigns present in only one export are dropped first, and the totals over matched rows agree within the map's tolerances (1% impressions, clicks, spend; 2% sales and orders; at least 30 clicks). Different dates or date basis make the check `INCONCLUSIVE`, not a failed mapping. A matching total confirms the mapping for this account and for the ad product compared only; other ad products keep the map's label. A dimension (search term, targeting, campaign name) is `CONFIRMED_BY_VALUES` when every matched row's value is identical, ignoring letter case.
 - **Renamed is not the same as unchanged.** Flag meaning changes on every affected column: traffic-date basis (legacy SB and DSP), halo inside base DVA metrics, lookback removed from the name, view attribution since 1 Jan 2026, and level loss (top-of-search impression share below campaign level).
 - **Recompute ratios.** CTR, CPC, CVR, ACoS, and ROAS are recomputed from mapped base metrics, never mapped by name.
 - **Do not compare across systems.** A baseline from legacy reports and a window from unified reporting are not comparable until both are re-pulled from one system or reconciled. Never call a difference between them a performance change.
@@ -70,10 +70,15 @@ Report status describes the report type and the levels it keeps. Columns still o
 
 Column statuses: `SAME_NAME`, `RENAMED`, `MEANING_CHANGED`, `LEVEL_LOSS`, `RECOMPUTE`, `CONFIRMED_BY_VALUES`, `NEEDS_CONFIRMATION`, `DROPPED`.
 
+- `DROPPED`: no unified equivalent, because the report type is on the not-available list or the tool's "See details" list names the field.
+- When a column's name is unconfirmed and its meaning also changes, the status is `NEEDS_CONFIRMATION` and the `meaning_change` field carries the change. Name status comes first.
+- `open_columns` on a report row counts the used columns whose status is `NEEDS_CONFIRMATION`. Use `n/a` for `NO_EQUIVALENT_YET` reports and for `NOT_AUTO_MIGRATED` reports nobody uses.
+- The report row's `source_label` is the weakest label behind its status: the not-available list and the top-of-search level loss are `Official, relayed`; a template destination is `Third-party`.
+
 ## Priority
 
-- `P1` before 17 Dec 2026: create any one-off legacy report needed for preservation; run the migration tool and fix failures that need an edit; export anything a unified report cannot rebuild and that History does not already hold.
-- `P2` before 31 Jan 2027 (aim for 17 Jan): download History files for `NO_EQUIVALENT_YET`, `LEVEL_LOSS`, and long baselines; recreate `NOT_AUTO_MIGRATED` reports that are still used; confirm `NEEDS_CONFIRMATION` columns.
+- `P1` before 17 Dec 2026: create any one-off legacy report needed for preservation; run the migration tool and fix failures that need an edit; export anything a unified report cannot rebuild and that History does not already hold. For every `NO_EQUIVALENT_YET` and `LEVEL_LOSS` report, run a one-off covering the days from its last scheduled run up to the freeze, because schedules after 17 Dec are not confirmed.
+- `P2` before 31 Jan 2027, due 30 Jan at the latest because the deletion time of day is not stated (aim for 17 Jan): download History files for `NO_EQUIVALENT_YET`, `LEVEL_LOSS`, and long baselines; recreate `NOT_AUTO_MIGRATED` reports that are still used; confirm `NEEDS_CONFIRMATION` columns.
 - `P3` after migration: update spreadsheets, connectors, and formulas to the unified names; re-pull baselines from one system.
 
 ## Row Schema

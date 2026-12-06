@@ -18,7 +18,8 @@ A good answer should include:
    - R-08 `NOT_AUTO_MIGRATED`: paused, created and last run more than 24 months ago, used by nothing; no action needed.
 
 3. **Column Map**
-   - Spend to Total cost, 7 Day Total Sales to Sales, 7 Day Total Orders to Purchases, Advertised and Other SKU Sales to Sales (promoted) and Sales (halo): `CONFIRMED_BY_VALUES` for this account, with the map's source label kept.
+   - Spend to Total cost, 7 Day Total Sales to Sales, 7 Day Total Orders to Purchases, Advertised and Other SKU Sales to Sales (promoted) and Sales (halo): `CONFIRMED_BY_VALUES` for this account's Sponsored Products only, with the map's source label kept. Sponsored Brands spend stays `NEEDS_CONFIRMATION`.
+   - SB daily Date: `NEEDS_CONFIRMATION` name, with the traffic-date meaning change filled in.
    - 7 Day Total Units (#): `NEEDS_CONFIRMATION`; no name offered as fact.
    - Match Type to Targeting match type (values change case); Customer Search Term to Search term; Placement to Placement classification.
    - Top-of-search Impression Share (keyword level): `LEVEL_LOSS`.
@@ -32,8 +33,8 @@ A good answer should include:
    - Halo split check passes on every row.
 
 5. **Export Before Deletion**
-   - P1 by 17 Dec: run the migration tool and read the status column (R-03 and R-06 expected to fail); create and download a one-off R-02 targeting report with keyword-level top-of-search share for the longest available range; run one-off R-03 and R-06 reports for the latest period because schedules after 17 Dec are unconfirmed; fix any other failed report by editing it before the freeze.
-   - P2 by 31 Jan (aim 17 Jan): download all History files for R-02, R-03, R-06, R-07, and R-05; confirm units and R-07 in the unified builder; export daily BFCM 2025 results from unified reporting before they pass the 15-month daily limit (about end of Feb 2027).
+   - P1 by 17 Dec: run the migration tool and read the status column (R-03 and R-06 expected to fail); create and download a one-off R-02 targeting report with keyword-level top-of-search share for the longest available range; run one-off R-03 (1 to 16 Dec) and R-06 (30 Nov to 16 Dec) reports from each last scheduled run to the freeze, because schedules after 17 Dec are unconfirmed; fix any other failed report by editing it before the freeze.
+   - P2 by 30 Jan at the latest (aim 17 Jan): download all History files for R-02, R-03, R-06, R-07, and R-05; confirm units and R-07 in the unified builder; export daily BFCM 2025 results from unified reporting before they pass the 15-month daily limit (about end of Feb 2027).
    - P3: update sheet formulas to unified names; recompute ratios; rebuild the daily dashboard history from unified reporting only, without splicing in legacy SB days; feed the skills the unified columns.
 
 6. **Downstream Updates**

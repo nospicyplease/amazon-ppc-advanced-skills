@@ -105,6 +105,7 @@ Legacy names use the Sponsored Products seller form (`7 Day`). Vendors and SB/SD
 | Bid optimization | Ad group optimization type | Renamed | Official, relayed |
 | Placement | Placement classification | Renamed; row labels may differ | Official, relayed |
 | Start Date, End Date | Date range | Renamed | Official, relayed |
+| Date (daily time unit) | Not stated as a former name; daily rows exist in unified reporting | `NEEDS_CONFIRMATION`; for legacy SB and DSP the meaning also changes to traffic date | Unconfirmed |
 | Advertised ASIN | Advertised product ID | Renamed | Official, relayed |
 | Purchased ASIN | Converted product ID | Renamed | Official, relayed |
 | Retailer | Site or app | Renamed; SP retailer dimension not available yet | Official, relayed |
@@ -166,6 +167,8 @@ A renamed column can still hold different numbers. Check these before comparing 
 - Monthly, yearly, or summary data: up to six years (`Official, relayed`).
 - Advertised and converted product fields start 13 Feb 2025; off-Amazon conversions start 27 Jun 2025; earlier dates return blank (`Third-party`).
 - Dimensions that do not apply to an ad product return null (`Official, relayed`).
+
+The limit follows the time unit of the data, not the schedule: a weekly-scheduled report with a summary time unit falls under the six-year summary limit; a daily or weekly time unit falls under the 15-month limit. Until the console confirms this, treat daily and weekly baselines older than 15 months as legacy-only.
 
 Anything the user needs at daily grain from before the unified daily limit, or at a level unified reporting does not keep, exists only in legacy files. Those files go on 31 Jan 2027.
 

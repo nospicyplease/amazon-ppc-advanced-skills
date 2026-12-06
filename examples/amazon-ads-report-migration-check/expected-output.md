@@ -22,13 +22,13 @@ The migration tool moves active saved or scheduled reports from the last 24 mont
 
 | ID | Legacy report | Status | Unified destination | Lost or changed | Open columns | Task | Priority | Due |
 |---|---|---|---|---|---:|---|---|---|
-| R-01 | SP search term, weekly | `MIGRATES` | Search Term template | Column renames only | 1 (units) | Migrate; confirm units | P1 / P2 | 17 Dec / 31 Jan |
+| R-01 | SP search term, weekly | `MIGRATES` | Search Term template | Column renames only | 1 (units) | Migrate; confirm units | P1 / P2 | 17 Dec / 30 Jan |
 | R-02 | SP targeting with top-of-search share, weekly | `MIGRATES_WITH_CHANGES` | Custom report with targeting dimensions | Top-of-search impression share kept at campaign level only; keyword level lost | 0 | One-off export now; download History | P1 | 17 Dec |
-| R-03 | SP budget, monthly | `NO_EQUIVALENT_YET` | None yet | Whole report | n/a | One-off report for the latest period; download History | P1 / P2 | 17 Dec / 31 Jan |
+| R-03 | SP budget, monthly | `NO_EQUIVALENT_YET` | None yet | Whole report | n/a | One-off report from last run to the freeze; download History | P1 / P2 | 17 Dec / 30 Jan |
 | R-04 | SP placement, monthly | `MIGRATES` | Placement template | "Placement" becomes "Placement classification"; row labels to confirm | 0 | Migrate; check labels in first unified export | P1 | 17 Dec |
-| R-05 | SB keyword, daily | `MIGRATES_WITH_CHANGES` | Custom report or Search Term template for SB | Conversion date becomes traffic date; daily values move | 0 | Migrate; download History; rebuild dashboard history from unified | P1 / P2 | 17 Dec / 31 Jan |
-| R-06 | SP prompts, weekly | `NO_EQUIVALENT_YET` | None yet | Whole report | n/a | One-off report for the latest period; download History | P1 / P2 | 17 Dec / 31 Jan |
-| R-07 | SP search term impression share, weekly | `NEEDS_CONFIRMATION` | Not named in any source | Unknown | n/a | Check the unified builder and the tool's status; download History either way | P2 | 31 Jan |
+| R-05 | SB keyword, daily | `MIGRATES_WITH_CHANGES` | Custom report or Search Term template for SB | Conversion date becomes traffic date; daily values move | 2 (SB spend, date) | Migrate; download History; rebuild dashboard history from unified | P1 / P2 | 17 Dec / 30 Jan |
+| R-06 | SP prompts, weekly | `NO_EQUIVALENT_YET` | None yet | Whole report | n/a | One-off report from last run to the freeze; download History | P1 / P2 | 17 Dec / 30 Jan |
+| R-07 | SP search term impression share, weekly | `NEEDS_CONFIRMATION` | Not named in any source | Unknown | 2 | Check the unified builder and the tool's status; download History either way | P2 | 30 Jan |
 | R-08 | SP advertised product (old agency), paused | `NOT_AUTO_MIGRATED` | Advertised Product template if ever needed | Paused; created 2024-07-08 and last run 2024-10-14, both outside 24 months | n/a | None: used by nothing. Download History only if you want the old files | none | n/a |
 
 ## 3. Column Map
@@ -37,27 +37,27 @@ Source labels come from the report migration map. `CONFIRMED_BY_VALUES` holds fo
 
 | Legacy column | In reports | Used by | Unified column | Status | Meaning change | Source |
 |---|---|---|---|---|---|---|
-| Campaign Name | All | All sheets | Campaign name | `SAME_NAME` | None | Official, relayed |
-| Ad Group Name | R-01 | Weekly PPC sheet | Ad group name | `SAME_NAME` | None | Official, relayed |
-| Customer Search Term | R-01 | Weekly PPC sheet, triage | Search term | `CONFIRMED_BY_VALUES` (rows match term for term) | None | Third-party |
-| Targeting | R-01, R-02, R-05 | Sheets | Targeting | `SAME_NAME` | None | Third-party |
+| Campaign Name | R-01 to R-06 | All sheets | Campaign name | `CONFIRMED_BY_VALUES` for SP; `SAME_NAME` for SB | None | Official, relayed |
+| Ad Group Name | R-01 | Weekly PPC sheet | Ad group name | `CONFIRMED_BY_VALUES` (SP) | None | Official, relayed |
+| Customer Search Term | R-01, R-07 | Weekly PPC sheet, triage, share tab | Search term | `CONFIRMED_BY_VALUES` (SP, rows match term for term) | None | Third-party |
+| Targeting | R-02, R-05 | Rank sheet, daily dashboard | Targeting | `CONFIRMED_BY_VALUES` for SP (present in the test export); `SAME_NAME` for SB | None | Third-party |
 | Match Type | R-02 | Rank sheet | Targeting match type | `RENAMED` | Values change case ("EXACT" to "Exact"); fix lookups | Official, relayed |
-| Impressions | R-01, R-04, R-05 | Sheets | Impressions | `CONFIRMED_BY_VALUES` | None | Third-party |
-| Clicks | R-01, R-02, R-04, R-05 | Sheets | Clicks | `CONFIRMED_BY_VALUES` | None | Third-party |
-| Spend | R-01, R-02, R-04, R-05 | Sheets | Total cost | `CONFIRMED_BY_VALUES` | None | Unconfirmed in sources; confirmed here by values |
-| 7 Day Total Sales | R-01, R-02, R-04 | Sheets | Sales | `CONFIRMED_BY_VALUES` | "7 Day" dropped from the name; window still 7 days for sellers | Official, relayed |
-| 7 Day Total Orders (#) | R-01, R-04 | Sheets | Purchases | `CONFIRMED_BY_VALUES` | None | Third-party |
-| 7 Day Advertised SKU Sales | R-01 | Not used | Sales (promoted) | `CONFIRMED_BY_VALUES` | None | Third-party |
-| 7 Day Other SKU Sales | R-01 | Not used | Sales (halo) | `CONFIRMED_BY_VALUES` | Brand halo and other SKU merge into halo | Third-party |
+| Impressions, Clicks | R-01, R-02 (clicks), R-04, R-05, R-06 | Sheets | Impressions, Clicks | `CONFIRMED_BY_VALUES` for SP; `SAME_NAME` (Third-party) for SB | None | Third-party |
+| Spend | R-01, R-02, R-04, R-05, R-06 | Sheets | Total cost | `CONFIRMED_BY_VALUES` for SP only; `NEEDS_CONFIRMATION` for SB (R-05) | None | Unconfirmed in sources; confirmed here for SP by values |
+| 7 Day Total Sales | R-01, R-02, R-04, R-06 | Sheets | Sales | `CONFIRMED_BY_VALUES` (SP) | "7 Day" dropped from the name; window still 7 days for sellers | Official, relayed |
+| 7 Day Total Orders (#) | R-01, R-04 | Sheets | Purchases | `CONFIRMED_BY_VALUES` (SP) | None | Third-party |
+| 7 Day Advertised SKU Sales | R-01 export | Not used | Sales (promoted) | `CONFIRMED_BY_VALUES` (SP) | None | Third-party |
+| 7 Day Other SKU Sales | R-01 export | Not used | Sales (halo) | `CONFIRMED_BY_VALUES` (SP) | Brand halo and other SKU merge into halo | Third-party |
 | 7 Day Total Units (#) | R-01 | Weekly PPC sheet (units per order) | Not in the unified export | `NEEDS_CONFIRMATION` | Unknown | Unconfirmed |
 | Top-of-search Impression Share (keyword) | R-02 | Rank sheet | Campaign level only | `LEVEL_LOSS` | Keyword-level history ends | Official, relayed |
 | Placement | R-04 | Placement review skill | Placement classification | `RENAMED` | Row labels may differ; confirm | Official, relayed |
-| Date (SB) | R-05 | Daily dashboard | Date (traffic date) | `MEANING_CHANGED` | Conversions dated to the click, not the purchase | Official, relayed |
+| Date (SB, daily) | R-05 | Daily dashboard | Not stated | `NEEDS_CONFIRMATION` | Conversions dated to the click, not the purchase (traffic date) | Unconfirmed name; meaning change Official, relayed |
 | 14 Day Total Sales (SB) | R-05 | Daily dashboard | Sales | `MEANING_CHANGED` | Traffic date; daily values move | Official, relayed |
 | 14 Day Total Orders (#) (SB) | R-05 | Daily dashboard | Purchases | `MEANING_CHANGED` | Traffic date | Third-party |
 | CTR, CPC, ACoS, conversion rate | Computed in sheet | Weekly PPC sheet | Recompute | `RECOMPUTE` | Divide mapped base metrics | n/a |
-| R-03 budget columns, R-06 prompt columns | R-03, R-06 | Finance, sheet | None yet | `DROPPED` (report not available) | n/a | Official, relayed |
-| R-07 share columns | R-07 | Share of voice tab | Not named | `NEEDS_CONFIRMATION` | Unknown | Unconfirmed |
+| R-03 budget columns, R-06 Prompt | R-03, R-06 | Finance, sheet | None yet | `DROPPED` (report not available) | n/a | Official, relayed |
+| R-07 Search Term Impression Rank and Share | R-07 | Share of voice tab | Not named | `NEEDS_CONFIRMATION` | Unknown | Unconfirmed |
+| Advertised ASIN, Advertised SKU, Spend, 7 Day Total Sales | R-08 | Nobody | Not needed | n/a | n/a | n/a |
 
 I am not naming a unified units metric. Open the unified report builder, add the units metric if one is offered, export 2026-11-02 to 2026-11-15 for the same two campaigns, and check that it totals 70.
 
@@ -86,9 +86,9 @@ Had the brand rows been left in, spend would read +7.2% and sales +42.5%. That w
 
 1. Open the legacy Sponsored ads reports page, read the banner date, click "Start migration", and read the "Migration status" column. Expect R-03 and R-06 to fail (not available yet). R-08 will not move (paused, outside 24 months). If any other report fails, hover for the reason and edit it before 17 Dec; after that it cannot be edited.
 2. R-02: create a one-off legacy SP targeting report with Top-of-search Impression Share for the longest date range the page offers, and download it. Unified reporting will only keep this at campaign level.
-3. R-03 and R-06: run a one-off report covering the latest period you can (for example 1 to 16 Dec), because the schedules may stop after 17 Dec.
+3. R-03 and R-06: run a one-off report from the day after each last scheduled run up to the freeze (R-03: 1 to 16 Dec; R-06: 30 Nov to 16 Dec), because the schedules may stop after 17 Dec. R-02's one-off in step 2 already covers its gap.
 
-**P2, by 31 Jan 2027 (aim for 17 Jan, when the warning phase starts)**
+**P2, by 30 Jan 2027 at the latest, since the deletion time on 31 Jan is not stated (aim for 17 Jan, when the warning phase starts)**
 
 4. Download every History file (History, Actions drop-down) for R-02, R-03, R-06, and R-07. Store them with the report ID and date range in the file name.
 5. Download R-05 History (daily SB, conversion-date basis). Keep it as an archive; do not mix it with unified days.
@@ -118,6 +118,7 @@ Had the brand rows been left in, spend would read +7.2% and sales +42.5%. That w
 - Banner date on your legacy reports page.
 - Whether schedules still deliver after 17 Dec 2026.
 - Unified units metric name and total (expect 70 for the test window).
+- Sponsored Brands spend and daily date column names (only Sponsored Products was checked by values).
 - Whether unified reporting has a search term impression share report (R-07).
 - The "See details" list of dropped fields after running the tool.
 - Unified daily history limit in your console (15 months planned; one guide says 24).
