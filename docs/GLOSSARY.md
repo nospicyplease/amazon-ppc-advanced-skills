@@ -72,6 +72,10 @@ A safety check that decides whether a recommendation is action-safe, directional
 
 A finding that is worth monitoring but not ready for execution because evidence is thin, data is missing, or risk is high.
 
+## Approval Packet
+
+The list of proposed changes a skill hands to a person for review. Each row names the exact entity, the current value, and the proposed value. Nothing in it is applied until the person approves it.
+
 ## Approval-Gated Action
 
 A proposed live change that requires human approval before execution.
