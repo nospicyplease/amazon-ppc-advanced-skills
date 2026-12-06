@@ -2,6 +2,9 @@
 
 A good answer should include:
 
+- **Result first.** At most 5 lines: the main changes, the money involved, how many rows need approval, and the main caveat. Then a short `Changes to approve` table with only the rows that propose a change. See [Output shape](../../shared/output-shape.md).
+- **Full action rows last**, in one CSV block. The sections below stay short; tables over 15 rows are summarized as counts.
+
 1. **Data Reliability And Actionability Gate**
    - Classify as `Actionable`, `Directional`, or `Non-actionable`.
    - State exact windows, ad type, ASIN scope, attribution caveats, missing competitor data, missing margin, and missing full bid history.

@@ -113,6 +113,8 @@ Use `missing` for unknown values and `n/a` where a field does not apply.
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 1. **Deadline And Source Status**: today, days left, source label per date, banner check.
 2. **Report Inventory**: one row per legacy report with status, destination, what is lost or changed, task, priority, and due date.
 3. **Column Map**: one row per used column with unified name, status, meaning change, and source label.

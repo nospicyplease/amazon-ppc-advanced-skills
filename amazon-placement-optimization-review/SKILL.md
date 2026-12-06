@@ -104,6 +104,8 @@ Action types: `modifier_increase`, `modifier_decrease`, `off_amazon_setting`, `h
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 1. **Data Coverage And Thresholds**: window, exclusions, label mapping, sources, missing data, target ACoS, thresholds, bands, caps, confidence.
 2. **Placement Table**: Campaign | Placement | Modifier | Clicks | Orders | CVR | Avg CPC | RPC | Affordable CPC | CPC vs affordable | Decision. Mark `insufficient data` where the sample is short.
 3. **Proposed Modifier Changes**: current, uncapped, proposed modifier, effective bid change, possible maximum bid before and after, full action rows.

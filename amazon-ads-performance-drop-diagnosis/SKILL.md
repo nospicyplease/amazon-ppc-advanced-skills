@@ -195,6 +195,8 @@ Start every diagnosis with a data reliability and actionability gate:
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 Always return these sections, in this order:
 
 1. **Data Reliability And Actionability Gate**: available data, missing data, report provenance, straddled platform-change dates with test results, reconciliation issues, attribution/scope risks, sample-size confidence, and whether bid/budget/negative/pause/relaunch recommendations are action-safe.

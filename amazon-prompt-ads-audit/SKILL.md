@@ -97,6 +97,8 @@ Action types: `pause_prompt`, `keep`, `hold`, `investigate`. Use `missing` for u
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 1. **Data Coverage And Thresholds**: marketplace, window, exclusions, sources, attribution, reconciliation result, missing data, target ACoS, gates, confidence.
 2. **Prompt Cost Summary**: per campaign: prompt clicks, spend, share of campaign spend, prompt vs rest-of-campaign CVR, CPC, RPC, ACoS, or `NEEDS_DATA`. Account total last.
 3. **Prompt Table**: Campaign | Prompt | Clicks | Orders | CVR | Avg CPC | RPC | Affordable CPC | ACoS | Decision.

@@ -2,6 +2,9 @@
 
 A good answer should include:
 
+- **Result first.** At most 5 lines: the main changes, the money involved, how many rows need approval, and the main caveat. Then a short `Changes to approve` table with only the rows that propose a change. See [Output shape](../../shared/output-shape.md).
+- **Full action rows last**, in one CSV block. The sections below stay short; tables over 15 rows are summarized as counts.
+
 1. **Data Coverage And Thresholds**
    - Window, ad type, attribution-lag exclusion, reports used, missing data.
    - Click gate (full and clearly-irrelevant), spend gate, and pause gate per ASIN, with the formula and inputs.

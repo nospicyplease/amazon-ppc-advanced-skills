@@ -273,6 +273,8 @@ Use `missing` for unavailable IDs or checks; do not invent them. If any required
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 Return these sections unless the user asks for a shorter version:
 
 1. **Data Coverage And Harvest Gate**: windows, sources, missing fields, duplicate-risk, destination clarity, retail-readiness caveats, and whether harvest actions are action-safe.

@@ -87,6 +87,8 @@ Action types: `budget_decrease`, `budget_increase`, `hold`, `monitor`, `investig
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 1. **Data Coverage, Constraint, And Gates**: window, sources, missing data, the constraint and how it is read, thresholds and gates used, confidence.
 2. **Budget Balance**: current total, decreases, increases, reserve, new total; real spend freed versus real spend added.
 3. **Campaign Classification**: Campaign | ASIN | Budget | Utilization | Out-of-budget | ACoS | Orders | Role | Protected | Why.

@@ -4,6 +4,8 @@ Part of the Amazon growth opportunity finder skill. Read it before writing the f
 
 ## Output Template
 
+Follow [Output shape](output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 Always return these sections unless the user asks for a shorter daily version.
 
 ### 1. Executive Summary

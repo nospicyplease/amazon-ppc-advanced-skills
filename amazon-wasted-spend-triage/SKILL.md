@@ -109,6 +109,8 @@ Use `missing` for unavailable values. Do not invent IDs, bids, or margins.
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 1. **Data Coverage And Thresholds**: window, sources, missing data, thresholds used and how they were derived, confidence.
 2. **Spend Summary**: total spend and spend per bucket, with the true-waste dollar figure.
 3. **Spend Classification Table**: Entity | Campaign / Ad Group | Clicks | Spend | Orders | ACoS | Bucket | Protected | Why.

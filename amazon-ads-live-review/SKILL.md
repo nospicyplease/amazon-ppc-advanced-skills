@@ -155,6 +155,8 @@ Approve campaign budget change for entity ID 1234567890 from 40 EUR/day to 52 EU
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 Return these sections unless the user asks for a shorter version:
 
 1. **Mode, Scope, And Data Coverage**: mode, profile/account, marketplace, windows, live-read status, snapshots reviewed, missing data, and confidence.

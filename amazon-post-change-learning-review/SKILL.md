@@ -96,6 +96,8 @@ Action types: `keep`, `revert`, `extend`, `wait`, `investigate`. Use `missing` f
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 1. **Data Coverage And Thresholds**: dates, settled and provisional days, sources, missing data, thresholds, noise rule, control, confidence.
 2. **Readback**: per change: approved, live, status.
 3. **Verdict Table**: Change | Entity | Type | Before > Approved | Checkpoint | Pre vs post (spend, orders, ACoS, CPC) | Noise | Overlap or event | Verdict | Confidence.

@@ -88,6 +88,8 @@ Action types: `bid_decrease`, `bid_increase`, `hold`, `investigate`. Use `missin
 
 ## Output Format
 
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 1. **Data Coverage And Thresholds**: window, exclusions, sources, missing data, target ACoS, break-even ACoS per ASIN, sample thresholds, bands, step caps, confidence.
 2. **Bid Check Table**: Target | Match | Role | Clicks | Orders | RPC | Avg CPC | Affordable CPC | Break-even CPC | CPC vs affordable | Decision.
 3. **Proposed Bid Changes**: current bid, uncapped bid, proposed bid, expected CPC after, and the full action rows.

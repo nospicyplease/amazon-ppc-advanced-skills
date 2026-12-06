@@ -4,6 +4,8 @@ Part of the Amazon account growth operating system skill. Read it before writing
 
 ## Output Format
 
+Follow [Output shape](output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
+
 Return these sections unless the user explicitly asks for a shorter daily version.
 
 ### 1. Executive Decision Summary
