@@ -102,6 +102,10 @@ Installing these open-source skills is separate from connecting Live Ads MCP. If
 To smoke-test the live review skill after install:
 
 ```text
+Use $amazon-placement-optimization-review to review Top of Search, Rest of Search, Product Pages, and off-Amazon placements for the last 30 days of Sponsored Products data at a 30% target ACoS. Include current placement adjustments, bidding strategy, and the off-Amazon setting per campaign. Hold low-sample placements, protect brand defense, cap each step, and propose approval-gated rows only. Do not execute anything.
+```
+
+```text
 Use $amazon-revenue-per-click-bid-check to check every keyword and product-target bid against revenue per click for the last 30 days of Sponsored Products data at a 25% target ACoS. Hold low-sample targets, protect brand defense, judge launches against their stop-loss, cap each step, and propose approval-gated rows only. Do not execute anything.
 ```
 

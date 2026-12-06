@@ -14,6 +14,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Wasted spend: `amazon-wasted-spend-triage`.
    - Budget reallocation: `amazon-budget-reallocation-planner`.
    - Bid check: `amazon-revenue-per-click-bid-check`.
+   - Placements and off-Amazon setting: `amazon-placement-optimization-review`.
    - Unified plan: `amazon-account-growth-operating-system`.
 3. State missing data and confidence limits before recommendations.
 4. Produce approval-ready action rows, not live writes.
@@ -162,6 +163,18 @@ Use it to:
 - Hand zero-order targets to Step 3c and budget-capped bid-ups to Step 3d.
 
 Carry its rows into Step 4. Do not stack a bid change and a budget change on the same campaign in one cycle without saying which one the monitoring is measuring.
+
+### Optional Step 3f: Review Placements
+
+Run or apply `amazon-placement-optimization-review` when one placement carries the high ACoS, the operator wants to raise Top of Search for rank, or off-Amazon spend needs a decision.
+
+Use it to:
+
+- Compare each placement's paid CPC with its affordable CPC per campaign.
+- Propose step-capped placement adjustment changes and the off-Amazon setting per campaign.
+- Hand over-target placements already at 0% to Step 3e, and budget-capped increases to Step 3d.
+
+Carry its rows into Step 4. Do not change a campaign's placement adjustments and its keyword bids in the same cycle unless the rows say how one was recomputed for the other.
 
 ### Step 4: Orchestrate The Account
 

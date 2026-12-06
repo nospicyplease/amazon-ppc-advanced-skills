@@ -69,6 +69,9 @@ Current cases:
 - `rpc-bid-price-change`
 - `drop-window-attribution-lag`
 - `growth-invented-forecast`
+- `placement-rank-chase-top-of-search`
+- `placement-off-amazon-missing-row`
+- `placement-modifier-effective-bid`
 
 Run the structure checker:
 
