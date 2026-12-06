@@ -102,6 +102,10 @@ Installing these open-source skills is separate from connecting Live Ads MCP. If
 To smoke-test the live review skill after install:
 
 ```text
+Use $amazon-post-change-learning-review to check whether the bid, budget, placement, and negative changes in my change log worked. Target ACoS 25%. Read back each change against today's bulk export, compare equal windows before and after each change day on settled data, flag overlapping changes, and propose keep, revert, or next-step rows only. Do not execute anything.
+```
+
+```text
 Use $amazon-placement-optimization-review to review Top of Search, Rest of Search, Product Pages, and off-Amazon placements for the last 30 days of Sponsored Products data at a 30% target ACoS. Include current placement adjustments, bidding strategy, and the off-Amazon setting per campaign. Hold low-sample placements, protect brand defense, cap each step, and propose approval-gated rows only. Do not execute anything.
 ```
 

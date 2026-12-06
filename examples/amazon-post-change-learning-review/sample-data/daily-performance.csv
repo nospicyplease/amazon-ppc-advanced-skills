@@ -1,0 +1,440 @@
+date,campaign_id,ad_group_id,entity_type,entity_id,entity_text,impressions,clicks,spend,orders,sales
+2026-10-06,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.45,1,30.00
+2026-10-06,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,6,120.14
+2026-10-06,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-06,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-06,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,21,15.77,2,89.01
+2026-10-06,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,3,60.14
+2026-10-06,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-06,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,1,0.48,0,0.00
+2026-10-06,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.35,0,0.00
+2026-10-07,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.45,2,60.00
+2026-10-07,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,7,140.18
+2026-10-07,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-07,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-07,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.77,3,133.52
+2026-10-07,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,4,80.18
+2026-10-07,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-07,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.95,0,0.00
+2026-10-07,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.35,0,0.00
+2026-10-08,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,29,30.57,1,30.00
+2026-10-08,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.41,8,160.18
+2026-10-08,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-08,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-08,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,22,16.52,2,89.01
+2026-10-08,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.41,4,80.18
+2026-10-08,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-08,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.95,0,0.00
+2026-10-08,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,4,4.47,0,0.00
+2026-10-09,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.45,2,60.00
+2026-10-09,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,6,120.14
+2026-10-09,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-09,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-09,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.77,3,133.52
+2026-10-09,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,3,60.14
+2026-10-09,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-09,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,65,2,0.95,0,0.00
+2026-10-09,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.35,0,0.00
+2026-10-10,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.45,1,30.00
+2026-10-10,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.41,8,160.18
+2026-10-10,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-10,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-10,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,22,16.52,3,133.52
+2026-10-10,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.41,4,80.18
+2026-10-10,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-10,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.95,0,0.00
+2026-10-10,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.35,0,0.00
+2026-10-11,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,29,30.57,2,60.00
+2026-10-11,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,7,140.18
+2026-10-11,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-11,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-11,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,21,15.77,2,89.01
+2026-10-11,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,4,80.18
+2026-10-11,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-11,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,1,0.48,0,0.00
+2026-10-11,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,4,4.47,0,0.00
+2026-10-12,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.45,1,30.00
+2026-10-12,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,7,140.14
+2026-10-12,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-12,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-12,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.77,3,133.52
+2026-10-12,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,3,60.14
+2026-10-12,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-12,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,65,2,0.95,0,0.00
+2026-10-12,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.35,0,0.00
+2026-10-13,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,858,30,31.61,2,60.00
+2026-10-13,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.41,7,140.18
+2026-10-13,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-13,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-13,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,22,16.52,2,89.01
+2026-10-13,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.41,4,80.18
+2026-10-13,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-13,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.95,0,0.00
+2026-10-13,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,4,4.48,0,0.00
+2026-10-14,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.38,1,30.00
+2026-10-14,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,7,140.18
+2026-10-14,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-14,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-14,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.77,3,133.52
+2026-10-14,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,4,80.18
+2026-10-14,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-14,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.95,0,0.00
+2026-10-14,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.30,0,0.00
+2026-10-15,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.38,2,60.00
+2026-10-15,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.41,8,160.18
+2026-10-15,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-15,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-15,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,22,16.53,3,133.50
+2026-10-15,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.41,4,80.18
+2026-10-15,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-15,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,65,2,0.96,1,64.29
+2026-10-15,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.30,0,0.00
+2026-10-16,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,29,30.48,1,30.00
+2026-10-16,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,6,120.14
+2026-10-16,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-16,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-16,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,21,15.75,2,90.00
+2026-10-16,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,3,60.14
+2026-10-16,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-16,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,1,0.48,0,0.00
+2026-10-16,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,4,4.40,0,0.00
+2026-10-17,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.38,2,60.00
+2026-10-17,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,8,160.18
+2026-10-17,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-17,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-17,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.75,3,135.00
+2026-10-17,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,4,80.18
+2026-10-17,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-17,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.96,0,0.00
+2026-10-17,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.30,0,0.00
+2026-10-18,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,29,30.48,1,30.00
+2026-10-18,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.41,7,140.18
+2026-10-18,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-18,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-18,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,22,16.50,2,90.00
+2026-10-18,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.41,4,80.18
+2026-10-18,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-18,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.96,0,0.00
+2026-10-18,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,4,4.40,0,0.00
+2026-10-19,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.38,2,60.00
+2026-10-19,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,7,140.14
+2026-10-19,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-19,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-19,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.75,3,135.00
+2026-10-19,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,3,60.14
+2026-10-19,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-19,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,65,2,0.96,0,0.00
+2026-10-19,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.30,0,0.00
+2026-10-20,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,858,30,31.52,1,30.00
+2026-10-20,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.41,7,140.18
+2026-10-20,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-20,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-20,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,22,16.50,2,90.00
+2026-10-20,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.41,4,80.18
+2026-10-20,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-20,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,1,0.48,0,0.00
+2026-10-20,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,4,4.40,0,0.00
+2026-10-21,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.38,2,60.00
+2026-10-21,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.71,7,140.18
+2026-10-21,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-21,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-21,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.75,3,135.00
+2026-10-21,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.71,4,80.18
+2026-10-21,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-21,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.96,0,0.00
+2026-10-21,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.30,0,0.00
+2026-10-22,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.38,1,30.00
+2026-10-22,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.44,8,160.18
+2026-10-22,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-22,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-22,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,22,16.50,3,135.00
+2026-10-22,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.44,4,80.18
+2026-10-22,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-22,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,65,2,0.96,1,45.00
+2026-10-22,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.30,0,0.00
+2026-10-23,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,29,30.48,2,60.00
+2026-10-23,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.70,6,120.00
+2026-10-23,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-23,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-23,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,21,15.75,2,90.00
+2026-10-23,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.70,3,60.00
+2026-10-23,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-23,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.96,0,0.00
+2026-10-23,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,4,4.40,0,0.00
+2026-10-24,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.38,1,30.00
+2026-10-24,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.70,8,160.00
+2026-10-24,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-24,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-24,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.75,3,135.00
+2026-10-24,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.70,4,80.00
+2026-10-24,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-24,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.96,0,0.00
+2026-10-24,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.30,0,0.00
+2026-10-25,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,29,30.48,2,60.00
+2026-10-25,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.40,7,140.00
+2026-10-25,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-25,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-25,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,22,16.50,2,90.00
+2026-10-25,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.40,4,80.00
+2026-10-25,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-25,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,1,0.48,0,0.00
+2026-10-25,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,4,4.40,0,0.00
+2026-10-26,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,29.38,1,30.00
+2026-10-26,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.70,7,140.00
+2026-10-26,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-26,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-26,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.75,3,135.00
+2026-10-26,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.70,3,60.00
+2026-10-26,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-26,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,65,2,0.96,0,0.00
+2026-10-26,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.30,0,0.00
+2026-10-27,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,858,30,31.52,2,60.00
+2026-10-27,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.40,7,140.00
+2026-10-27,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-27,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-27,C-7002,AG-7201,keyword,KW-7201,garden kneeler,428,22,16.50,2,90.00
+2026-10-27,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.40,4,80.00
+2026-10-27,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-27,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.96,0,0.00
+2026-10-27,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,4,4.40,0,0.00
+2026-10-28,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,857,28,30.00,2,45.00
+2026-10-28,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.70,7,140.00
+2026-10-28,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-28,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-28,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,15.75,3,135.00
+2026-10-28,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.70,4,80.00
+2026-10-28,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-28,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.96,0,0.00
+2026-10-28,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,100,3,3.77,0,0.00
+2026-10-29,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,1,30.00
+2026-10-29,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.40,8,160.00
+2026-10-29,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-29,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-29,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,22,16.50,3,135.00
+2026-10-29,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.40,4,80.00
+2026-10-29,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-29,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,65,2,0.96,1,45.00
+2026-10-29,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-10-30,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,2,60.00
+2026-10-30,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.70,6,120.00
+2026-10-30,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-30,C-7001,AG-7101,keyword,KW-7101,pruning shears,700,30,45.00,3,90.00
+2026-10-30,C-7002,AG-7201,keyword,KW-7201,garden kneeler,429,21,16.07,3,115.71
+2026-10-30,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.70,3,60.00
+2026-10-30,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-30,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,64,2,0.86,0,6.43
+2026-10-30,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-10-31,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,1,30.00
+2026-10-31,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.70,8,160.00
+2026-10-31,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-10-31,C-7001,AG-7101,keyword,KW-7101,pruning shears,635,27,29.70,2,60.00
+2026-10-31,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,25,22.50,2,90.00
+2026-10-31,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.70,4,80.00
+2026-10-31,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-10-31,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-10-31,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-01,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,2,60.00
+2026-11-01,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.40,7,140.00
+2026-11-01,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-01,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.70,3,90.00
+2026-11-01,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-01,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.40,4,80.00
+2026-11-01,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-11-01,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-01,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-02,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,1,30.00
+2026-11-02,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,41,29.70,7,140.00
+2026-11-02,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-02,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.70,3,90.00
+2026-11-02,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-02,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.70,3,60.00
+2026-11-02,C-7006,AG-7601,keyword,KW-7601,garden shears,400,16,18.40,1,30.00
+2026-11-02,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-02,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-03,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,2,60.00
+2026-11-03,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,950,42,30.40,7,148.57
+2026-11-03,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-03,C-7001,AG-7101,keyword,KW-7101,pruning shears,635,27,29.70,3,90.00
+2026-11-03,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,25,22.50,2,90.00
+2026-11-03,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.40,4,80.00
+2026-11-03,C-7006,AG-7601,keyword,KW-7601,garden shears,395,15,17.25,1,30.00
+2026-11-03,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,1,45.00
+2026-11-03,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-04,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,1,30.00
+2026-11-04,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1042,45,32.70,8,160.00
+2026-11-04,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-04,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.70,3,90.00
+2026-11-04,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-04,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,14.70,4,80.00
+2026-11-04,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-04,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,3,1.74,0,0.00
+2026-11-04,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-05,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,2,60.00
+2026-11-05,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1043,46,33.40,8,160.00
+2026-11-05,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-05,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.70,3,90.00
+2026-11-05,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-05,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,22,15.40,4,80.00
+2026-11-05,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-05,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-05,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-06,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,1,30.00
+2026-11-06,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1043,45,33.00,8,154.29
+2026-11-06,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-06,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,28,30.80,3,90.00
+2026-11-06,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-06,C-7003,AG-7301,keyword,KW-7301,hose nozzle,500,21,15.00,4,74.29
+2026-11-06,C-7006,AG-7601,keyword,KW-7601,garden shears,395,15,17.25,1,30.00
+2026-11-06,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,83,2,1.16,1,45.00
+2026-11-06,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-07,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,2,60.00
+2026-11-07,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1178,52,41.43,8,160.00
+2026-11-07,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-07,C-7001,AG-7101,keyword,KW-7101,pruning shears,635,27,29.70,2,60.00
+2026-11-07,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,25,22.50,2,90.00
+2026-11-07,C-7003,AG-7301,keyword,KW-7301,hose nozzle,635,27,22.68,4,80.00
+2026-11-07,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-07,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-07,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-08,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,1,30.00
+2026-11-08,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1179,51,40.68,8,160.00
+2026-11-08,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-08,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.70,3,90.00
+2026-11-08,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-08,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,27,22.68,4,80.00
+2026-11-08,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-08,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-08,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-09,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,2,60.00
+2026-11-09,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1179,51,40.68,8,160.00
+2026-11-09,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-09,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.70,3,90.00
+2026-11-09,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-09,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,27,22.68,4,80.00
+2026-11-09,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-09,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,3,1.74,0,0.00
+2026-11-09,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-10,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,1,30.00
+2026-11-10,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1178,52,41.43,9,180.00
+2026-11-10,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-10,C-7001,AG-7101,keyword,KW-7101,pruning shears,635,27,29.70,3,90.00
+2026-11-10,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,25,22.50,2,90.00
+2026-11-10,C-7003,AG-7301,keyword,KW-7301,hose nozzle,635,27,22.68,5,100.00
+2026-11-10,C-7006,AG-7601,keyword,KW-7601,garden shears,395,15,17.25,1,30.00
+2026-11-10,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,1,45.00
+2026-11-10,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-11,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.09,2,60.00
+2026-11-11,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1178,51,40.68,8,160.00
+2026-11-11,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-11,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.70,3,90.00
+2026-11-11,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-11,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,27,22.68,4,80.00
+2026-11-11,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-11,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-11,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-12,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,1,30.94
+2026-11-12,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1179,51,40.68,8,160.00
+2026-11-12,C-7005,,placement,C-7005-TOS,Top of search (first page),1000,30,60.00,2,90.00
+2026-11-12,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.70,3,90.00
+2026-11-12,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-12,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,27,22.68,4,80.00
+2026-11-12,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-12,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-12,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-13,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,1,30.94
+2026-11-13,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1179,52,41.52,9,180.00
+2026-11-13,C-7005,,placement,C-7005-TOS,Top of search (first page),640,24,33.60,1,45.00
+2026-11-13,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,28,30.80,3,90.00
+2026-11-13,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.40,3,135.00
+2026-11-13,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,28,23.52,5,100.00
+2026-11-13,C-7006,AG-7601,keyword,KW-7601,garden shears,395,15,17.25,1,30.00
+2026-11-13,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,83,3,1.74,1,45.00
+2026-11-13,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-14,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,2,61.88
+2026-11-14,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1178,52,41.43,8,160.00
+2026-11-14,C-7005,,placement,C-7005-TOS,Top of search (first page),640,24,33.60,2,90.00
+2026-11-14,C-7001,AG-7101,keyword,KW-7101,pruning shears,635,27,29.73,2,59.34
+2026-11-14,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,25,22.54,2,91.61
+2026-11-14,C-7003,AG-7301,keyword,KW-7301,hose nozzle,635,27,22.68,4,80.00
+2026-11-14,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-14,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-14,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-15,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,1,30.94
+2026-11-15,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1179,51,40.68,8,160.00
+2026-11-15,C-7005,,placement,C-7005-TOS,Top of search (first page),640,24,33.60,1,45.00
+2026-11-15,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.73,3,89.01
+2026-11-15,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.44,3,137.41
+2026-11-15,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,27,22.68,4,80.00
+2026-11-15,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-15,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-15,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-16,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,2,61.88
+2026-11-16,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1179,51,40.68,8,160.00
+2026-11-16,C-7005,,placement,C-7005-TOS,Top of search (first page),640,25,35.00,2,90.00
+2026-11-16,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.73,3,89.01
+2026-11-16,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.44,3,137.41
+2026-11-16,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,27,22.68,4,80.00
+2026-11-16,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.40,1,30.00
+2026-11-16,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,1,38.57
+2026-11-16,C-7008,AG-7801,keyword,KW-7801,garden kneeler seat,0,0,0.00,0,0.00
+2026-11-16,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-17,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,1,30.94
+2026-11-17,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1178,52,41.43,9,180.00
+2026-11-17,C-7005,,placement,C-7005-TOS,Top of search (first page),640,24,33.60,1,45.00
+2026-11-17,C-7001,AG-7101,keyword,KW-7101,pruning shears,635,27,29.73,3,89.01
+2026-11-17,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,25,22.54,2,91.61
+2026-11-17,C-7003,AG-7301,keyword,KW-7301,hose nozzle,635,27,22.68,5,100.00
+2026-11-17,C-7006,AG-7601,keyword,KW-7601,garden shears,395,15,17.30,1,30.00
+2026-11-17,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-17,C-7008,AG-7801,keyword,KW-7801,garden kneeler seat,0,0,0.00,0,0.00
+2026-11-17,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-18,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,2,61.88
+2026-11-18,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1178,51,40.74,8,160.00
+2026-11-18,C-7005,,placement,C-7005-TOS,Top of search (first page),640,24,33.60,2,90.00
+2026-11-18,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.73,3,89.01
+2026-11-18,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.44,3,137.41
+2026-11-18,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,27,22.68,4,80.00
+2026-11-18,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.46,1,30.00
+2026-11-18,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,3,1.73,0,0.00
+2026-11-18,C-7008,AG-7801,keyword,KW-7801,garden kneeler seat,0,0,0.00,0,0.00
+2026-11-18,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-19,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,1,30.94
+2026-11-19,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1179,51,40.74,8,160.00
+2026-11-19,C-7005,,placement,C-7005-TOS,Top of search (first page),640,25,35.00,2,90.00
+2026-11-19,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.73,3,89.01
+2026-11-19,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.44,3,137.41
+2026-11-19,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,27,22.68,4,80.00
+2026-11-19,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.46,1,30.00
+2026-11-19,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,1,38.57
+2026-11-19,C-7008,AG-7801,keyword,KW-7801,garden kneeler seat,0,0,0.00,0,0.00
+2026-11-19,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-20,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,778,25,26.07,2,61.88
+2026-11-20,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1179,52,41.58,9,180.00
+2026-11-20,C-7005,,placement,C-7005-TOS,Top of search (first page),640,24,33.53,1,42.43
+2026-11-20,C-7001,AG-7101,keyword,KW-7101,pruning shears,635,27,29.73,3,89.01
+2026-11-20,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,25,22.54,2,91.61
+2026-11-20,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,28,23.52,5,100.00
+2026-11-20,C-7006,AG-7601,keyword,KW-7601,garden shears,395,15,17.30,1,30.00
+2026-11-20,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-20,C-7008,AG-7801,keyword,KW-7801,garden kneeler seat,0,0,0.00,0,0.00
+2026-11-20,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-21,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.07,1,30.94
+2026-11-21,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1178,51,40.86,8,156.19
+2026-11-21,C-7005,,placement,C-7005-TOS,Top of search (first page),640,24,33.53,2,84.86
+2026-11-21,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,27,29.73,3,89.01
+2026-11-21,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.44,3,137.41
+2026-11-21,C-7003,AG-7301,keyword,KW-7301,hose nozzle,635,27,22.80,4,76.19
+2026-11-21,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.46,1,30.00
+2026-11-21,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,82,2,1.16,0,0.00
+2026-11-21,C-7008,AG-7801,keyword,KW-7801,garden kneeler seat,0,0,0.00,0,0.00
+2026-11-21,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00
+2026-11-22,C-7004,AG-7401,ad_group,AG-7401,SP-SHEARS-AUTO / auto targets,779,25,26.09,2,61.84
+2026-11-22,C-7003,,campaign,C-7003,SP-NOZZLE-EXACT,1179,52,41.63,9,175.24
+2026-11-22,C-7005,,placement,C-7005-TOS,Top of search (first page),640,25,34.94,2,84.85
+2026-11-22,C-7001,AG-7101,keyword,KW-7101,pruning shears,636,28,30.87,3,89.02
+2026-11-22,C-7002,AG-7201,keyword,KW-7201,garden kneeler,600,26,23.47,3,137.41
+2026-11-22,C-7003,AG-7301,keyword,KW-7301,hose nozzle,636,27,22.80,5,95.24
+2026-11-22,C-7006,AG-7601,keyword,KW-7601,garden shears,395,16,18.45,1,30.00
+2026-11-22,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,83,3,1.71,1,38.57
+2026-11-22,C-7008,AG-7801,keyword,KW-7801,garden kneeler seat,0,0,0.00,0,0.00
+2026-11-22,C-7004,AG-7401,search_term,ST-7401,electric hedge trimmer,0,0,0.00,0,0.00

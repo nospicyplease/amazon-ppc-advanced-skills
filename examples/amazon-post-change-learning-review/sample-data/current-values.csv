@@ -1,0 +1,10 @@
+exported_on,campaign_id,ad_group_id,entity_type,entity_id,entity_text,state,current_value
+2026-11-23,C-7001,AG-7101,keyword,KW-7101,pruning shears,enabled,1.12
+2026-11-23,C-7002,AG-7201,keyword,KW-7201,garden kneeler,enabled,0.96
+2026-11-23,C-7003,,campaign_budget,C-7003,SP-NOZZLE-EXACT,enabled,39.00
+2026-11-23,C-7003,AG-7301,keyword,KW-7301,hose nozzle,enabled,0.84
+2026-11-23,C-7004,AG-7401,negative_keyword,NEG-7401,electric hedge trimmer,enabled,negative_exact
+2026-11-23,C-7005,,placement_modifier,C-7005-TOS,Top of Search,enabled,0.40
+2026-11-23,C-7006,AG-7601,keyword,KW-7601,garden shears,enabled,1.20
+2026-11-23,C-7007,AG-7701,keyword,KW-7701,kneeling pad for gardening,enabled,0.60
+2026-11-23,C-7008,AG-7801,keyword,KW-7801,garden kneeler seat,enabled,0.85

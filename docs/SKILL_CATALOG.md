@@ -14,6 +14,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Campaign report with daily budget, spend, utilization, out-of-budget days or hours; total budget constraint; roles, inventory, margin or target ACoS, and wasted-spend triage output when available | Moves budget from unused budget, waste, over-tolerance strategic spend, or blocked growth into capped winners inside the constraint | Missing current budgets, out-of-budget data, inventory, roles, or constraint; protected campaigns; ASINs below the inventory gate |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Targeting or keyword report with current bid, clicks, spend, orders, sales; target ACoS; margin or break-even ACoS; roles, bidding strategy, budget pressure, price history, and inventory when available | Compares paid CPC with affordable CPC (revenue per click x target ACoS) and break-even CPC, then proposes step-capped bid changes | Targets below 30 clicks and 3 orders; zero orders; price changes in the window; protected roles; budget-capped campaigns for bid-ups |
 | Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | Placement report by campaign; current placement adjustments, bidding strategy, and off-Amazon setting per campaign; target ACoS; margin, roles, budget pressure, and inventory when available | Compares each placement's paid CPC with its affordable CPC, proposes step-capped placement adjustment changes, and decides the off-Amazon setting per campaign | Placements below 30 clicks and 3 orders; missing modifiers, strategy, or Off Amazon row; protected roles; 0% placements over target; budget-capped or low-inventory increases |
+| You made changes and want to know whether they worked | `amazon-post-change-learning-review` | Change log with before and approved values and dates; current-value export; daily performance per changed entity; account daily totals; target ACoS and margins; change history and events | Reads back each change, scores it at 3, 7, and 14 days against equal pre and post windows, and proposes keep, revert, extend, wait, or investigate rows with lessons | Changes not applied or drifted; unsettled windows; below 30 clicks and 3 orders; overlapping changes; peak events, price changes, or market moves |
 | Live Amazon Ads + product-intelligence review | `amazon-ads-live-review` | Live profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Compares analysis to live Ads state, product readiness, product intelligence, and recent-change context before proposing approval-gated rows | Missing profile, product context, exact IDs, live preflight, approval, or readback |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Source data in private context, tenant-scoped registry, HMAC secret for text-only identifiers, output destination | Preserves exact KPIs and source-plane optimization logic while masking display labels and producing approval packets only | Missing masking registry, HMAC secret, leakage scan, private manifest path, or real-profile dry-run validation |
 
@@ -247,7 +248,29 @@ Important guardrail:
 
 No change on a placement below 30 clicks and 3 orders, no increase below 10 orders, no step above 30% down (15% under 10 orders) or 20% up on the effective bid, and no Top of Search increase on a placement that converts worse than the rest of the campaign. Placement adjustments do not reach off-Amazon placements. A missing Off Amazon row is `NEEDS_DATA`, not zero.
 
-## 9. Amazon Ads Live Review
+## 9. Amazon Post-Change Learning Review
+
+Folder: `amazon-post-change-learning-review`
+
+Use when an operator asks whether recent bid, budget, placement, negative, or harvest changes worked, wants the 3, 7, and 14-day checks that the other skills promise actually scored, or wants lessons for the next review.
+
+Best for:
+
+- Readback: applied, not applied, drifted, or partially applied.
+- Comparing equal windows before and after the change day, with orders settled at T-3, a noise band, and an account control.
+- Finding overlapping changes and reading them as a bundle.
+
+Key outputs:
+
+- Readback table and a verdict per change: `worked`, `failed`, `inconclusive`, or `needs more data`.
+- Follow-up rows (`keep`, `revert`, `extend`, `wait`, `investigate`) with before, approved, live, and proposed values and write-readiness status.
+- Lessons backed by change IDs, and the next check dates.
+
+Important guardrail:
+
+No outcome verdict before 14 settled days, below 30 clicks and 3 orders in either window, or inside the noise band. An increase needs 10 post-window orders to be `worked`. Overlapping changes are `inconclusive`; a failed bundle reverts the later change only. Unchanged performance is never a substitute for readback.
+
+## 10. Amazon Ads Live Review
 
 Folder: `amazon-ads-live-review`
 
@@ -285,7 +308,7 @@ Important guardrail:
 
 This skill does not execute writes by default. Bid, budget, placement, negative, pause, relaunch, or campaign-creation actions require explicit approval, live preflight, exact entity IDs, expected impact and risk, readback, and monitoring.
 
-## 10. Case Camouflage Skill
+## 11. Case Camouflage Skill
 
 Folder: `skills/case-camouflage-skill`
 
@@ -343,5 +366,6 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-budget-reallocation-planner` | Core maintainers |
 | `amazon-revenue-per-click-bid-check` | Core maintainers |
 | `amazon-placement-optimization-review` | Core maintainers |
+| `amazon-post-change-learning-review` | Core maintainers |
 | `amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |

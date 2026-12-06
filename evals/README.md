@@ -72,6 +72,9 @@ Current cases:
 - `placement-rank-chase-top-of-search`
 - `placement-off-amazon-missing-row`
 - `placement-modifier-effective-bid`
+- `post-change-small-sample-win`
+- `post-change-overlapping-changes`
+- `post-change-readback-not-applied`
 
 Run the structure checker:
 
