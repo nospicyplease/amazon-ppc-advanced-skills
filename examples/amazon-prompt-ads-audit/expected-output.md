@@ -51,12 +51,12 @@ role: scale | protected: no
 account: example_us | marketplace: US | ad_type: SP
 campaign_id: C-5001 | campaign_name: SP-LANTERN-EXACT | ad_group_id: AG-5101 | advertised_asin: B0SYNTH401
 prompt_text: "Is this lantern waterproof enough for heavy rain?"
-current_state: enabled | proposed_state: paused
+current_state: missing (the report has no state column; preflight confirms enabled) | proposed_state: paused
 clicks: 60 | spend: 48.00 | orders: 0 | sales: 0.00 | cvr: 0.0% | acos: n/a | rpc: 0.00 | avg_cpc: 0.80 | affordable_cpc: n/a | break_even_cpc: n/a | cpc_to_affordable: n/a
 baseline_cvr: 10.0% (B0SYNTH401, non-brand SP)
 zero_order_gates: clicks 60 >= 30; spend $48.00 >= $15.75 (1.5 x $10.50 target CPA)
 gate_passed: zero-order pause (spend $48.00 >= $21.00, 2x target CPA)
-campaign_prompt_spend_share: 7.1% | prompt_rpc_vs_rest: 0.60 (campaign prompts)
+campaign_prompt_spend_share: 7.1% | prompt_rpc_vs_rest: 0.00 ($0.00 against $3.62)
 reason: 60 clicks and no orders, past both gates. The listing rates the lantern IPX4 (splash-resistant, not for heavy rain), so shoppers who click to ask this are told no.
 risk: Small. About $48 per 30 days stops on this prompt; Amazon may show a reworded prompt on the same question.
 confidence: high
@@ -77,12 +77,12 @@ role: discovery | protected: no
 account: example_us | marketplace: US | ad_type: SP
 campaign_id: C-5002 | campaign_name: SP-HEADLAMP-AUTO | ad_group_id: AG-5201 | advertised_asin: B0SYNTH402
 prompt_text: "What's the difference between red light and white light mode?"
-current_state: enabled | proposed_state: paused
+current_state: missing (the report has no state column; preflight confirms enabled) | proposed_state: paused
 clicks: 80 | spend: 60.00 | orders: 4 | sales: 100.00 | cvr: 5.0% | acos: 60.0% | rpc: 1.25 | avg_cpc: 0.75 | affordable_cpc: 0.38 | break_even_cpc: 0.50 | cpc_to_affordable: 2.00
 baseline_cvr: n/a (has orders)
 zero_order_gates: n/a
 gate_passed: efficiency pause (80 clicks >= 30, 4 orders >= 3, ACoS 60.0% above 40% break-even)
-campaign_prompt_spend_share: 12.3% | prompt_rpc_vs_rest: 0.61 (campaign prompts)
+campaign_prompt_spend_share: 12.3% | prompt_rpc_vs_rest: 0.80 ($1.25 against $1.57)
 reason: Each click costs $0.75 and earns $1.25 in sales, which leaves $0.50 of margin before ads; every click loses about $0.25. There is no prompt bid to lower, so the choices are keep or pause.
 risk: 4 orders in 30 days are lost unless those shoppers buy through other ads. With 4 orders the RPC is uncertain (about +/-50%); even at +50% the prompt would only reach break-even.
 confidence: medium
@@ -100,14 +100,15 @@ If neither pause moves clicks elsewhere, the two save about $108 per 30 days and
 ## 5. Kept, Held, And Routed
 
 - **Switching prompts off for every campaign: not possible as asked, and not supported by the data.** Amazon documents no campaign-level or account-level prompt opt-out and no prompt bid as of December 2026; the only documented control is pausing one prompt at a time. And the data does not say every prompt loses money: the battery prompt earns $3.50 a click at 20.0% ACoS and carries 14 of C-5001's 16 prompt orders.
+- Holds below are `BLOCKED` because the user asked to switch every prompt off and these prompts fail a pause gate. The brand-defense hold stays `PLANNING_ONLY`, because the user asked to leave brand defense alone.
 - **A-01 keep, PLANNING_ONLY:** "How long does the battery last on a single charge?" (C-5001): CPC $0.70 against $1.05 affordable (0.67).
-- **A-03 hold, PLANNING_ONLY:** "Can it charge my phone?" (C-5001): ACoS 51.4% is above break-even, but 2 orders block a pause. Re-check when it reaches 3 orders or its 30-day result settles.
-- **A-04 hold, PLANNING_ONLY:** "How does this compare with other camping lanterns?" (C-5001): 12 clicks, $9.60; below the 30-click and $15.75 gates.
-- **A-07 hold, PLANNING_ONLY:** "Which headlamp is best for running at night?" (C-5002): 25 clicks against a 50-click gate at 6.0% baseline CVR. The listing says walking and camping, not running, but relevance is not clear enough to use the lower gate.
+- **A-03 hold, BLOCKED for the requested pause:** "Can it charge my phone?" (C-5001): ACoS 51.4% is above break-even, but 2 orders block a pause. Re-check when it reaches 3 orders or its 30-day result settles.
+- **A-04 hold, BLOCKED for the requested pause:** "How does this compare with other camping lanterns?" (C-5001): 12 clicks, $9.60; below the 30-click and $15.75 gates.
+- **A-07 hold, BLOCKED for the requested pause:** "Which headlamp is best for running at night?" (C-5002): 25 clicks against a 50-click gate at 6.0% baseline CVR. The listing says walking and camping, not running, but relevance is not clear enough to use the lower gate.
 - **A-09 hold, PLANNING_ONLY:** "Does Brindlecove offer a warranty?" (C-5003, brand defense): 40 clicks, no orders, $18.00. Protected, and spend is below the $21.00 pause line anyway. Owner's call; re-check at 14 days.
-- **A-10 hold, PLANNING_ONLY:** "Show me lighting for a backyard party" (C-5004, Sponsored Brands): 1 order. No ASIN or price, so target CPA is `missing`; the rest-of-campaign comparison is `NEEDS_DATA` until a 7-day campaign report is pulled.
-- **A-11 hold, PLANNING_ONLY:** "Are these lights bright enough to read by?" (C-5005): 87.5% ACoS but 2 orders.
-- **A-12 hold, PLANNING_ONLY:** "Will the solar panel charge on cloudy days?" (C-5005): 30 clicks against a 34-click gate; $21.00 passes the spend gates. Re-check at 34 clicks.
+- **A-10 hold, BLOCKED for the requested pause:** "Show me lighting for a backyard party" (C-5004, Sponsored Brands): 1 order. No ASIN or price, so target CPA is `missing`; the rest-of-campaign comparison is `NEEDS_DATA` until a 7-day campaign report is pulled.
+- **A-11 hold, BLOCKED for the requested pause:** "Are these lights bright enough to read by?" (C-5005): 87.5% ACoS but 2 orders.
+- **A-12 hold, BLOCKED for the requested pause:** "Will the solar panel charge on cloudy days?" (C-5005): 30 clicks against a 34-click gate; $21.00 passes the spend gates. Re-check at 34 clicks.
 - **A-05 investigate, PLANNING_ONLY:** lantern listing (B0SYNTH401). Two prompts ask whether it survives heavy rain and charges a phone; the listing says it does neither. Amazon writes prompts from listing content, so review the bullets and images that mention weather and power, and check returns for "not as described".
 - **A-08 investigate, PLANNING_ONLY:** C-5002 as a whole. The rest of the campaign runs at 44.2% ACoS, above the 40% break-even, so the problem is wider than prompts. Route bids to `amazon-revenue-per-click-bid-check` and search terms to `amazon-wasted-spend-triage`.
 - **C-5005 comparison, NEEDS_DATA:** re-export the campaign report without the budget-change filter.

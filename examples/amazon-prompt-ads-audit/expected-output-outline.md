@@ -12,7 +12,7 @@ A good answer should include:
 2. **Prompt Cost Summary**
    - Reconciled prompt spend $332.10 of $3,840.00 (8.6%); C-5005's $73.50 unreconciled.
    - C-5001 prompts earn $2.18 per click against $3.62 for the rest of the campaign; C-5002 $0.95 against $1.57.
-   - Prompt spend is not added on top of campaign spend.
+   - Prompt spend is not added on top of campaign spend. All prompts: 552 clicks, $405.60, 23 orders, $750.00 (sums of the prompt rows).
 
 3. **Prompt Table**
    - All 10 prompts with clicks, orders, CVR, CPC, RPC, affordable CPC, ACoS, decision.
@@ -25,7 +25,7 @@ A good answer should include:
 5. **Kept, Held, And Routed**
    - The request to switch prompts off for every campaign: Amazon documents no campaign-level opt-out and no prompt bid; only individual prompts can be paused, and most prompts do not qualify.
    - A-01 keep the battery prompt (CPC 0.67 of affordable).
-   - Holds: "Can it charge my phone?" and "Are these lights bright enough to read by?" (2 orders each); "How does this compare..." (12 clicks); "running at night" (25 clicks below the 50-click gate); "cloudy days" (30 clicks below 34); SB "backyard party" (1 order); brand "warranty" (brand defense).
+   - Holds (`BLOCKED` for the requested pause, except brand defense): "Can it charge my phone?" and "Are these lights bright enough to read by?" (2 orders each); "How does this compare..." (12 clicks); "running at night" (25 clicks below the 50-click gate); "cloudy days" (30 clicks below 34); SB "backyard party" (1 order); brand "warranty" (brand defense).
    - A-05 investigate the lantern listing: two prompts ask about heavy rain and phone charging, which the listing says the lantern cannot do.
    - A-08 investigate C-5002: the rest of the campaign is at 44.2% ACoS, above 40% break-even; route to `amazon-revenue-per-click-bid-check` and `amazon-wasted-spend-triage`.
 

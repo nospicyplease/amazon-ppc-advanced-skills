@@ -22,6 +22,10 @@ prompt_spend_share   = prompt spend / campaign spend
 prompt_rpc_vs_rest   = prompt RPC / rest-of-campaign RPC
 ```
 
+In the summary, `prompt_rpc_vs_rest` uses all of the campaign's prompts. On an action row it uses that one prompt's RPC against the rest of its campaign.
+
+Account and campaign prompt totals are sums of the prompt rows. Re-add them before reporting, and check that the clicks, spend, orders, and sales in the summary equal the sums in the prompt table.
+
 Do not round before the last step. Show money to cents and ratios to two decimals.
 
 ## Reconciliation, Per Campaign
@@ -75,10 +79,10 @@ Baseline CVR: the advertised ASIN's CVR across non-brand campaigns of the same a
 | CPC at or below affordable CPC | `keep` | `PLANNING_ONLY` |
 | ACoS between target and break-even, 3+ orders | `hold` (no bid lever) | `PLANNING_ONLY` |
 | ACoS above break-even, 3+ orders, 30+ clicks, not protected | `pause_prompt` | `APPROVAL_REQUIRED` |
-| 1-2 orders | `hold` | `PLANNING_ONLY` (`BLOCKED` if a pause was requested) |
+| 1-2 orders | `hold` | `BLOCKED` if the user asked to pause it or all prompts, else `PLANNING_ONLY` |
 | 0 orders, both gates pass, spend at or above 2x target CPA, not protected | `pause_prompt` | `APPROVAL_REQUIRED` |
-| 0 orders, a gate fails or spend below 2x target CPA | `hold` | `PLANNING_ONLY` |
-| Brand defense, any result, no owner reason | `hold` | `PLANNING_ONLY` |
+| 0 orders, a gate fails or spend below 2x target CPA | `hold` | `BLOCKED` if the user asked to pause it or all prompts, else `PLANNING_ONLY` |
+| Brand defense, any result, no owner reason | `hold` | `PLANNING_ONLY` (the user's "leave brand defense alone" or a missing reason is not a failed gate) |
 | Prompt contradicts the listing | `investigate` (listing) | `PLANNING_ONLY` |
 | Rest of campaign above break-even | `investigate` (routed) | `PLANNING_ONLY` |
 | No Prompts report | none | `NEEDS_DATA` |

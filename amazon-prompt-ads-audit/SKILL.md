@@ -63,7 +63,7 @@ Every row uses exactly one status:
 
 - `PLANNING_ONLY`: keep, hold, or investigate row with no live write.
 - `NEEDS_DATA`: missing Prompts report, campaign row, matching attribution, margin, or role that could change the decision.
-- `BLOCKED`: the pause is unsafe: protected without a reason, 1-2 orders, below the zero-order gates, or resting on free days before 25 March 2026.
+- `BLOCKED`: the user asked for a pause (of that prompt, or of all prompts) that is unsafe: protected without a reason, 1-2 orders, below the zero-order gates, or resting on free days before 25 March 2026. A hold nobody asked to change is `PLANNING_ONLY`.
 - `APPROVAL_REQUIRED`: specific enough to review; still needs explicit human approval and live preflight.
 - `APPROVAL_READY`: every field below is present and live preflight found the prompt enabled with the same text in the same ad group. Still not "execute now".
 
@@ -74,7 +74,7 @@ No row is `APPROVAL_READY` without account, marketplace, campaign ID, ad group I
 ```text
 row_id | action_type | write_readiness | role | protected | reason
 account | marketplace | ad_type | campaign_id | campaign_name | ad_group_id | advertised_asin | prompt_text
-current_state | proposed_state
+current_state | proposed_state           (current_state is `missing` unless the report or a live read gives it)
 clicks | spend | orders | sales | cvr | acos | rpc | avg_cpc | affordable_cpc | break_even_cpc | cpc_to_affordable
 baseline_cvr | zero_order_gates | gate_passed
 campaign_prompt_spend_share | prompt_rpc_vs_rest
@@ -88,7 +88,7 @@ Action types: `pause_prompt`, `keep`, `hold`, `investigate`. Use `missing` for u
 
 1. Establish coverage: marketplace (US or not applicable), window, T-3 end, free days before 25 March 2026, events, sources, attribution per report, target ACoS, margins, roles.
 2. Reconcile per campaign: prompt totals no larger than campaign totals, same window and attribution. Mark failures `NEEDS_DATA`.
-3. Summarise per campaign: prompt spend share, prompt CVR, CPC, RPC, ACoS, and the same for the rest of the campaign.
+3. Summarise per campaign: prompt spend share, prompt CVR, CPC, RPC, ACoS, and the same for the rest of the campaign. Check that the totals equal the sums of the prompt rows.
 4. Per prompt: CVR, CPC, RPC, ACoS, affordable and break-even CPC, baseline CVR, zero-order gates.
 5. Apply gates in order: reconciled, protected role, order count, sample and gates, break-even, listing contradiction.
 6. Set readiness, approval text, preflight, readback, and monitoring per row.
