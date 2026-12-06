@@ -67,6 +67,7 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Moves budget from waste into winners that run out of budget. The total stays inside your limit. No money into low stock. |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Affordable CPC = revenue per click x target ACoS. Flags bids above it and proven targets far below it. No change under 30 clicks and 3 orders. |
 | Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | The same math per placement: Top of Search, Rest of Search, Product Pages, and off-Amazon. |
+| AI prompt ads are charging clicks and you want to know if they pay | `amazon-prompt-ads-audit` | What prompt clicks cost and earn next to the rest of the campaign. Pauses only the prompts that lose money. |
 | Search-term harvesting and routing | `amazon-search-term-harvest-planner` | Picks search terms ready for exact match. Does not add negatives that cut good traffic. |
 | Live Amazon Ads + product intelligence review | `amazon-ads-live-review` | Reads the live account through an MCP server and checks product context before proposing changes. |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Hides real brand, product, and campaign names and keeps the numbers exact, so results are safe to share. Never applies changes. |
@@ -265,12 +266,17 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
    - No change under 30 clicks and 3 orders per placement. Increases need 10 orders. Steps are capped on the effective bid.
    - Does not raise Top of Search on a placement that converts worse. A missing Off Amazon row is `NEEDS_DATA`, not zero.
 
-9. `amazon-ads-live-review`
+9. `amazon-prompt-ads-audit`
+   - Shows what AI prompt clicks cost and earn, next to the rest of the same campaign. Prompt spend is already inside campaign spend, so it is never added on top.
+   - Pauses a prompt only with no orders past the click and spend gates, or 3+ orders above break-even ACoS. 1-2 orders: hold.
+   - Amazon has no campaign-level off switch and no prompt bid. A missing Prompts report is `NEEDS_DATA`, not an estimate.
+
+10. `amazon-ads-live-review`
    - Reviews live Sponsored Products campaigns through any Amazon Ads MCP server, or from exports without one.
    - Checks budget changes, recent drift, inventory, Featured Offer / Buy Box, and BSR, then labels each ASIN or campaign Grow, Fix Before Scaling, Protect, Monitor, or Blocked.
    - Read-first. No writes without explicit approval.
 
-10. `case-camouflage-skill`
+11. `case-camouflage-skill`
    - Lives under `skills/case-camouflage-skill`.
    - Replaces real brand, product, campaign, and keyword names with masked labels. The KPIs stay exact, so the result is safe to share publicly.
    - Ships a Python package under `src/case_camouflage_skill/` for masking, metric validation, leak scanning, and tests.

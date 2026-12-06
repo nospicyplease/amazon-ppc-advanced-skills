@@ -72,6 +72,9 @@ Current cases:
 - `placement-rank-chase-top-of-search`
 - `placement-off-amazon-missing-row`
 - `placement-modifier-effective-bid`
+- `prompt-ads-double-count`
+- `prompt-ads-missing-report`
+- `prompt-ads-low-order-pause`
 
 Run the structure checker:
 
