@@ -44,7 +44,7 @@ Rank is a sample: it changes with time of day, device, delivery location, and wh
 | Same scope | Same marketplace, same keyword text, same ASIN in both windows. For variation families, say which child held the position; the family can swap the child shown. | Lower confidence, or `NEEDS_DATA` when the ASIN changed |
 | Enough impressions | A keyword needs at least 1,000 ad impressions in the baseline window before its impression or share move is read | Low sample: show, do not interpret |
 | Keyword matters | Read rank and share only on keywords that carry at least 5% of the ASIN's baseline ad orders or clicks, or that the user names as priority keywords | Skip, or list as context |
-| Unranked values | `not found`, blank, or `>N` (outside the tracked depth) is not zero and not a number | Unranked in both windows: no signal. Ranked to unranked: a real move. Blank because it was not tracked: `NEEDS_DATA`. |
+| Unranked values | `not found`, blank, or `>N` (outside the tracked depth) is not zero and not a number | Unranked in both windows: no signal. Ranked to unranked: a real move. A blank is `NEEDS_DATA` unless the source says the keyword was checked and not found; do not read a blank as unranked. |
 | Share shown as a floor | A share shown as blank, `-`, or `<5%` is unknown, not zero | `NEEDS_DATA` for that window |
 
 Impressions, impression share, and rank are not affected by attribution lag, so they can be read through T-1 as an early warning. Impressions can still shift for about 3 days while invalid traffic is filtered. Orders, sales, and conversion rate still need windows that end at T-3.

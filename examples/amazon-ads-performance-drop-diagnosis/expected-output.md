@@ -24,13 +24,15 @@ Thresholds used: impressions move at 20%, impression share at 5 points, rank whe
 |---|---|---|---|---|---|---|---|---|
 | `alpha widget` | `CHILD-A1` | `111111111111` | 38,000 > 29,500 (-22%) | 34% > 13% (-21 pts) | 2 > 7 (14 checks each) | 6 > 7, flat | The ads limited themselves; organic position held | Raises the budget and Top of Search cut on `111111111111` (stays `Likely`: change dates unknown). No evidence yet that the ads loss cost organic rank on this keyword. |
 | `alpha widget for travel` | `CHILD-A1` | `111111111111` | 9,000 > 8,600 (-4%), flat | 28% > 24% (-4 pts), flat | `NEEDS_DATA` (2 checks in the current window) | `NEEDS_DATA` (2 checks in the current window) | Visibility held; orders 16 > 11 on flat clicks | Points at conversion (coupon expiry), not visibility. Low sample. Lowers the budget cause for this keyword. |
-| `compact widget` | `CHILD-A2` | `222222222222` | 30,000 > 19,800 (-34%) | 26% > 15% (-11 pts) | 3 > 6 (14 checks each) | 8 > 19, left the top 10 | Ads and organic both lost visibility in the same window | Raises the budget cut on `222222222222` (`Likely`). Direction between ads loss and organic slip: cannot be determined from window medians; coupon expiry is a competing cause. |
+| `compact widget` | `CHILD-A2` | `222222222222` | 30,000 > 19,800 (-34%) | 26% > 15% (-11 pts) | 3 > 6 (14 checks each) | 8 > 19, left the top 10 | Ads and organic both lost visibility in the same window | Raises the budget cut on `222222222222` (`Likely`, or `Directional` if the answer notes the budget-use gap below). Direction between ads loss and organic slip: cannot be determined from window medians; coupon expiry is a competing cause. |
 | `widget gift set` | `CHILD-A2` | `222222222222` | 2,600 > 2,500, flat | 9% > 9%, flat | `NEEDS_DATA` (not tracked) | `>50` in both windows: no signal | No visibility change; 29 clicks and 2 orders is below the sample threshold | No effect. Watch. |
 
 Split of the order loss (traffic effect at baseline conversion rate, then conversion effect):
 
 - `alpha widget`: 68 > 38 orders. Clicks 560 > 413 at the baseline 12.1% conversion rate gives about 50 orders (traffic effect about -18); conversion rate 12.1% > 9.2% takes the rest (about -12).
 - `compact widget`: 58 > 28 orders. Clicks 500 > 335 at the baseline 11.6% gives about 39 orders (traffic effect about -19); conversion rate 11.6% > 8.4% takes the rest (about -11).
+
+A strong answer may also note that `222222222222` is marked capped but spent about $36 a day against the new $50 budget. That fits a budget change part-way through the window, or a second limiter such as a bid change; daily budget use and the change date settle it.
 
 `NEEDS_DATA`:
 
