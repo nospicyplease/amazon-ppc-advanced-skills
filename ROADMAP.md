@@ -32,6 +32,7 @@ The skills must remain useful with static exports in Codex or Claude. Live Ads M
 | `amazon-wasted-spend-triage` | Good-first-skill complete | Sponsored Brands and Sponsored Display examples; an example with missing protection lists. |
 | `amazon-budget-reallocation-planner` | Good-first-skill complete | Portfolio-level budget caps, Sponsored Brands and Sponsored Display budgets, and an example with missing out-of-budget data. |
 | `amazon-revenue-per-click-bid-check` | Good-first-skill complete | Sponsored Brands and Sponsored Display bids, product-target examples, and an example with missing margin. |
+| `amazon-placement-optimization-review` | Good-first-skill complete | Sponsored Brands placements, an Amazon Business placement example, and a refresh once Amazon documents the off-Amazon report labels. |
 | `amazon-ads-live-review` | Product-aware live review skill draft | More full-cycle examples for preflight/readback outcomes and broader Sponsored Brands/Sponsored Display boundaries. |
 
 ## Needed Before v1
@@ -60,6 +61,7 @@ Completed:
 - `amazon-wasted-spend-triage`: separates true waste from strategic, brand defense, launch, and low-sample spend, with sample thresholds, protected flags, and phrase-negative blast radius.
 - `amazon-budget-reallocation-planner`: moves budget from waste, unused budget, or blocked growth into capped winners inside a total constraint, with protected campaigns, inventory gates, and 3/7/14-day monitoring.
 - `amazon-revenue-per-click-bid-check`: compares paid CPC with revenue per click x target ACoS, with sample thresholds, step caps, launch stop-loss, price-change and budget-cap gates.
+- `amazon-placement-optimization-review`: per-placement revenue per click and affordable CPC, effective-bid step caps, bidding-strategy uplift, no Top of Search rank chasing on weak placements, and the off-Amazon setting per campaign.
 
 Next good first skills:
 
@@ -71,23 +73,19 @@ Next good first skills:
    - Diagnoses BSR or organic-rank deterioration and builds a recovery plan.
    - Must distinguish PPC traffic loss, conversion loss, retail readiness, competitor moves, and category demand.
 
-3. `amazon-placement-optimization-review`
-   - Reviews Top of Search, Rest of Search, and Product Pages performance.
-   - Should recommend placement modifier changes only when sample size, CVR, CPC, and strategic role support it.
-
-4. `amazon-brand-defense-audit`
+3. `amazon-brand-defense-audit`
    - Reviews branded and own-ASIN defensive coverage.
    - Must check incrementality before recommending expansion or reduction.
 
-5. `amazon-product-target-expansion`
+4. `amazon-product-target-expansion`
    - Mines converting product targets and purchased ASIN patterns.
    - Should separate competitor conquesting, own-ASIN defense, category adjacency, and irrelevant targets.
 
-6. `amazon-launch-readiness-ppc-plan`
+5. `amazon-launch-readiness-ppc-plan`
    - Builds a controlled launch plan from margin, stock, listing readiness, review position, target keywords, and budget.
    - Must include monitoring and stop-loss criteria.
 
-7. `amazon-post-change-learning-review`
+6. `amazon-post-change-learning-review`
    - Reviews approved PPC changes after execution and classifies each action as worked, failed, inconclusive, or needs more data.
    - Should work standalone from exports and stay compatible with the live review skill's readback, 3-day, 7-day, and 14-day monitoring rules.
 

@@ -13,6 +13,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Search term and targeting reports for 30-60 days, campaign structure; margin or break-even ACoS, target ACoS, branded terms, own ASINs, launch dates when available | Separates true waste from strategic, brand defense, launch, and low-sample spend before proposing bid-downs, negatives, or pauses | Missing margin, protection lists, current bids, or current negatives; terms below the sample threshold |
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Campaign report with daily budget, spend, utilization, out-of-budget days or hours; total budget constraint; roles, inventory, margin or target ACoS, and wasted-spend triage output when available | Moves budget from unused budget, waste, over-tolerance strategic spend, or blocked growth into capped winners inside the constraint | Missing current budgets, out-of-budget data, inventory, roles, or constraint; protected campaigns; ASINs below the inventory gate |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Targeting or keyword report with current bid, clicks, spend, orders, sales; target ACoS; margin or break-even ACoS; roles, bidding strategy, budget pressure, price history, and inventory when available | Compares paid CPC with affordable CPC (revenue per click x target ACoS) and break-even CPC, then proposes step-capped bid changes | Targets below 30 clicks and 3 orders; zero orders; price changes in the window; protected roles; budget-capped campaigns for bid-ups |
+| Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | Placement report by campaign; current placement adjustments, bidding strategy, and off-Amazon setting per campaign; target ACoS; margin, roles, budget pressure, and inventory when available | Compares each placement's paid CPC with its affordable CPC, proposes step-capped placement adjustment changes, and decides the off-Amazon setting per campaign | Placements below 30 clicks and 3 orders; missing modifiers, strategy, or Off Amazon row; protected roles; 0% placements over target; budget-capped or low-inventory increases |
 | Live Amazon Ads + product-intelligence review | `amazon-ads-live-review` | Live profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Compares analysis to live Ads state, product readiness, product intelligence, and recent-change context before proposing approval-gated rows | Missing profile, product context, exact IDs, live preflight, approval, or readback |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Source data in private context, tenant-scoped registry, HMAC secret for text-only identifiers, output destination | Preserves exact KPIs and source-plane optimization logic while masking display labels and producing approval packets only | Missing masking registry, HMAC secret, leakage scan, private manifest path, or real-profile dry-run validation |
 
@@ -223,7 +224,30 @@ Important guardrail:
 
 No bid change below 30 clicks and 3 orders, no increase below 10 orders, no step above 30% down (15% under 10 orders) or 20% up, and no bid from blended revenue per click across a price change. Zero-order targets go to `amazon-wasted-spend-triage`; bid-ups in budget-capped campaigns go to `amazon-budget-reallocation-planner`.
 
-## 8. Amazon Ads Live Review
+## 8. Amazon Placement Optimization Review
+
+Folder: `amazon-placement-optimization-review`
+
+Use when an operator asks whether placement adjustments are right, why one placement has high ACoS, whether to raise Top of Search for rank, or whether to limit off-Amazon spend after Sponsored Products campaigns were opted into off-Amazon placements by default on 10 August 2026.
+
+Best for:
+
+- Computing CVR, average CPC, revenue per click, and affordable CPC per campaign and placement.
+- Sizing Top of Search, Rest of Search, and Product Pages adjustment changes on the effective bid, with the bidding strategy's uplift shown.
+- Deciding "Increase reach" or "Limit off-Amazon spend" per campaign from the Off Amazon row.
+
+Key outputs:
+
+- Thresholds, bands, step caps, and placement label mapping used.
+- Placement table for every campaign, with `insufficient data` where the sample is short.
+- Action rows (`modifier_increase`, `modifier_decrease`, `off_amazon_setting`, `hold`, `investigate`) with current, uncapped, and proposed modifier or setting, possible maximum bid, and write-readiness status.
+- 3, 7, and 14-day monitoring with rollback rules.
+
+Important guardrail:
+
+No change on a placement below 30 clicks and 3 orders, no increase below 10 orders, no step above 30% down (15% under 10 orders) or 20% up on the effective bid, and no Top of Search increase on a placement that converts worse than the rest of the campaign. Placement adjustments do not reach off-Amazon placements. A missing Off Amazon row is `NEEDS_DATA`, not zero.
+
+## 9. Amazon Ads Live Review
 
 Folder: `amazon-ads-live-review`
 
@@ -261,7 +285,7 @@ Important guardrail:
 
 This skill does not execute writes by default. Bid, budget, placement, negative, pause, relaunch, or campaign-creation actions require explicit approval, live preflight, exact entity IDs, expected impact and risk, readback, and monitoring.
 
-## 9. Case Camouflage Skill
+## 10. Case Camouflage Skill
 
 Folder: `skills/case-camouflage-skill`
 
@@ -318,5 +342,6 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-wasted-spend-triage` | Core maintainers |
 | `amazon-budget-reallocation-planner` | Core maintainers |
 | `amazon-revenue-per-click-bid-check` | Core maintainers |
+| `amazon-placement-optimization-review` | Core maintainers |
 | `amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |

@@ -1,0 +1,30 @@
+{
+  "_note": "Synthetic fixture. Brand, ASINs, and all numbers are invented.",
+  "account": "example_us",
+  "marketplace": "US",
+  "currency": "USD",
+  "ad_type": "SP",
+  "window": {"start": "2026-10-27", "end": "2026-11-25", "days": 30, "pulled_on": "2026-12-06", "note": "Ends before Thanksgiving and Black Friday to Cyber Monday on purpose. Includes only days after 2026-08-10, so off-Amazon placements apply."},
+  "target_acos": 0.30,
+  "branded_terms": ["quillbrook", "quill brook"],
+  "own_asins": ["B0SYNTH301", "B0SYNTH302", "B0SYNTH303"],
+  "products": [
+    {"asin": "B0SYNTH301", "name": "Quillbrook gooseneck pour-over kettle", "price": 40.00, "margin_before_ads": 0.45, "days_of_supply": 75, "replenishment_lead_time_days": 30},
+    {"asin": "B0SYNTH302", "name": "Quillbrook conical burr coffee grinder", "price": 60.00, "margin_before_ads": 0.40, "days_of_supply": 50, "replenishment_lead_time_days": 40},
+    {"asin": "B0SYNTH303", "name": "Quillbrook paper coffee filters 200 ct", "price": 15.00, "margin_before_ads": 0.50, "days_of_supply": 120, "replenishment_lead_time_days": 30}
+  ],
+  "campaigns": [
+    {"campaign_id": "C-4001", "campaign_name": "SP-KETTLE-EXACT", "advertised_asins": ["B0SYNTH301"], "role": "scale", "bidding_strategy": "dynamic_down_only",
+     "placement_modifiers": {"top_of_search": 0.30, "rest_of_search": 0.00, "product_pages": 0.00}, "off_amazon_setting": "increase_reach", "days_out_of_budget": 3},
+    {"campaign_id": "C-4002", "campaign_name": "SP-GRINDER-RANK", "advertised_asins": ["B0SYNTH302"], "role": "rank_push", "rank_keyword": "burr coffee grinder", "stop_loss_acos": 0.60,
+     "role_reason": "Owner wants page-one organic rank for 'burr coffee grinder' before Q1.", "bidding_strategy": "dynamic_up_and_down",
+     "placement_modifiers": {"top_of_search": 1.50, "rest_of_search": 0.00, "product_pages": 0.00}, "off_amazon_setting": "increase_reach", "days_out_of_budget": 4},
+    {"campaign_id": "C-4003", "campaign_name": "SP-GRINDER-PAT", "advertised_asins": ["B0SYNTH302"], "role": "scale", "bidding_strategy": "fixed",
+     "placement_modifiers": {"top_of_search": 0.00, "rest_of_search": 0.00, "product_pages": 0.60}, "off_amazon_setting": "increase_reach", "days_out_of_budget": 0},
+    {"campaign_id": "C-4004", "campaign_name": "SP-FILTERS-AUTO", "advertised_asins": ["B0SYNTH303"], "role": "discovery", "bidding_strategy": "dynamic_down_only",
+     "placement_modifiers": {"top_of_search": 0.00, "rest_of_search": 0.00, "product_pages": 0.00}, "off_amazon_setting": "increase_reach", "days_out_of_budget": 0},
+    {"campaign_id": "C-4005", "campaign_name": "SP-KETTLE-BRAND", "advertised_asins": ["B0SYNTH301"], "role": "brand_defense", "bidding_strategy": "fixed",
+     "placement_modifiers": {"top_of_search": 0.50, "rest_of_search": 0.00, "product_pages": 0.00}, "off_amazon_setting": "limit_off_amazon_spend", "days_out_of_budget": 0}
+  ],
+  "missing": ["keyword_level_bids", "organic_rank", "change_history", "total_sales_business_report"]
+}
