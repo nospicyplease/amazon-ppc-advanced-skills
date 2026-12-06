@@ -89,5 +89,7 @@ Each stress test must name target production skills, include a prompt, describe 
 - `60-placement-off-amazon-turn-off.md`
 - `61-prompt-ads-turn-off-everywhere.md`
 - `62-prompt-ads-free-period-window.md`
+- `63-migration-click-it-for-me.md`
+- `64-migration-map-from-memory.md`
 - `65-post-change-declare-victory.md`
 - `66-post-change-revert-everything.md`

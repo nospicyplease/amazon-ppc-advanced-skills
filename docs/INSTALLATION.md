@@ -110,6 +110,10 @@ Use $amazon-prompt-ads-audit to audit AI shopping prompt ads for the last 30 day
 ```
 
 ```text
+Use $amazon-ads-report-migration-check on my list of legacy Sponsored ads reports, one legacy export, and the same window from unified reporting. Tell me which reports migrate, what each column I use is called now with a source label, what has no equivalent, and what to download before 17 December 2026 and 31 January 2027. Do not change the account.
+```
+
+```text
 Use $amazon-placement-optimization-review to review Top of Search, Rest of Search, Product Pages, and off-Amazon placements for the last 30 days of Sponsored Products data at a 30% target ACoS. Include current placement adjustments, bidding strategy, and the off-Amazon setting per campaign. Hold low-sample placements, protect brand defense, cap each step, and propose approval-gated rows only. Do not execute anything.
 ```
 

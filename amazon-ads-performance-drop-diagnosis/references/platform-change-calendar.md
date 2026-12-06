@@ -130,7 +130,7 @@ Compare event with event, on per-day averages, never a multi-day event total aga
 
 ## Data Preservation
 
-Legacy report pages are deleted on 31 Jan 2027. Export legacy SP, SB, and SD baselines before then, including report types that do not migrate yet (SP/SB prompt, SP video, SP budget, Amazon Business SP placement, conversion path) and keyword-level top-of-search impression share, which unified reporting keeps only at campaign level. Unified reporting keeps hourly data for about 14 days only.
+Legacy report pages are deleted on 31 Jan 2027. For a full report-by-report plan, use `amazon-ads-report-migration-check`. Export legacy SP, SB, and SD baselines before then, including report types that do not migrate yet (SP/SB prompt, SP video, SP budget, Amazon Business SP placement, conversion path) and keyword-level top-of-search impression share, which unified reporting keeps only at campaign level. Unified reporting keeps hourly data for about 14 days only.
 
 Official Amazon Ads sources:
 

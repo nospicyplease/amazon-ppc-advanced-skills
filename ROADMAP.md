@@ -35,6 +35,7 @@ The skills must remain useful with static exports in Codex or Claude. Live Ads M
 | `amazon-placement-optimization-review` | Good-first-skill complete | Sponsored Brands placements, an Amazon Business placement example, and a refresh once Amazon documents the off-Amazon report labels. |
 | `amazon-prompt-ads-audit` | Good-first-skill complete | A real anonymized Prompts report, a refresh if Amazon adds a campaign-level prompt setting or moves the report into unified reporting, and other marketplaces when prompts launch there. |
 | `amazon-post-change-learning-review` | Good-first-skill complete | Sponsored Brands and Sponsored Display examples with 14-day attribution, an example with no current-value export, and a partially applied multi-entity change. |
+| `amazon-ads-report-migration-check` | Good-first-skill complete | Refresh when Amazon changes the timeline or publishes the full field list; confirm spend and units names from a real unified export; DSP example. |
 | `amazon-ads-live-review` | Product-aware live review skill draft | More full-cycle examples for preflight/readback outcomes and broader Sponsored Brands/Sponsored Display boundaries. |
 
 ## Needed Before v1
@@ -66,6 +67,7 @@ Completed:
 - `amazon-post-change-learning-review`: readback, equal windows around the change day, 3/7/14-day checks on settled data, noise bands, overlap detection, and keep, revert, or extend rows with lessons.
 - `amazon-placement-optimization-review`: per-placement revenue per click and affordable CPC, effective-bid step caps, bidding-strategy uplift, no Top of Search rank chasing on weak placements, and the off-Amazon setting per campaign.
 - `amazon-prompt-ads-audit`: prompt spend share and prompt versus rest-of-campaign revenue per click from the Prompts report, one decision per prompt with zero-order and break-even gates, and no invented opt-out or prompt bid.
+- `amazon-ads-report-migration-check`: legacy report inventory by migration outcome, sourced column map with value-based confirmation, and a dated export checklist before the 31 January 2027 deletion.
 
 Next good first skills:
 
