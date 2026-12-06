@@ -72,6 +72,9 @@ Current cases:
 - `placement-rank-chase-top-of-search`
 - `placement-off-amazon-missing-row`
 - `placement-modifier-effective-bid`
+- `post-change-small-sample-win`
+- `post-change-overlapping-changes`
+- `post-change-readback-not-applied`
 - `prompt-ads-double-count`
 - `prompt-ads-missing-report`
 - `prompt-ads-low-order-pause`

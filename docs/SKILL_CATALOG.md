@@ -15,6 +15,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Targeting or keyword report with current bid, clicks, spend, orders, sales; target ACoS; margin or break-even ACoS; roles, bidding strategy, budget pressure, price history, and inventory when available | Affordable CPC = revenue per click x target ACoS. Flags bids above it and proven targets far below it. No change under 30 clicks and 3 orders. | Targets below 30 clicks and 3 orders; zero orders; price changes in the window; protected roles; budget-capped campaigns for bid-ups |
 | Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | Placement report by campaign; current placement adjustments, bidding strategy, and off-Amazon setting per campaign; target ACoS; margin, roles, budget pressure, and inventory when available | The same math per placement: Top of Search, Rest of Search, Product Pages, and off-Amazon. | Placements below 30 clicks and 3 orders; missing modifiers, strategy, or Off Amazon row; protected roles; 0% placements over target; budget-capped or low-inventory increases |
 | AI prompt ads are charging clicks and you want to know if they pay | `amazon-prompt-ads-audit` | Prompts report and campaign report for the same window and attribution; target ACoS; price and margin per ASIN; roles and listing facts when available | What prompt clicks cost and earn next to the rest of the campaign. Pauses only the prompts that lose money. | Missing Prompts report or campaign row; mixed attribution windows; prompts with 1-2 orders or below the zero-order gates; brand defense |
+| You made changes and want to know whether they worked | `amazon-post-change-learning-review` | Change log with before and approved values and dates; current-value export; daily performance per changed entity; account daily totals; target ACoS and margins; change history and events | Checks each change landed, then compares 14 days before and after. Says worked, failed, inconclusive, or needs more data. | Changes not applied or drifted; unsettled windows; below 30 clicks and 3 orders; overlapping changes; peak events, price changes, or market moves |
 | Legacy report pages are going away and you need to keep your reports and baselines | `amazon-ads-report-migration-check` | List of old reports you rely on (type, schedule, state, created and last-run dates, columns used, who uses them); one old export; the same dates from unified reporting when available | Says which reports move, what each column is called now, and what to download before 31 January 2027. | Unconfirmed column names; report types not yet in unified reporting; schedules after 17 Dec 2026; missing unified export |
 | Live Amazon Ads + product-intelligence review | `amazon-ads-live-review` | Live profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Reads the live account through an MCP server and checks product context before proposing changes. | Missing profile, product context, exact IDs, live preflight, approval, or readback |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Source data in private context, tenant-scoped registry, HMAC secret for text-only identifiers, output destination | Hides real brand, product, and campaign names and keeps the numbers exact, so results are safe to share. Never applies changes. | Missing masking registry, HMAC secret, leakage scan, private manifest path, or real-profile dry-run validation |
@@ -271,7 +272,30 @@ Key outputs:
 Important guardrail:
 
 Prompt spend is part of campaign spend; never add it on top. No pause on 1-2 orders, below the zero-order gates, or with orders unless ACoS is above break-even. No pooling. Amazon documents no campaign-level opt-out and no prompt bid, so the skill does not propose them. A missing Prompts report is `NEEDS_DATA`, not an estimate.
-## 10. Amazon Ads Report Migration Check
+
+## 10. Amazon Post-Change Learning Review
+
+Folder: `amazon-post-change-learning-review`
+
+Use when an operator asks whether recent bid, budget, placement, negative, or harvest changes worked, wants the 3, 7, and 14-day checks that the other skills promise actually scored, or wants lessons for the next review.
+
+Best for:
+
+- Readback: applied, not applied, drifted, or partially applied.
+- Comparing equal windows before and after the change day, with orders settled at T-3, a noise band, and an account control.
+- Finding overlapping changes and reading them as a bundle.
+
+Key outputs:
+
+- Readback table and a verdict per change: `worked`, `failed`, `inconclusive`, or `needs more data`.
+- Follow-up rows (`keep`, `revert`, `extend`, `wait`, `investigate`) with before, approved, live, and proposed values and write-readiness status.
+- Lessons backed by change IDs, and the next check dates.
+
+Important guardrail:
+
+No outcome verdict before 14 settled days, below 30 clicks and 3 orders in either window, or inside the noise band. An increase needs 10 post-window orders to be `worked`. Overlapping changes are `inconclusive`; a failed bundle reverts the later change only. Unchanged performance is never a substitute for readback.
+
+## 11. Amazon Ads Report Migration Check
 
 Folder: `amazon-ads-report-migration-check`
 
@@ -293,7 +317,7 @@ Important guardrail:
 
 No new column name is given as fact without a source or a value match; unconfirmed names stay `NEEDS_CONFIRMATION`. Old and new numbers are never compared as a performance change. The skill never runs the migration tool or changes reports.
 
-## 11. Amazon Ads Live Review
+## 12. Amazon Ads Live Review
 
 Folder: `amazon-ads-live-review`
 
@@ -331,7 +355,7 @@ Important guardrail:
 
 This skill does not execute writes by default. Bid, budget, placement, negative, pause, relaunch, or campaign-creation actions require explicit approval, live preflight, exact entity IDs, expected impact and risk, readback, and monitoring.
 
-## 12. Case Camouflage Skill
+## 13. Case Camouflage Skill
 
 Folder: `skills/case-camouflage-skill`
 
@@ -390,6 +414,7 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-revenue-per-click-bid-check` | Core maintainers |
 | `amazon-placement-optimization-review` | Core maintainers |
 | `amazon-prompt-ads-audit` | Core maintainers |
+| `amazon-post-change-learning-review` | Core maintainers |
 | `amazon-ads-report-migration-check` | Core maintainers |
 | `amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |

@@ -68,6 +68,7 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Affordable CPC = revenue per click x target ACoS. Flags bids above it and proven targets far below it. No change under 30 clicks and 3 orders. |
 | Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | The same math per placement: Top of Search, Rest of Search, Product Pages, and off-Amazon. |
 | AI prompt ads are charging clicks and you want to know if they pay | `amazon-prompt-ads-audit` | What prompt clicks cost and earn next to the rest of the campaign. Pauses only the prompts that lose money. |
+| You made changes and want to know whether they worked | `amazon-post-change-learning-review` | Checks each change landed, then compares 14 days before and after. No verdict before orders settle or under 30 clicks and 3 orders. |
 | Legacy report pages are going away and you need to keep your reports and baselines | `amazon-ads-report-migration-check` | Says which old reports move to unified reporting, what each column is called now, and what to download before 31 January 2027. |
 | Search-term harvesting and routing | `amazon-search-term-harvest-planner` | Picks search terms ready for exact match. Does not add negatives that cut good traffic. |
 | Live Amazon Ads + product intelligence review | `amazon-ads-live-review` | Reads the live account through an MCP server and checks product context before proposing changes. |
@@ -102,7 +103,7 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Preflight exact entity IDs and current values | Manual | Yes |
 | Execute approved writes | No | Yes, only after approval |
 | Read back final state | Manual | Yes |
-| Monitor post-change outcomes | Manual | Workflow-supported |
+| Monitor post-change outcomes | From exports, with `amazon-post-change-learning-review` | Workflow-supported |
 
 "Live Ads MCP" means any MCP server or connector you run that exposes live Amazon Ads reads, and ideally product context (inventory, offer status, BSR, reviews), snapshots, and guarded writes. The skills reason about capability categories, not vendor-specific tools, so any compatible server works. It is always optional. See [Live Ads MCP guide](docs/LIVE_MCP_GUIDE.md).
 
@@ -272,17 +273,22 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
    - Pauses a prompt only with no orders past the click and spend gates, or 3+ orders above break-even ACoS. 1-2 orders: hold.
    - Amazon has no campaign-level off switch and no prompt bid. A missing Prompts report is `NEEDS_DATA`, not an estimate.
 
-10. `amazon-ads-report-migration-check`
+10. `amazon-post-change-learning-review`
+   - Checks that each change landed, then compares equal windows before and after it: delivery at 3 days, CPC at 7, results at 14 on settled orders.
+   - Says worked, failed, inconclusive, or needs more data. No verdict under 30 clicks and 3 orders, and an increase needs 10 orders to count as a win.
+   - Two changes in one campaign at once can't be credited. It reverts the later one first.
+
+11. `amazon-ads-report-migration-check`
    - Says which old reports move to unified reporting, which move with changes, and which have no new version yet.
    - Gives the new name of each column you use and how well that name is sourced. A name with no source is confirmed only when old and new exports of the same dates match.
    - Ends with a dated checklist: what to run before 17 December 2026 and what to download before 31 January 2027. Never changes the account.
 
-11. `amazon-ads-live-review`
+12. `amazon-ads-live-review`
    - Reviews live Sponsored Products campaigns through any Amazon Ads MCP server, or from exports without one.
    - Checks budget changes, recent drift, inventory, Featured Offer / Buy Box, and BSR, then labels each ASIN or campaign Grow, Fix Before Scaling, Protect, Monitor, or Blocked.
    - Read-first. No writes without explicit approval.
 
-12. `case-camouflage-skill`
+13. `case-camouflage-skill`
    - Lives under `skills/case-camouflage-skill`.
    - Replaces real brand, product, campaign, and keyword names with masked labels. The KPIs stay exact, so the result is safe to share publicly.
    - Ships a Python package under `src/case_camouflage_skill/` for masking, metric validation, leak scanning, and tests.
