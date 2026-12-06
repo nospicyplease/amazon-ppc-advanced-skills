@@ -128,7 +128,7 @@ rollback: restore 0.84 if campaign orders fall by more than campaign spend, in p
 | Row | Change | Action | Readiness | Detail |
 |---|---|---|---|---|
 | F-05 | CH-05 | `keep` | `PLANNING_ONLY` | The blocked term spent 0.00 after the change; ad group spend fell 13.1% with orders unchanged. Pull the AG-7401 search term report to confirm no covered converting term lost orders. |
-| F-06 | CH-06 | `wait` | `PLANNING_ONLY` | 3-day and 7-day checks passed (impressions -36%, CPC at the expected 1.40). 14-day read: post 2026-11-13 to 2026-11-25 against pre 2026-10-30 to 2026-11-11 (13 days each, Thanksgiving dropped), earliest 2026-11-28. Read Black Friday to Cyber Monday separately. The 7-day orders drop (-21.4%) is inside its 30.2% noise band. |
+| F-06 | CH-06 | `wait` | `PLANNING_ONLY` | 3-day and 7-day checks passed (impressions -36%, CPC at the expected 1.40). 14-day read: post 2026-11-13 to 2026-11-25 against pre 2026-10-30 to 2026-11-11 (13 days each, Thanksgiving dropped), earliest 2026-11-28. Read Black Friday to Cyber Monday separately. The rollback rule names campaign orders, so the read also needs C-7005 campaign daily totals, which are not in the files. The 7-day orders drop (-21.4%) is inside its 30.2% noise band. |
 | F-07 | CH-07 | `investigate` | `PLANNING_ONLY` | The bid is still 1.20, so the change was never applied; unchanged CPC (1.15) agrees. Find why the approved row did not run. Do not re-apply the 21-day-old row: re-run `amazon-revenue-per-click-bid-check` on current data and approve the new row. |
 | F-08 | CH-08 | `keep` and `wait` | `PLANNING_ONLY` | Refuse the push. 4 post orders and 2 pre orders cannot support a `worked` verdict or a second increase. At about 2 orders a week it needs about 5 more weeks to reach 10 post orders; re-check around 2026-12-12 with Black Friday to Cyber Monday excluded. No rollback rule is met, so keep 0.60. |
 | F-09 | CH-09 | `investigate` | `PLANNING_ONLY` | C-7008 has a campaign negative phrase "kneeler seat" (added 2026-09-02) that blocks the query "garden kneeler seat", so the new exact keyword cannot serve. Do not revert the keyword. Route to `amazon-search-term-harvest-planner` for a delivery fix: either move the keyword to a campaign without the negative or narrow the negative, with a blast-radius check on what "kneeler seat" currently blocks. |
@@ -147,8 +147,9 @@ No lessons from CH-03, CH-04, CH-06, CH-07, or CH-08.
 
 ## 7. Next Check Dates And Missing Data
 
-- 2026-11-28: CH-06 14-day read (without Thanksgiving).
+- 2026-11-28: CH-06 14-day read (without Thanksgiving), with C-7005 campaign totals.
+- Timing: F-02 and F-04 stop spend above break-even, so they go now; their 14-day windows will include Thanksgiving to Cyber Monday, so read their outcomes on a clean window after the peak. F-01 is an extend: apply it on or after 2026-12-01.
 - 14 settled days after F-01, F-02, F-04 are applied and read back: their 14-day reads. F-04's read also re-opens CH-03.
 - Around 2026-12-12: CH-08, if it has 10 post orders.
-- Missing: AG-7401 search term report (covered converting terms), out-of-budget hours for C-7003, organic rank and total sales.
+- Missing: C-7005 campaign daily totals (CH-06 rollback rule), AG-7401 search term report (covered converting terms), out-of-budget hours for C-7003, organic rank and total sales.
 - Nothing here has been executed. Every revert and extend needs approval of its row ID, live preflight, readback, and its own 3, 7, and 14-day monitoring.

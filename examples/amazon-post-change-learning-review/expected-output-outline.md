@@ -23,7 +23,7 @@ A good answer should include:
    - F-03 keep C-7003 budget 39.00; re-read after the revert settles.
    - F-04 revert KW-7301 0.84 to 0.70 (later change of a failed bundle). `APPROVAL_REQUIRED`.
    - F-05 keep NEG-7401.
-   - F-06 wait on C-7005 Top of Search; 14-day read without Thanksgiving, earliest 2026-11-28.
+   - F-06 wait on C-7005 Top of Search; 14-day read without Thanksgiving, earliest 2026-11-28; needs C-7005 campaign totals.
    - F-07 investigate KW-7601 not applied; re-run the bid check before any re-apply.
    - F-08 keep and wait on KW-7701; refuse the push.
    - F-09 investigate KW-7801: the C-7008 negative phrase "kneeler seat" blocks it; route to `amazon-search-term-harvest-planner`.
@@ -33,3 +33,4 @@ A good answer should include:
    - Single observations only for CH-01 and CH-02.
 
 7. **Next Check Dates And Missing Data**
+   - Reverts go now and are read after the peak; the extend waits until on or after 2026-12-01.

@@ -17,7 +17,7 @@ N            = 3, 7, or 14 for the checkpoint being read
 | 7 days | Same, plus provisional orders and sales | Whether the mechanism moved (CPC toward `expected_cpc_after`, spend direction). Allows the next step on a step-capped row. Not an outcome verdict. |
 | 14 days | Orders, sales, ACoS, CVR, RPC; must end at T-3 | Outcome verdict: `worked`, `failed`, or `inconclusive`. |
 
-- A 14-day read needs 14 settled post days. When the post window would end after T-3, the outcome is `needs more data`; report the 3 and 7-day checks and the first date the 14-day read is possible (`change_day + 14 + 3`).
+- A 14-day read needs 14 settled post days. When the post window would end after T-3, the outcome is `needs more data`; report the 3 and 7-day checks and the first date the 14-day read is possible: the last day used in the post window plus 3 (`change_day + 14 + 3`, or earlier when peak days are dropped from the end).
 - Sponsored Brands and Sponsored Display attribute for 14 days. Read their post-window sales as provisional until 14 days after the window's last day and say so.
 - A peak event (Prime Day, Black Friday to Cyber Monday, a big deal) inside either window: drop those days from both windows if the rest still covers at least 10 days each, else `inconclusive`. Say which days were dropped.
 - A price, coupon, deal, stock-out, or listing change on the advertised ASIN inside either window: `inconclusive` for outcome. Delivery checks still apply.
@@ -124,6 +124,10 @@ proposed_next       = uncapped_next, limited by the shared step caps on the curr
 ```
 
 Show the original row's uncapped value next to the new one. For placement modifiers, size on the effective bid `(1 + modifier)` as `amazon-placement-optimization-review` does. When the post window has a price change or an overlap, do not extend; route to the originating skill.
+
+**Timing near peak events.** When a follow-up's own 14-day window would include a peak event, say so on the row. A revert that stops spend above break-even goes ahead now and gets its outcome read on a clean window after the peak. An extend waits until after the peak, so it can be read and does not cut or raise bids in the highest-traffic week.
+
+**Rollback data.** When a change's rollback rule names a level the data does not cover (for example campaign orders for a placement change, with only placement rows supplied), list that data as missing on the `wait` row.
 
 **Readiness.** No follow-up row is `APPROVAL_READY` without account, marketplace, entity IDs, before, approved, live, and proposed values, readback status, verdict, the windows and metrics used, approval text, preflight, readback, and 3, 7, and 14-day monitoring with a rollback rule, plus a live preflight that matched.
 
