@@ -13,6 +13,7 @@ Use this skill after, or alongside, these upstream analyses when available:
 - `amazon-revenue-per-click-bid-check` (optional specialist): Use as the bid layer. Pull in revenue per click, affordable and break-even CPC, step-capped bid rows, held targets, and routed targets. Do not override a hold for low sample, a launch inside its stop-loss, or a price change in the window.
 - `amazon-ads-report-migration-check` (optional, data layer): Use when inputs mix legacy report exports and unified reporting. Take its column map and reconciliation verdicts; do not compare windows from different report systems as performance.
 - `amazon-placement-optimization-review` (optional specialist): Use as the placement layer. Pull in per-placement revenue per click and affordable CPC, step-capped modifier rows, off-Amazon setting rows, and `NEEDS_DATA` for missing Off Amazon rows. Do not raise a Top of Search adjustment the review held or blocked.
+- `amazon-prompt-ads-audit` (optional specialist): Use as the prompt ads layer. Pull in prompt spend share, prompt versus rest-of-campaign revenue per click, `pause_prompt` rows, held prompts, and listing `investigate` rows. Do not count prompt spend twice, and do not pause a prompt the audit held.
 
 Do not treat upstream outputs as generic summaries. Treat them as separate evidence layers with their own gates. Preserve the downside skill's actionability gates and the upside skill's evidence thresholds, incrementality checks, retail-readiness gates, and confidence labels.
 

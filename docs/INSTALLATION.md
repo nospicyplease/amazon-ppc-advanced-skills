@@ -102,6 +102,10 @@ Installing these open-source skills is separate from connecting Live Ads MCP. If
 To smoke-test the live review skill after install:
 
 ```text
+Use $amazon-prompt-ads-audit to audit AI shopping prompt ads for the last 30 days of US Sponsored Products and Sponsored Brands data at a 30% target ACoS, from the Prompts report and the campaign report for the same window. Reconcile prompt and campaign totals, judge each prompt alone, hold low-order prompts and brand defense, and propose approval-gated rows only. Do not execute anything.
+```
+
+```text
 Use $amazon-ads-report-migration-check on my list of legacy Sponsored ads reports, one legacy export, and the same window from unified reporting. Tell me which reports migrate, what each column I use is called now with a source label, what has no equivalent, and what to download before 17 December 2026 and 31 January 2027. Do not change the account.
 ```
 

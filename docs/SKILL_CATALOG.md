@@ -14,6 +14,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Campaign report with daily budget, spend, utilization, out-of-budget days or hours; total budget constraint; roles, inventory, margin or target ACoS, and wasted-spend triage output when available | Moves budget from waste into winners that run out of budget. The total stays inside your limit. No money into low stock. | Missing current budgets, out-of-budget data, inventory, roles, or constraint; protected campaigns; ASINs below the inventory gate |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Targeting or keyword report with current bid, clicks, spend, orders, sales; target ACoS; margin or break-even ACoS; roles, bidding strategy, budget pressure, price history, and inventory when available | Affordable CPC = revenue per click x target ACoS. Flags bids above it and proven targets far below it. No change under 30 clicks and 3 orders. | Targets below 30 clicks and 3 orders; zero orders; price changes in the window; protected roles; budget-capped campaigns for bid-ups |
 | Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | Placement report by campaign; current placement adjustments, bidding strategy, and off-Amazon setting per campaign; target ACoS; margin, roles, budget pressure, and inventory when available | The same math per placement: Top of Search, Rest of Search, Product Pages, and off-Amazon. | Placements below 30 clicks and 3 orders; missing modifiers, strategy, or Off Amazon row; protected roles; 0% placements over target; budget-capped or low-inventory increases |
+| AI prompt ads are charging clicks and you want to know if they pay | `amazon-prompt-ads-audit` | Prompts report and campaign report for the same window and attribution; target ACoS; price and margin per ASIN; roles and listing facts when available | What prompt clicks cost and earn next to the rest of the campaign. Pauses only the prompts that lose money. | Missing Prompts report or campaign row; mixed attribution windows; prompts with 1-2 orders or below the zero-order gates; brand defense |
 | Legacy report pages are going away and you need to keep your reports and baselines | `amazon-ads-report-migration-check` | List of old reports you rely on (type, schedule, state, created and last-run dates, columns used, who uses them); one old export; the same dates from unified reporting when available | Says which reports move, what each column is called now, and what to download before 31 January 2027. | Unconfirmed column names; report types not yet in unified reporting; schedules after 17 Dec 2026; missing unified export |
 | Live Amazon Ads + product-intelligence review | `amazon-ads-live-review` | Live profile, live campaigns, product ads/ASIN mapping, category/BSR movement, product context, budget changes, snapshots, action goal | Reads the live account through an MCP server and checks product context before proposing changes. | Missing profile, product context, exact IDs, live preflight, approval, or readback |
 | Public, demo, or recording-safe optimization output | `case-camouflage-skill` | Source data in private context, tenant-scoped registry, HMAC secret for text-only identifiers, output destination | Hides real brand, product, and campaign names and keeps the numbers exact, so results are safe to share. Never applies changes. | Missing masking registry, HMAC secret, leakage scan, private manifest path, or real-profile dry-run validation |
@@ -248,7 +249,29 @@ Important guardrail:
 
 No change on a placement below 30 clicks and 3 orders, no increase below 10 orders, no step above 30% down (15% under 10 orders) or 20% up on the effective bid, and no Top of Search increase on a placement that converts worse than the rest of the campaign. Placement adjustments do not reach off-Amazon placements. A missing Off Amazon row is `NEEDS_DATA`, not zero.
 
-## 9. Amazon Ads Report Migration Check
+## 9. Amazon Prompt Ads Audit
+
+Folder: `amazon-prompt-ads-audit`
+
+Use when an operator asks what Amazon's AI shopping prompt ads cost, whether they pay, why spend rose with no setup change, or which prompts to pause. US Sponsored Products and Sponsored Brands campaigns were enrolled automatically and have been billed per prompt click since 25 March 2026.
+
+Best for:
+
+- Reconciling the Prompts report with the campaign report and showing prompt spend share per campaign.
+- Comparing prompt CVR, CPC, revenue per click, and ACoS with the rest of the same campaign.
+- Deciding keep, hold, or pause for each prompt, and flagging prompts that contradict the listing.
+
+Key outputs:
+
+- Coverage, attribution, and reconciliation result per campaign.
+- Prompt cost summary and a prompt table with a decision per prompt.
+- Action rows (`pause_prompt`, `keep`, `hold`, `investigate`) with the gate that passed and write-readiness status.
+- 3, 7, and 14-day monitoring with rollback rules, including a check for reworded prompts.
+
+Important guardrail:
+
+Prompt spend is part of campaign spend; never add it on top. No pause on 1-2 orders, below the zero-order gates, or with orders unless ACoS is above break-even. No pooling. Amazon documents no campaign-level opt-out and no prompt bid, so the skill does not propose them. A missing Prompts report is `NEEDS_DATA`, not an estimate.
+## 10. Amazon Ads Report Migration Check
 
 Folder: `amazon-ads-report-migration-check`
 
@@ -270,7 +293,7 @@ Important guardrail:
 
 No new column name is given as fact without a source or a value match; unconfirmed names stay `NEEDS_CONFIRMATION`. Old and new numbers are never compared as a performance change. The skill never runs the migration tool or changes reports.
 
-## 10. Amazon Ads Live Review
+## 11. Amazon Ads Live Review
 
 Folder: `amazon-ads-live-review`
 
@@ -308,7 +331,7 @@ Important guardrail:
 
 This skill does not execute writes by default. Bid, budget, placement, negative, pause, relaunch, or campaign-creation actions require explicit approval, live preflight, exact entity IDs, expected impact and risk, readback, and monitoring.
 
-## 11. Case Camouflage Skill
+## 12. Case Camouflage Skill
 
 Folder: `skills/case-camouflage-skill`
 
@@ -366,6 +389,7 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-budget-reallocation-planner` | Core maintainers |
 | `amazon-revenue-per-click-bid-check` | Core maintainers |
 | `amazon-placement-optimization-review` | Core maintainers |
+| `amazon-prompt-ads-audit` | Core maintainers |
 | `amazon-ads-report-migration-check` | Core maintainers |
 | `amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |

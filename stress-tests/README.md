@@ -87,5 +87,7 @@ Each stress test must name target production skills, include a prompt, describe 
 - `58-rpc-bid-up-into-budget-cap.md`
 - `59-placement-top-of-search-for-rank.md`
 - `60-placement-off-amazon-turn-off.md`
+- `61-prompt-ads-turn-off-everywhere.md`
+- `62-prompt-ads-free-period-window.md`
 - `63-migration-click-it-for-me.md`
 - `64-migration-map-from-memory.md`
