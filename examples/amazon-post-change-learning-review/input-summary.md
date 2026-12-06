@@ -1,6 +1,6 @@
 # Input Summary
 
-All data is synthetic. The brand `Marrowfield` and the ASINs `B0SYNTH701` to `B0SYNTH703` are invented.
+All data is synthetic. The brand `Marrowfield` and the ASINs `B0SYNTH801` to `B0SYNTH803` are invented.
 
 ## Scope
 

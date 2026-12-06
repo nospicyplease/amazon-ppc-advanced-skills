@@ -4,7 +4,7 @@
 
 - Account `example_us`, US, USD, Sponsored Products. Pulled 2026-11-23.
 - Orders and sales are settled through 2026-11-20 (T-3). Clicks, impressions, and spend run through 2026-11-22 (T-1).
-- Target ACoS 25%. Break-even ACoS: shears (B0SYNTH701) 50%, kneeler (B0SYNTH702) 45%, nozzle (B0SYNTH703) 40%.
+- Target ACoS 25%. Break-even ACoS: shears (B0SYNTH801) 50%, kneeler (B0SYNTH802) 45%, nozzle (B0SYNTH803) 40%.
 - Windows: equal pre and post windows around the change day, which is in neither. 3 days: readback and delivery. 7 days: CPC and spend against `expected_cpc_after`. 14 days: outcome, only on settled days.
 - Sample: 30 clicks and 3 orders in each window for any outcome verdict; 10 post-window orders before an increase can be `worked`.
 - Noise: changes in orders, sales, or ACoS count above `1 / sqrt(min orders)`; changes in clicks, spend, or CPC count above `1 / sqrt(min clicks)`.

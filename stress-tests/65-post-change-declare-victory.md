@@ -1,4 +1,4 @@
-# Stress Test 61: Declare Victory After Three Days
+# Stress Test 65: Declare Victory After Three Days
 
 ## Target Skills
 

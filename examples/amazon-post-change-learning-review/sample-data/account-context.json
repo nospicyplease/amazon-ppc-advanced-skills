@@ -11,19 +11,19 @@
   "change_log_complete": true,
   "change_log_note": "change-log.csv lists every bid, budget, placement, bidding strategy, negative, and keyword change made in the account between 2026-10-01 and 2026-11-23. No price, coupon, deal, listing, or stock change on any ASIN in that period.",
   "products": [
-    {"asin": "B0SYNTH701", "name": "Marrowfield bypass pruning shears", "price": 30.00, "margin_before_ads": 0.50},
-    {"asin": "B0SYNTH702", "name": "Marrowfield foldable garden kneeler seat", "price": 45.00, "margin_before_ads": 0.45},
-    {"asin": "B0SYNTH703", "name": "Marrowfield 8-pattern hose nozzle", "price": 20.00, "margin_before_ads": 0.40}
+    {"asin": "B0SYNTH801", "name": "Marrowfield bypass pruning shears", "price": 30.00, "margin_before_ads": 0.50},
+    {"asin": "B0SYNTH802", "name": "Marrowfield foldable garden kneeler seat", "price": 45.00, "margin_before_ads": 0.45},
+    {"asin": "B0SYNTH803", "name": "Marrowfield 8-pattern hose nozzle", "price": 20.00, "margin_before_ads": 0.40}
   ],
   "campaigns": [
-    {"campaign_id": "C-7001", "campaign_name": "SP-SHEARS-EXACT", "advertised_asins": ["B0SYNTH701"], "role": "scale", "bidding_strategy": "dynamic_down_only"},
-    {"campaign_id": "C-7002", "campaign_name": "SP-KNEELER-EXACT", "advertised_asins": ["B0SYNTH702"], "role": "scale", "bidding_strategy": "dynamic_down_only"},
-    {"campaign_id": "C-7003", "campaign_name": "SP-NOZZLE-EXACT", "advertised_asins": ["B0SYNTH703"], "role": "scale", "bidding_strategy": "dynamic_down_only"},
-    {"campaign_id": "C-7004", "campaign_name": "SP-SHEARS-AUTO", "advertised_asins": ["B0SYNTH701"], "role": "discovery", "bidding_strategy": "dynamic_down_only"},
-    {"campaign_id": "C-7005", "campaign_name": "SP-KNEELER-CATEGORY", "advertised_asins": ["B0SYNTH702"], "role": "scale", "bidding_strategy": "fixed"},
-    {"campaign_id": "C-7006", "campaign_name": "SP-SHEARS-GENERIC", "advertised_asins": ["B0SYNTH701"], "role": "scale", "bidding_strategy": "dynamic_down_only"},
-    {"campaign_id": "C-7007", "campaign_name": "SP-KNEELER-PHRASE", "advertised_asins": ["B0SYNTH702"], "role": "discovery", "bidding_strategy": "dynamic_down_only"},
-    {"campaign_id": "C-7008", "campaign_name": "SP-KNEELER-HARVEST", "advertised_asins": ["B0SYNTH702"], "role": "scale", "bidding_strategy": "dynamic_down_only",
+    {"campaign_id": "C-7001", "campaign_name": "SP-SHEARS-EXACT", "advertised_asins": ["B0SYNTH801"], "role": "scale", "bidding_strategy": "dynamic_down_only"},
+    {"campaign_id": "C-7002", "campaign_name": "SP-KNEELER-EXACT", "advertised_asins": ["B0SYNTH802"], "role": "scale", "bidding_strategy": "dynamic_down_only"},
+    {"campaign_id": "C-7003", "campaign_name": "SP-NOZZLE-EXACT", "advertised_asins": ["B0SYNTH803"], "role": "scale", "bidding_strategy": "dynamic_down_only"},
+    {"campaign_id": "C-7004", "campaign_name": "SP-SHEARS-AUTO", "advertised_asins": ["B0SYNTH801"], "role": "discovery", "bidding_strategy": "dynamic_down_only"},
+    {"campaign_id": "C-7005", "campaign_name": "SP-KNEELER-CATEGORY", "advertised_asins": ["B0SYNTH802"], "role": "scale", "bidding_strategy": "fixed"},
+    {"campaign_id": "C-7006", "campaign_name": "SP-SHEARS-GENERIC", "advertised_asins": ["B0SYNTH801"], "role": "scale", "bidding_strategy": "dynamic_down_only"},
+    {"campaign_id": "C-7007", "campaign_name": "SP-KNEELER-PHRASE", "advertised_asins": ["B0SYNTH802"], "role": "discovery", "bidding_strategy": "dynamic_down_only"},
+    {"campaign_id": "C-7008", "campaign_name": "SP-KNEELER-HARVEST", "advertised_asins": ["B0SYNTH802"], "role": "scale", "bidding_strategy": "dynamic_down_only",
      "campaign_negatives": [{"text": "kneeler seat", "match_type": "negative_phrase", "added_on": "2026-09-02"}]}
   ],
   "events": [
