@@ -14,6 +14,7 @@ This is the expected output for the synthetic example in this folder. It is writ
 - Bands: decrease above 110% of affordable CPC; increase candidate below 85%; hold between.
 - Step caps on the effective bid `(1 + modifier)`: 30% down (15% under 10 orders), 20% up, 20% either way for protected campaigns with owner confirmation.
 - Missing: keyword-level bids, organic rank, change history, total sales.
+- P-01 and P-05 touch the same campaign. They are measured on different placement rows (Top of Search and Off Amazon), so neither waits for the other.
 - Confidence: medium-high on the three modifier rows and the C-4001 off-Amazon row (all above 10 orders or past both zero-order gates); low on everything held.
 
 ## 2. Placement Table
@@ -30,7 +31,7 @@ This is the expected output for the synthetic example in this folder. It is writ
 | C-4002 | Off Amazon | n/a | 40 | 3 | 7.5% | $0.75 | $4.50 | $2.70 (stop-loss) | 0.28 | Keep Increase reach |
 | C-4003 grinder product targets | Top of Search | 0% | 45 | 5 | 11.1% | $0.80 | $6.67 | $2.00 | 0.40 | Insufficient data for an increase (5 orders) |
 | C-4003 | Rest of Search | 0% | 80 | 6 | 7.5% | $0.80 | $4.50 | $1.35 | 0.59 | Insufficient data for an increase (6 orders) |
-| C-4003 | Product Pages | 60% | 350 | 14 | 4.0% | $1.20 | $2.40 | $0.72 | 1.67 | Decrease (P-04) |
+| C-4003 | Product Pages | 60% | 350 | 14 | 4.0% | $1.20 | $2.40 | $0.72 | 1.67 | Decrease (P-04) + route base bid (P-07) |
 | C-4003 | Off Amazon | n/a | no row | | | | | | | NEEDS_DATA |
 | C-4004 filters auto | all placements | 0% | 75 on-Amazon | 4 | | | | | | Insufficient data (campaign) |
 | C-4004 | Off Amazon | n/a | 8 | 0 | | $0.50 | | | | Hold, low sample |
@@ -44,9 +45,9 @@ This is the expected output for the synthetic example in this folder. It is writ
 |---|---|---:|---:|---:|---:|---|---|---:|---:|
 | P-01 | C-4001 Top of Search | 30% | 80% | 56% | +20% | yes | 1.30x / 1.56x (down only) | $1.56 | $1.80 |
 | P-02 | C-4002 Top of Search | 150% | 80% | 100% | -20% | yes (protected) | 5.0x / 4.0x (up and down) | $2.00 | $1.80 |
-| P-04 | C-4003 Product Pages | 60% | 0% (formula -4%) | 12% | -30% | yes | 1.60x / 1.12x (fixed) | $0.84 | $0.72 |
+| P-04 | C-4003 Product Pages | 60% | -4% (below the 0% floor) | 12% | -30% | yes | 1.60x / 1.12x (fixed) | $0.84 | $0.72 |
 
-P-02 and P-04 stay above affordable CPC after one step. P-04's next step (to 0%) waits for the 7-day check; the rest of the gap is a base-bid question for `amazon-revenue-per-click-bid-check`.
+P-02 and P-04 stay above affordable CPC after one step. P-04's next step (to 0%) waits for the 7-day check; the rest of the gap is a base-bid question for `amazon-revenue-per-click-bid-check` (P-07).
 
 ### Action Rows
 
@@ -107,7 +108,7 @@ write_readiness: APPROVAL_REQUIRED
 role: scale | protected: no
 account: example_us | marketplace: US | ad_type: SP
 campaign_id: C-4003 | campaign_name: SP-GRINDER-PAT | placement: Product Pages | advertised_asins: B0SYNTH302
-current_modifier: 60% | uncapped_modifier: 0% (formula -4%, floored) | proposed_modifier: 12% | effective_bid_change_pct: -30% | step_capped: yes
+current_modifier: 60% | uncapped_modifier: -4% (below the 0% floor) | proposed_modifier: 12% | effective_bid_change_pct: -30% | step_capped: yes
 current_off_amazon_setting: n/a | proposed_off_amazon_setting: n/a
 bidding_strategy: fixed | max_bid_multiplier_now: 1.60 | max_bid_multiplier_after: 1.12
 clicks: 350 | spend: 420.00 | orders: 14 | sales: 840.00 | cvr: 4.0% | acos: 50.0% | rpc: 2.40 | avg_cpc: 1.20 | affordable_cpc: 0.72 | break_even_cpc: 0.96 | cpc_to_affordable: 1.67
@@ -163,8 +164,9 @@ rollback: Restore Increase reach if C-4001 orders fall more than 25% with ACoS n
 ## 5. Held, Blocked, And Routed
 
 - **Raising C-4002 Top of Search for rank: not recommended.** Top of Search converts at 5.0% against 6.3% for the campaign and 10.0% on Rest of Search, and it is already past the 60% stop-loss at 83.3% ACoS. Under dynamic up and down, a click there can already cost up to 5.0x the base bid. A higher modifier buys more of the clicks that lose money most.
-- **P-03 investigate, PLANNING_ONLY:** C-4002 uses dynamic up and down while Top of Search runs 39% above its stop-loss affordable CPC. Review whether the rank push needs up and down, or whether dynamic down only with the 100% adjustment from P-02 is enough. Strategy changes are the owner's call.
+- **P-03 investigate, PLANNING_ONLY:** C-4002 uses dynamic up and down while Top of Search is above its band (1.39 of its stop-loss affordable CPC), so the strategy is adding to a cost that is already too high. Review whether the rank push needs up and down, or whether dynamic down only with the 100% adjustment from P-02 is enough. Strategy changes are the owner's call.
 - **P-06 investigate, PLANNING_ONLY:** C-4001 Rest of Search is over band (1.25) with a 0% adjustment, so a modifier cannot lower it. Route to `amazon-revenue-per-click-bid-check` with keyword-level bids. If base bids drop by `d`, recompute P-01 so Top of Search does not fall with them: `(1.56) / (1 - d) - 1`.
+- **P-07 investigate, PLANNING_ONLY:** C-4003 Product Pages needs an uncapped modifier of -4%, below the 0% floor. After P-04 and a second step to 0%, the remaining gap is a base-bid question: route to `amazon-revenue-per-click-bid-check`. The C-4003 off-Amazon re-pull does not change this.
 - **C-4002 Rest of Search increase, BLOCKED:** 15 orders and 0.28 of stop-loss affordable qualify on evidence, but grinder days of supply (50) are below the 54-day gate. Unblocks when stock covers 54 days; then it also waits for P-02's 7-day check.
 - **Insufficient data, PLANNING_ONLY:** C-4001 Product Pages (2 orders); C-4002 Product Pages (3 orders, increase needs 10); C-4003 Top of Search (5 orders) and Rest of Search (6 orders); every C-4004 placement (no placement above 30 clicks and 3 orders).
 - **C-4005 brand defense, PLANNING_ONLY:** Top of Search at 0.31 of affordable is normal for branded search; no change requested.
@@ -183,7 +185,7 @@ No second step on any row before its 7-day check. Nothing was executed.
 ## 7. Missing Data / Next Pulls
 
 1. C-4003 placement report including off-Amazon placements, or confirmation that it served none.
-2. Keyword-level bids for C-4001 (for P-06).
+2. Keyword-level bids for C-4001 and C-4003 (for P-06 and P-07).
 3. Organic rank history for "burr coffee grinder" (for P-02 monitoring).
 4. Change history for modifiers and strategies in the last 30 days.
 5. Business report total sales (TACoS).

@@ -24,7 +24,7 @@ proposed_modifier   = proposed_multiplier - 1, rounded to a whole percent, floor
 expected_cpc_after  = avg_cpc_p x (proposed_multiplier / current_multiplier)
 ```
 
-`uncapped_modifier` is `uncapped_multiplier - 1`. When it is below 0%, the placement needs a lower base bid, which this skill does not propose (see "The 0% Floor").
+`uncapped_modifier` is `uncapped_multiplier - 1`, shown as computed even when it is below 0% (for example `-4% (below the 0% floor)`). When it is below 0%, the placement needs a lower base bid, which this skill does not propose: add the routed `investigate` row from gate 6.
 
 `expected_cpc_after` assumes paid CPC moves in proportion to the effective bid. It is an estimate; the 7-day check confirms it. A modifier change also shifts which auctions the campaign wins, so placement CVR after the change is not the CVR that sized it.
 
@@ -69,10 +69,10 @@ Zero-order baseline CVR: use the advertised ASIN's on-Amazon CVR in non-brand ca
    - Rank push: needs the keyword it is pushing, a stop-loss ACoS, and a reason. Without them, `NEEDS_DATA`. With them, judge against the stop-loss and cap at 20% per step with owner confirmation.
 4. **Band.**
 5. **Weak placement guard.** No Top of Search increase when Top of Search CVR is below the campaign's average on-Amazon CVR or Top of Search is above its band. This is the "raise Top of Search for rank" trap: a higher modifier on a placement that converts worse buys more of the clicks that lose money.
-6. **The 0% floor.** A placement over its band with a 0% modifier cannot be cut by the modifier. Add an `investigate` row routed to `amazon-revenue-per-click-bid-check`. If the operator later lowers base bids by `d`, the modifier that keeps another placement's effective bid unchanged is `(1 + modifier) / (1 - d) - 1`; recompute any proposed modifier in the same campaign after the base-bid change.
-7. **Bidding strategy.** Under dynamic up and down, a placement more than 50% above its affordable CPC gets an `investigate` row for the strategy (for example, moving to dynamic down only) alongside any modifier row. Changing the strategy is the operator's call; this skill does not propose it as a write.
+6. **The 0% floor.** A placement over its band with a 0% modifier cannot be cut by the modifier, and a decrease whose uncapped modifier is below 0% cannot finish the job by the modifier alone. Add an `investigate` row routed to `amazon-revenue-per-click-bid-check`. If the operator later lowers base bids by `d`, the modifier that keeps another placement's effective bid unchanged is `(1 + modifier) / (1 - d) - 1`; recompute any proposed modifier in the same campaign after the base-bid change.
+7. **Bidding strategy.** Under dynamic up and down, a placement above its band (`cpc_to_affordable_p` above 1.10, against the affordable CPC the row uses: the stop-loss for launch and rank push) gets an `investigate` row for the strategy (for example, moving to dynamic down only) alongside any modifier row. Changing the strategy is the operator's call; this skill does not propose it as a write.
 8. **Increase gates.** Campaign out of budget on more than half the days: `BLOCKED`, route to `amazon-budget-reallocation-planner`. Advertised ASIN days of supply below `max(45, lead time + 14)` or unknown: `BLOCKED` or `NEEDS_DATA`.
-9. **Decreases first.** One change per placement per cycle. If a campaign has a qualifying decrease and increase, the increase waits for the decrease's 7-day check, so the monitoring can tell which change did what.
+9. **Decreases first.** One change per placement per cycle. If a campaign has a qualifying modifier decrease and modifier increase, the increase waits for the decrease's 7-day check, so the monitoring can tell which change did what. An off-Amazon setting change does not delay an on-Amazon modifier change: the Off Amazon row is measured separately.
 
 ## Placement Label Mapping
 
