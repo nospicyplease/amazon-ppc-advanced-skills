@@ -74,7 +74,8 @@ For any explicit audit, print the exact baseline and drop dates used. Do not com
 4. Identify whether each ASIN lost traffic, conversion, AOV/ASP, placement quality, query mix, or budget/bid/state support.
 5. Separate brand, generic, auto, competitor, own-ASIN defense, discovery, launch/rank-defense, and exploratory traffic when data supports it.
 6. Compare SP, SB, and SD where available.
-7. Output the exact ads driver per ASIN and the top broken routes.
+7. When rank or share data is supplied, run the visibility read in [rank-and-share-signals.md](references/rank-and-share-signals.md) for each priority keyword: ad impressions, top-of-search impression share, sponsored keyword rank, and organic keyword rank, baseline against drop window. These inputs are optional. Use each one to raise or lower confidence in a cause already named; mark a missing one `NEEDS_DATA` and never estimate it.
+8. Output the exact ads driver per ASIN and the top broken routes.
 
 ### Flow 5: Lost-Traction Target Isolation
 
@@ -131,6 +132,7 @@ Gather, derive from available data, or mark unavailable before diagnosing:
 - Change history: bids, budgets, placements, campaign/ad group/keyword/target/product ad states, negatives added/removed/archived/unarchived, newly enabled or removed keywords/targets, product ad mapping, campaign launches, pauses, portfolio budgets, budget rules, automated rules, bulk edits, and third-party optimization changes.
 - Optimization memory status and event history: check shared optimization memory first, including intent/applied/failed/unknown events, pending evaluations, entity history, and any local-only/spool warnings; use legacy changelogs only as fallback or explicit import evidence.
 - Negative and waste evidence: current negative keyword and negative product-target inventory for affected campaigns/ad groups; zero-order waste for targets, keywords, and search terms across L7, L14, and L30; search-term and target history for affected routes; and timing confidence for any negative or target change.
+- Optional keyword visibility signals for the priority keywords of each dropped ASIN, for both windows: ad impressions by keyword (targeting or search term report), top-of-search impression share (targeting report column per keyword, campaign list column per campaign), and dated sponsored and organic keyword rank. Keyword rank is not in any Amazon Ads report; it comes from a rank tracker export, the user's dated manual checks, or a Live Ads MCP tool that actually returns it. Without rank data, say that the direction between ads loss and organic rank loss cannot be tested.
 - Market denominator and share data when available: Search Query Performance and Search Catalog Performance (Brand Analytics), Search Term Impression Share/Rank, campaign top-of-search impression share, and category benchmarks. Without them, demand decline and share loss cannot be told apart.
 - Report provenance for every window: report system (legacy pages, unified reporting, or API), metric scope (promoted only or including halo), date basis (traffic or conversion date), and attribution window.
 - Placement split including Sponsored Prompts (Prompts report) and off-Amazon placements, plus the per-campaign off-Amazon setting from a bulksheet when available.
@@ -146,6 +148,8 @@ Start every diagnosis with a data reliability and actionability gate:
 - Flag mixed-ASIN contamination, brand-halo/view-through risk, reporting lag, missing BSR, missing total sales, missing retail readiness, missing competitor data, or weak sample size.
 - For ASIN-scoped work, explicitly state whether product-level KPIs are reliable and whether keyword, target, search-term, negative, bid, and pause actions are `Action-safe`, `Directional only`, or `Blocked` because of mixed-ASIN ad groups, halo/other-SKU attribution, weak sample size, or unresolved retail-readiness risk.
 - For any campaign, keyword, target, or search-term drop, complete the `Negative Keyword/Target Multi-Window Gate` from the diagnostic reference before finalizing. If required reads fail or are unavailable, say the negative gate is incomplete and do not present negative, pause, or bid-cut recommendations as action-safe.
+- Keyword rank and impression-share signals are optional evidence. Before using one, check it against the quality rules in [rank-and-share-signals.md](references/rank-and-share-signals.md) (dated, both windows, enough checks, same keyword and ASIN). A missing or failing signal is `NEEDS_DATA`; do not infer keyword rank from BSR, impressions, or share data, and do not assume a Live Ads MCP returns it.
+- A rank or share drop does not pass an action gate. Increases to win back rank still need the bid or budget increase gate, the inventory gate, and the sample thresholds.
 - Do not make definitive root-cause claims when missing data could materially change the diagnosis.
 - Do not recommend bid, budget, negative, pause, or relaunch execution unless the relevant action gate in the diagnostic reference is satisfied.
 
@@ -179,11 +183,13 @@ Start every diagnosis with a data reliability and actionability gate:
    - Preserve campaign ID, ad group ID, keyword/target ID, and product ad ID when target-level loss or recovery actions may follow.
    - Segment query mix into branded defense, own-ASIN defense, category generic, competitor brand, competitor ASIN, auto close/loose/substitute/complement, launch/rank-defense, and exploratory discovery where data supports it.
    - Decompose placements for Top of Search, Rest of Search, and Product Pages when placement data exists.
+   - For each priority keyword, read ad impressions, top-of-search impression share, sponsored rank, and organic rank together using the table in the rank and share reference. Ads visibility down with organic rank flat points at the ads (budget, bid, placement, pause, or competitors); organic rank down with ads visibility flat points at the listing, offer, or market, and a bid increase is not the first fix.
 
 5. Connect PPC, retail readiness, competitors, and BSR.
    - Compare timing and direction of ad orders, total orders, organic sales proxy, retail-readiness changes, BSR/rank, category demand, and competitor rank/offer movement.
    - Require freshness and coverage labels before making BSR/rank trend claims. Handle multiple BSR/rank category series explicitly, and warn when parent/child or variation-level rank sharing makes ASIN-level rank causality ambiguous.
    - Separate current offer snapshots from dated trend history. A current price, deal, Buy Box, or rank snapshot can support a watch item, but it cannot prove a trend without dated observations.
+   - Use dated keyword rank, when supplied, to order events: which fell first, ad impressions and top-of-search share, or organic rank. With window medians or totals only, say both moved in the same window and do not pick a direction.
    - Decide whether PPC decline likely caused rank deterioration, rank deterioration likely weakened PPC, both reinforced each other, or both were driven by retail, competitor, or market movement.
    - Treat BSR as a velocity signal, not a standalone cause. Explain the mechanism and confidence.
 
@@ -205,15 +211,16 @@ Always return these sections, in this order:
 4. **ASIN Drop Contribution**: ranked ASIN table with absolute sales/order loss, percent contribution, parent/variation grouping, and attribution risk.
 5. **Retail Signals Check-Up**: per-ASIN stock, offer, price, promo, delivery, BSR/rank, review/listing, competitor timing, and retail cause verdict.
 6. **Deep ASIN Ads Diagnosis**: campaign/ad group/target/search-term/placement bridge math, traffic segment read, and top broken routes.
-7. **Lost-Traction Target Isolation**: target-level loss table preserving IDs and stating what exactly dropped per row.
-8. **Mixed-ASIN Safety Check**: action-safety gate beside every target and candidate.
-9. **Control-Change Audit**: bid, state, placement, budget, negative, and product-ad changes beside each dropped target, with timing, attachment, and causality label.
-10. **Final Causality Read**: facts vs hypotheses, cause label per ASIN/target, primary causes, secondary causes, non-causes, and action-safe next steps.
-11. **Negative Keyword/Target Multi-Window Gate**: L7/L14/L30 waste summaries for targets, keywords, and search terms; current negative inventory attachment; negative-change causality verdict; negative/pause action-safety; and blocked/watch/action-safe candidates.
-12. **BSR And Competitor Interpretation**: whether PPC hurt rank, rank hurt PPC, both reinforced each other, or retail/competitor/market factors drove both.
-13. **Recommended Actions**: prioritized by expected impact, confidence, urgency, reversibility, rank/velocity risk, and action-gate status.
-14. **Verification Plan**: what to check after 3, 7, and 14 days, including KPI thresholds and rollback/scale criteria.
+7. **Rank, Impressions, And Share Read**: one row per priority keyword with ad impressions, top-of-search impression share, sponsored rank, and organic rank for both windows, the source and number of rank checks, the read, and which cause it raises or lowers. List each missing signal once as `NEEDS_DATA` with where to get it. If no rank or share data was supplied, say so in one line and continue.
+8. **Lost-Traction Target Isolation**: target-level loss table preserving IDs and stating what exactly dropped per row.
+9. **Mixed-ASIN Safety Check**: action-safety gate beside every target and candidate.
+10. **Control-Change Audit**: bid, state, placement, budget, negative, and product-ad changes beside each dropped target, with timing, attachment, and causality label.
+11. **Final Causality Read**: facts vs hypotheses, cause label per ASIN/target, primary causes, secondary causes, non-causes, and action-safe next steps.
+12. **Negative Keyword/Target Multi-Window Gate**: L7/L14/L30 waste summaries for targets, keywords, and search terms; current negative inventory attachment; negative-change causality verdict; negative/pause action-safety; and blocked/watch/action-safe candidates.
+13. **BSR And Competitor Interpretation**: whether PPC hurt rank, rank hurt PPC, both reinforced each other, or retail/competitor/market factors drove both.
+14. **Recommended Actions**: prioritized by expected impact, confidence, urgency, reversibility, rank/velocity risk, and action-gate status.
+15. **Verification Plan**: what to check after 3, 7, and 14 days, including KPI thresholds and rollback/scale criteria.
 
 ## Diagnostic Reference
 
-Always read [drop-diagnosis-framework.md](references/drop-diagnosis-framework.md) and [platform-change-calendar.md](references/platform-change-calendar.md) before completing a diagnosis. The calendar covers dated Amazon measurement, reporting, placement, retail, and event changes, the report-system consistency check, SB/SD settlement, demand/share/conversion classification, extra false-positive checks, and data preservation before legacy reports are deleted. Use it for cause signatures, decomposition formulas, output table templates, confidence rules, action gates, BSR interpretation, TACoS validation, retail readiness, competitor movement, budget and placement diagnosis, mixed-ASIN contamination, and recommendation safety.
+Always read [drop-diagnosis-framework.md](references/drop-diagnosis-framework.md) and [platform-change-calendar.md](references/platform-change-calendar.md) before completing a diagnosis. Read [rank-and-share-signals.md](references/rank-and-share-signals.md) whenever keyword rank, impressions by keyword, or impression-share data is supplied or the user asks about rank: it says where each signal comes from, when it counts, how to read the four signals together, and what stays `NEEDS_DATA`. The calendar covers dated Amazon measurement, reporting, placement, retail, and event changes, the report-system consistency check, SB/SD settlement, demand/share/conversion classification, extra false-positive checks, and data preservation before legacy reports are deleted. Use it for cause signatures, decomposition formulas, output table templates, confidence rules, action gates, BSR interpretation, TACoS validation, retail readiness, competitor movement, budget and placement diagnosis, mixed-ASIN contamination, and recommendation safety.

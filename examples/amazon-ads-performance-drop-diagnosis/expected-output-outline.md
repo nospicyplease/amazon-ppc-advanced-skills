@@ -30,15 +30,24 @@ A good answer should include:
    - Rank campaigns and ASINs by lost orders or sales per day.
    - Say placement and search-term losers can't be determined without the placement and search term reports.
 
-7. **BSR And Competitor Interpretation**
+7. **Rank, Impressions, And Share Read**
+   - One row per keyword in `keyword-visibility.csv`: impressions, top-of-search impression share, sponsored rank, and organic rank, baseline against current, with the read and the cause it raises or lowers.
+   - `alpha widget` and `compact widget`: ads visibility fell (supports the budget and Top of Search cut). `compact widget` also lost organic rank (8 to 19); the order of events cannot be determined from window medians.
+   - `alpha widget for travel`: rank is `NEEDS_DATA` (2 checks); visibility is flat, so its order loss points at conversion.
+   - `widget gift set`: sponsored rank `NEEDS_DATA` (not tracked); organic `>50` in both windows is no signal.
+   - Split the order loss on the two main keywords into a traffic effect and a conversion effect; keep the coupon expiry open as a cause.
+   - List the Search Term Impression Share report, Search Query Performance, and daily rank as `NEEDS_DATA`.
+
+8. **BSR And Competitor Interpretation**
    - Treat BSR as a velocity signal.
    - Flag missing competitor context as a confidence limiter.
 
-8. **Recommended Actions**
+9. **Recommended Actions**
+   - Keep budget increases blocked on the inventory gate even though organic rank slipped; a rank drop does not pass an action gate.
    - Restore or test budget/placement only where history supports qualified traffic.
    - Block budget increases on the inventory gate: days of supply 41 (A1) and 30 (A2) are below `max(45, lead time + 14)`; lead time is unknown.
    - Do not recommend broad pauses or negatives from partial data.
    - Mark any live write as approval-gated with preflight and readback.
 
-9. **Verification Plan**
+10. **Verification Plan**
    - Include 3-day, 7-day, and 14-day monitoring thresholds.

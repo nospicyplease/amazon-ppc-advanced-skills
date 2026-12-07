@@ -1,0 +1,9 @@
+campaign_id,keyword,match_type,advertised_asin,window,impressions,clicks,spend,orders,top_of_search_impression_share,sponsored_rank_median,organic_rank_median,rank_checks,rank_source
+111111111111,alpha widget,exact,CHILD-A1,baseline_2026-04-17_to_2026-04-30,38000,560,770,68,0.34,2,6,14,rank tracker export
+111111111111,alpha widget,exact,CHILD-A1,current_2026-05-01_to_2026-05-14,29500,413,520,38,0.13,7,7,14,rank tracker export
+111111111111,alpha widget for travel,exact,CHILD-A1,baseline_2026-04-17_to_2026-04-30,9000,150,205,16,0.28,3,9,14,rank tracker export
+111111111111,alpha widget for travel,exact,CHILD-A1,current_2026-05-01_to_2026-05-14,8600,140,185,11,0.24,4,16,2,rank tracker export
+222222222222,compact widget,exact,CHILD-A2,baseline_2026-04-17_to_2026-04-30,30000,500,700,58,0.26,3,8,14,rank tracker export
+222222222222,compact widget,exact,CHILD-A2,current_2026-05-01_to_2026-05-14,19800,335,470,28,0.15,6,19,14,rank tracker export
+222222222222,widget gift set,exact,CHILD-A2,baseline_2026-04-17_to_2026-04-30,2600,40,55,4,0.09,,>50,14,rank tracker export
+222222222222,widget gift set,exact,CHILD-A2,current_2026-05-01_to_2026-05-14,2500,29,38,2,0.09,,>50,14,rank tracker export

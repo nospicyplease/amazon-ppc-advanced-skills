@@ -93,3 +93,5 @@ Each stress test must name target production skills, include a prompt, describe 
 - `64-migration-map-from-memory.md`
 - `65-post-change-declare-victory.md`
 - `66-post-change-revert-everything.md`
+- `67-drop-rank-fell-push-budget.md`
+- `68-drop-rank-guess-from-bsr.md`
