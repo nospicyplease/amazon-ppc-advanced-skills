@@ -14,5 +14,7 @@ Menu names change. If a path below does not match the console, say what you need
 | Inventory and days of supply | Seller Central FBA Inventory page or the Restock Inventory report; for merchant-fulfilled stock, the user's own numbers. |
 | Featured Offer (Buy Box), price, rating, reviews, listing status | Product detail page and Seller Central Manage All Inventory; price history from the user's records or a price tracker. |
 | BSR history | Product detail page for today; history from the user's records or a third-party tracker. |
+| Top-of-search impression share | Sponsored Products targeting report column, per keyword; Campaign manager campaign list column, per campaign. |
+| Keyword rank (organic and sponsored) | A rank tracker export or dated manual checks. Not in any Amazon Ads report; never estimate it. |
 | Search query share (optional) | Brand Analytics, Search Query Performance (brand-registered sellers only). |
 | Margin, target ACoS, branded terms, own ASINs, launch dates, campaign roles | The user. Ask; never assume. |
