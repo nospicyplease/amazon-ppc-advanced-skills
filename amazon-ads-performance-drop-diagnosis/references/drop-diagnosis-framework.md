@@ -99,6 +99,7 @@ Use trusted current data APIs and canonical optimization endpoints when availabl
 | Parent/variation grouping | Product-ad mapping and catalog context | Latest mapping plus drop window |
 | Retail readiness | Product intelligence, retail cache, and live product context where available | Current, baseline, drop, and dated history |
 | Rank and competitor movement | Rank history, offer snapshots, and competitor/category context | 30-90 days plus baseline/drop focus |
+| Keyword visibility (optional) | Ad impressions by keyword, top-of-search impression share, and dated sponsored and organic keyword rank; see [rank-and-share-signals.md](rank-and-share-signals.md) | Baseline vs drop, daily where available |
 | Deep ASIN ads diagnosis | Campaign, ad group, target, search-term, placement, and product-ad performance | Baseline vs drop |
 | Lost-traction targets | Target-level and search-term comparison | Baseline vs drop plus latest state |
 | Mixed-ASIN safety | Product-ad mapping, advertised/purchased product facts, and ASIN control checks | Drop/baseline plus latest mapping |
@@ -124,6 +125,7 @@ Check and report:
 - Whether BSR/rank data uses the same ASIN, category, date granularity, and parent/child or variation context.
 - Whether retail intelligence data has freshness and coverage labels, and whether each claim is based on dated history or a point-in-time snapshot.
 - Whether competitor/category data is available; if not, external share shift cannot be ruled out.
+- Whether keyword rank and impression-share data was supplied, from which source, for which dates, and with how many rank checks per window; a missing signal is `NEEDS_DATA`, not an estimate.
 - Whether observed changes happened before/during the drop window or only after the drop as a fix.
 
 ## ASIN Action-Safety Gate
@@ -319,6 +321,7 @@ Evidence:
 - Impressions and clicks fall before sales/orders fall.
 - CTR may be stable, but reach disappears.
 - Budget caps, bid cuts, lost placement exposure, paused entities, retail suppression, or eligibility issues may appear.
+- Optional: top-of-search impression share fell on the keyword or campaign. With organic keyword rank flat, the loss sits in the ads; with search term impression share also down, competitors gained.
 
 Likely actions:
 
@@ -436,6 +439,7 @@ Evidence:
 - BSR worsens before ad CTR/CVR/order decline.
 - Competitors gain rank or category demand shifts before PPC weakens.
 - PPC traffic still arrives but converts worse because rank/social proof/organic visibility deteriorated.
+- Optional: dated organic keyword rank fell on priority keywords while ad impressions and top-of-search impression share held. That points at the listing, offer, or market, not the campaigns.
 
 Interpretation rules:
 
@@ -570,6 +574,7 @@ Before interpreting BSR/rank:
 - Identify whether the data is dated history or a current snapshot.
 - Handle multiple category or subcategory rank series explicitly; do not mix categories as one trend.
 - Lower confidence when parent/child or variation-level rank sharing means the affected ASIN may not own the observed rank movement.
+- Keep BSR and keyword rank apart. BSR is the product's sales rank in a category; keyword rank is its position for one search. When dated keyword rank is supplied, use the timing rules in [rank-and-share-signals.md](rank-and-share-signals.md); when it is not, do not infer it from BSR.
 
 State confidence as high, medium, or low. Use low confidence when BSR data is sparse, only a snapshot is available, multiple category series conflict, competitor data is missing, volume is too low, or date alignment is weak.
 
@@ -637,6 +642,7 @@ Use compact tables. Add or remove columns only when the available data requires 
 | Entity action safety | | | | Action-safe/Directional only/Blocked |
 | Retail readiness | | | | |
 | BSR/rank freshness and coverage | | | | |
+| Keyword rank and impression share (optional) | | source, dates, checks per window | | |
 | Competitor/category | | | | |
 | Sample size | | | | |
 
