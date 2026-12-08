@@ -4,6 +4,20 @@ Open-source Claude and Codex skills for Amazon Ads PPC. Give one a report and ge
 
 They work from exported reports, or live through an Amazon Ads MCP server. Nothing changes in your account without your approval.
 
+## Try It In Two Minutes
+
+1. Download one skill, for example [`amazon-search-term-harvest-planner.zip`](https://github.com/nospicyplease/amazon-ppc-advanced-skills/releases/latest/download/amazon-search-term-harvest-planner.zip). Every skill has its own ZIP on the [latest release](https://github.com/nospicyplease/amazon-ppc-advanced-skills/releases/latest).
+2. In Claude, open [Customize > Skills](https://claude.ai/customize/skills), click **+**, then **Create skill** > **Upload a skill**, and pick the ZIP. Code execution must be on in Settings > Capabilities. For Codex, unzip it into `~/.codex/skills/` and reload.
+3. Start a chat, attach your 30-day Sponsored Products search term report, and paste:
+
+```text
+Use $amazon-search-term-harvest-planner with this search term report. Classify terms for exact harvesting, controlled tests, negatives, and watchlist decisions. Do not execute anything.
+```
+
+No report at hand? Attach [`search-term-report.csv`](examples/amazon-search-term-harvest-planner/sample-data/search-term-report.csv) and [`existing-keywords-negatives.csv`](examples/amazon-search-term-harvest-planner/sample-data/existing-keywords-negatives.csv) from the synthetic example and compare your result with the one below.
+
+Legacy Sponsored ads report pages stop taking new reports and edits on 17 Dec 2026. To see which of your reports move to unified reporting and what to download first, use [`amazon-ads-report-migration-check.zip`](https://github.com/nospicyplease/amazon-ppc-advanced-skills/releases/latest/download/amazon-ads-report-migration-check.zip) the same way.
+
 ## Example
 
 Input: a 30-day Sponsored Products search term report (synthetic rows from [`examples/amazon-search-term-harvest-planner`](examples/amazon-search-term-harvest-planner)).
@@ -29,9 +43,9 @@ Output from `amazon-search-term-harvest-planner` (shortened from [`expected-outp
 
 Every example in [`examples/`](examples) has a prompt, synthetic data, an expected output, and a known-bad output for comparison.
 
-## Install
+## Install From Source
 
-Claude: zip one skill folder and upload the ZIP in Claude's skill settings.
+Claude: zip one skill folder and upload it as in step 2 above.
 
 ```bash
 git clone https://github.com/nospicyplease/amazon-ppc-advanced-skills.git
@@ -44,12 +58,6 @@ Codex: copy one skill folder into your skills directory and reload Codex.
 ```bash
 mkdir -p ~/.codex/skills
 cp -R amazon-search-term-harvest-planner ~/.codex/skills/
-```
-
-Then try it with your own report:
-
-```text
-Use $amazon-search-term-harvest-planner with this search term report. Classify terms for exact harvesting, controlled tests, negatives, and watchlist decisions. Do not execute anything.
 ```
 
 Upload one skill at a time, not the whole repository. Full steps for every skill are in [Installation](docs/INSTALLATION.md).
