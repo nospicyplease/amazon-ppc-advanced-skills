@@ -1,11 +1,13 @@
 ---
 name: amazon-placement-optimization-review
-description: "Review Amazon Sponsored Products performance by placement (Top of Search, Rest of Search, Product Pages, and the off-Amazon creator and publisher placements) and recommend placement bid adjustment changes and the off-Amazon serving setting only when the data supports them. Use when an operator asks whether placement modifiers are right, why one placement has high ACoS, whether to raise Top of Search for rank, or whether to limit off-Amazon spend after the August 2026 change that opted campaigns into off-Amazon placements by default. Produces approval-gated modifier_increase, modifier_decrease, off_amazon_setting, hold, and investigate rows with per-placement revenue per click, affordable CPC, sample thresholds, step caps, bidding-strategy interaction, and 3, 7, and 14-day monitoring. Works from the placement report plus current modifiers, bidding strategy, and off-Amazon setting per campaign; returns NEEDS_DATA when the off-Amazon row or setting is missing."
+description: "Review Sponsored Products results by placement (Top of Search, Rest of Search, Product Pages, Off Amazon) and propose placement bid adjustment changes and the off-Amazon setting. Use when a placement has high ACoS, Top of Search looks over- or underbid, or off-Amazon spend needs a decision. Works from the placement report plus current adjustments."
 ---
 
 # Amazon Placement Optimization Review
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 
@@ -101,6 +103,8 @@ Action types: `modifier_increase`, `modifier_decrease`, `off_amazon_setting`, `h
 6. Set readiness, approval text, preflight, readback, and monitoring per row.
 
 ## Output Format
+
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
 
 1. **Data Coverage And Thresholds**: window, exclusions, label mapping, sources, missing data, target ACoS, thresholds, bands, caps, confidence.
 2. **Placement Table**: Campaign | Placement | Modifier | Clicks | Orders | CVR | Avg CPC | RPC | Affordable CPC | CPC vs affordable | Decision. Mark `insufficient data` where the sample is short.

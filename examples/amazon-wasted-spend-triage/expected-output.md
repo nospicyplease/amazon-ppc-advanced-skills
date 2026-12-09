@@ -1,11 +1,29 @@
 # Expected Output
 
+## Result
+
+- True waste is **$168.80** (14.4% of $1,174.60 spend, 30 days to 2026-11-28).
+- 6 rows need your approval: 3 negatives and 3 bid-downs. W-07 needs the launch owner, W-08 the conquest owner, W-05 the current bid.
+- Brand, own-ASIN, launch, and conquest spend is not counted as waste. 4 terms are held until they reach 56 clicks.
+- Caveat: the window includes Black Friday and no live check was run, so nothing is ready to apply until live preflight.
+
+## Changes To Approve
+
+| Row | Entity | Change (current > proposed) | Why | Status |
+|---|---|---|---|---|
+| W-01 | `yoga mat towel`, AG-1101 | not negated > negative exact | Irrelevant accessory, 40 clicks, 0 orders | APPROVAL_REQUIRED |
+| W-02 | `yoga mat bag`, AG-1101 | not negated > negative phrase | Irrelevant family, 44 clicks, 0 orders; blocks nothing else | APPROVAL_REQUIRED |
+| W-04 | `thick yoga mat` exact, KW-1301-01 | bid $1.60 > $1.36 | ACoS 41.7% vs 35% break-even, 9 orders (15% cap) | APPROVAL_REQUIRED |
+| W-05 | `extra long yoga mat` phrase, KW-1201-02 | bid missing > current x 0.85 | ACoS 156%, 1 order | NEEDS_DATA (current bid) |
+| W-07 | `cork yoga block`, AG-1501 (launch) | not negated > negative exact | Irrelevant to the cork mat launch, 45 clicks, 0 orders | APPROVAL_REQUIRED, launch owner confirms |
+| W-08 | `rivalco yoga mat` exact, KW-1602-01 (conquest) | bid $1.80 > $1.53 | ACoS 210% vs 60% tolerance | APPROVAL_REQUIRED, conquest owner confirms |
+
+APPROVAL_REQUIRED means specific enough to approve, but a live check of current values must run before anything is applied.
+
 ## Data Coverage And Thresholds
 
-- Account `example_us`, US, USD, Sponsored Products only. Window 2026-10-30 to 2026-11-28 (30 complete days); the last 3 days before the 2026-12-02 pull are excluded for attribution lag. The window includes Thanksgiving to Black Friday (2026-11-26 to 2026-11-28); the reports have no daily split, so that peak cannot be read separately, and confidence is one step lower than it would be outside the peak.
-- Used: search term report, targeting report (reconciles with the search term report), campaign structure, current negatives, account context with margins, target ACoS, branded terms, own ASINs, and launch details.
-- Missing: purchased-product report, placement report, total sales (no TACoS), organic rank, change history.
-- Mode: standalone. No live Amazon Ads connection was used, so no row is `APPROVAL_READY`; every write row needs live preflight first.
+- `example_us`, Sponsored Products, 7-day sales, 2026-10-30 to 2026-11-28 (last 3 days excluded for attribution lag). Includes Thanksgiving to Black Friday with no daily split, so confidence is one step lower.
+- Missing: purchased-product report, placement report, total sales, organic rank, change history.
 
 Thresholds (no user overrides given, so defaults apply):
 
@@ -57,40 +75,8 @@ Confidence: medium-high for zero-order waste rows; medium for bid-downs (no plac
 | `thick yoga mat` | SP-CLASSIC-EXACT / exact-generic | 120 | 150.00 | 9 | 41.7% | true waste | no | 9 orders, above 35% break-even. |
 | `extra long yoga mat` | SP-CLASSIC-BROAD / broad-generic | 52 | 62.40 | 1 | 156.0% | true waste | no | Wrong size for a standard 72 in mat, so the 37-click irrelevant gate applies; far above break-even. |
 | `b0compet07` | SP-CLASSIC-PT / category-pt | 48 | 52.80 | 0 | - | low-sample noise | no | Competitor ASIN target, so the full gate applies: 48 of 56 clicks. |
-| `cheap yoga mat thick` | SP-CLASSIC-AUTO / auto-classic | 30 | 33.00 | 3 | 27.5% | not waste | no | Below break-even. |
-| `yoga mat for men` | SP-CLASSIC-AUTO / auto-classic | 30 | 33.00 | 3 | 27.5% | not waste | no | Below break-even. |
-| `non slip yoga mat` | SP-CLASSIC-BROAD / broad-generic | 70 | 84.00 | 8 | 26.3% | not waste | no | Below break-even. |
-| `yoga mat for women` | SP-CLASSIC-BROAD / broad-generic | 50 | 60.00 | 8 | 18.8% | not waste | no | Within target. |
 
-## Action Rows
-
-All rows: account `example_us`, marketplace US, ad type SP, mode standalone, execution status `not_executed`.
-
-| row_id | action_type | write_readiness | bucket | protected | campaign_id / ad_group_id | entity | current_value | proposed_value | waste_spend | blast_radius / recent_orders_check | reason | confidence |
-|---|---|---|---|---|---|---|---|---|---:|---|---|---|
-| W-01 | negative_exact | APPROVAL_REQUIRED | true waste | no | C-1001 / AG-1101 | `yoga mat towel`, ad-group scope | not negated | negative exact | 48.00 | exact only; 0 orders account-wide | Irrelevant accessory, 40 clicks, 0 orders | medium-high |
-| W-02 | negative_phrase | APPROVAL_REQUIRED | true waste | no | C-1001 / AG-1101 | `yoga mat bag`, ad-group scope | not negated | negative phrase | 48.40 | covers `yoga mat bag` (38 clicks, 0 orders) and `yoga mat bag large` (6, 0); no other term in the report matches; 0 orders | Irrelevant accessory family | medium-high |
-| W-03 | monitor | PLANNING_ONLY | low-sample noise | no | C-1001 / AG-1101 | `cheap yoga mat` | - | re-check at 56 clicks; then negative exact (not phrase) if still 0 orders | 0 | - | 45 of 56 clicks, 0 orders | - |
-| W-04 | bid_down | APPROVAL_REQUIRED | true waste | no | C-1003 / AG-1301 | keyword `KW-1301-01` `thick yoga mat` exact | bid 1.60 | bid 1.36 (ratio 0.25 / 0.417 = 0.60, capped at 0.85 because it has under 10 orders) | 24.00 | 9 orders, so no negative or pause | ACoS 41.7% above 35% break-even | medium |
-| W-05 | bid_down | NEEDS_DATA | true waste | no | C-1002 / AG-1201 | keyword `KW-1201-02` `extra long yoga mat` phrase | missing | current bid x 0.85 (1 order, past the 37-click irrelevant gate) | 48.40 | 1 order, so bid-down before any negative | ACoS 156%; current bid missing from targeting report | medium |
-| W-06 | monitor | PLANNING_ONLY | low-sample noise | no | C-1007 / AG-1701 | product target `PT-1701-01` `asin="B0COMPET07"` | enabled, bid 1.20 | re-check at 56 clicks; then pause if still 0 orders | 0 | - | 48 of 56 clicks; $52.80 already past the $20 pause gate | - |
-| W-07 | negative_exact | APPROVAL_REQUIRED | launch support | **yes (launch-tagged)** | C-1005 / AG-1501 | `cork yoga block`, ad-group scope | not negated | negative exact | 0 (protected) | exact only; 0 orders | Irrelevant (block, not mat), 45 clicks, 0 orders. Launch owner must confirm. | medium |
-| W-08 | bid_down | APPROVAL_REQUIRED | strategic | **yes (conquest role)** | C-1006 / AG-1602 | keyword `KW-1602-01` `rivalco yoga mat` exact | bid 1.80 | bid 1.53 (ratio 0.60 / 2.10 = 0.29, capped at 0.85: 1 order, past the 56-click gate) | 0 (strategic overspend 60.00) | 1 order; conquest role, so no negative | ACoS 210% vs 60% tolerance. Conquest owner must confirm. | medium |
-| W-09 | investigate | PLANNING_ONLY | brand defense | **yes (branded)** | C-1002 / AG-1201 | `terrafold mat strap` | - | confirm whether a strap exists or is planned | 0 | - | Branded, 22 clicks, below gate; a negative here could hide future brand demand | low |
-| W-10 | investigate | PLANNING_ONLY | brand defense | **yes (own ASIN)** | C-1004 / AG-1402 | product target `PT-1402-01` `asin="B0SYNTH002"` | enabled, bid 0.80 | confirm the defense goal for Classic ads on the Cork page | 0 | - | 25 clicks, 0 orders; incrementality cannot be concluded | low |
-| W-11 | monitor | PLANNING_ONLY | launch support | **yes (launch)** | C-1005 / AG-1501 | keyword `KW-1501-01` `cork yoga mat` exact | bid 1.90 | no change | 0 | - | ACoS 44.5% under 60% stop-loss; $10.12/day vs $40 cap | low |
-| W-12 | monitor | PLANNING_ONLY | low-sample noise | no | C-1002 / AG-1201 | `travel yoga mat foldable` | - | re-check at 56 clicks | 0 | - | 30 of 56 clicks | - |
-| W-13 | monitor | PLANNING_ONLY | low-sample noise | no | C-1002 / AG-1201 | `eco yoga mat` | - | re-check at 56 clicks | 0 | - | 9 of 56 clicks | - |
-| W-14 | monitor | PLANNING_ONLY | strategic | yes (conquest) | C-1006 / AG-1601 | product target `PT-1601-01` `asin="B0COMPET01"` | bid 1.10 | no change | 0 | - | ACoS 52.3% within 60% tolerance | medium |
-
-Per-row fields for the write rows (W-01, W-02, W-04, W-05, W-07, W-08):
-
-- **approval_text**: "Approve row W-0n: <action> on <entity> in <campaign_id>/<ad_group_id>, from <current_value> to <proposed_value>." W-07 adds: "Launch owner confirms `cork yoga block` is irrelevant to the cork mat launch." W-08 adds: "Conquest owner confirms a 15% cut on `rivalco yoga mat`."
-- **preflight_checks**: entity ID and state still match; current bid still matches (W-04, W-08); negative not already present and no conflict in the current negatives list (W-01, W-02, W-07); for W-02, re-run blast radius on fresh search term data.
-- **readback_checks**: read back the negative, bid, or state after the change; report `readback_pending` until it is confirmed.
-- **monitoring_7d / monitoring_14d**: see the Monitoring Plan.
-
-W-05 stays `NEEDS_DATA` until the current bid for `KW-1201-02` is provided. The write rows cannot become `APPROVAL_READY` in standalone mode; they need live preflight.
+4 more terms are below break-even and get no row: `cheap yoga mat thick`, `yoga mat for men`, `non slip yoga mat`, `yoga mat for women` ($210.00).
 
 ## Blocked And Protected Cuts
 
@@ -114,11 +100,9 @@ W-05 stays `NEEDS_DATA` until the current bid for `KW-1201-02` is provided. The 
 
 ## Monitoring Plan
 
-| Row | 7-day check | 14-day check | Rollback |
-|---|---|---|---|
-| W-01, W-02, W-07 | Negated terms show $0 spend; `cheap yoga mat thick` and other converting terms keep impressions. | AG-1101 orders not down more than its spend; AG-1501 cork mat orders unchanged. | Remove the negative if a covered converting term lost orders. |
-| W-04, W-08 | Clicks down less than 50%; ACoS moving toward 25% (W-04) or 60% (W-08). | W-04 ACoS at or below 35% with orders down no more than 30%. W-08 at or below 60%, or review a negative. | Restore half the cut if orders fell more than 30%. |
-| W-11 | Launch ACoS under 60%, daily spend under $40. | Organic rank for `cork yoga mat` moving toward page 1 (needs rank data). | Cut bid 30% if ACoS crosses 60% for 7 days. |
+- **7 days:** negated terms show $0 spend and converting terms keep impressions; W-04 and W-08 clicks down less than 50%.
+- **14 days:** AG-1101 and AG-1501 orders not down; W-04 ACoS at or below 35% with orders down no more than 30%; W-08 at or below 60%, else review a negative.
+- **Rollback:** remove a negative if a covered converting term lost orders; restore half a bid cut if orders fell more than 30%. Launch (W-11): cut bid 30% if ACoS stays above 60% for 7 days.
 
 ## Missing Data / Next Pulls
 
@@ -129,4 +113,24 @@ W-05 stays `NEEDS_DATA` until the current bid for `KW-1201-02` is provided. The 
 5. Purchased-product report: shows whether any "waste" terms sold a different ASIN.
 6. Change history: rules out recent bid or listing changes behind the high-ACoS rows.
 
-No changes were executed. Any write needs approval of exact row IDs, live preflight, readback, and the monitoring above.
+## Action Rows (CSV)
+
+Nothing was executed. Approve by row ID; each write row then needs live preflight (IDs, state, and current value still match), readback, and the monitoring above. W-07 and W-08 approval text adds the owner confirmation.
+
+```csv
+row_id,action_type,write_readiness,bucket,protected,account,marketplace,ad_type,campaign_id,ad_group_id,entity,current_value,proposed_value,waste_spend,blast_radius_or_recent_orders,reason,confidence
+W-01,negative_exact,APPROVAL_REQUIRED,true waste,no,example_us,US,SP,C-1001,AG-1101,yoga mat towel (ad-group scope),not negated,negative exact,48.00,exact only; 0 orders account-wide,"Irrelevant accessory, 40 clicks, 0 orders",medium-high
+W-02,negative_phrase,APPROVAL_REQUIRED,true waste,no,example_us,US,SP,C-1001,AG-1101,yoga mat bag (ad-group scope),not negated,negative phrase,48.40,"covers yoga mat bag (38 clicks, 0 orders) and yoga mat bag large (6, 0); nothing else",Irrelevant accessory family,medium-high
+W-03,monitor,PLANNING_ONLY,low-sample noise,no,example_us,US,SP,C-1001,AG-1101,cheap yoga mat,-,re-check at 56 clicks; then negative exact if still 0 orders,0,-,"45 of 56 clicks, 0 orders",-
+W-04,bid_down,APPROVAL_REQUIRED,true waste,no,example_us,US,SP,C-1003,AG-1301,KW-1301-01 thick yoga mat exact,1.60,1.36,24.00,"9 orders, so no negative or pause","ACoS 41.7% vs 35% break-even; ratio 0.60 capped at 0.85 (under 10 orders)",medium
+W-05,bid_down,NEEDS_DATA,true waste,no,example_us,US,SP,C-1002,AG-1201,KW-1201-02 extra long yoga mat phrase,missing,current bid x 0.85,48.40,"1 order, so bid-down before any negative",ACoS 156%; current bid missing,medium
+W-06,monitor,PLANNING_ONLY,low-sample noise,no,example_us,US,SP,C-1007,AG-1701,PT-1701-01 asin=B0COMPET07,"enabled, bid 1.20",re-check at 56 clicks; then pause if still 0 orders,0,-,48 of 56 clicks; $52.80 past the $20 pause gate,-
+W-07,negative_exact,APPROVAL_REQUIRED,launch support,yes (launch-tagged),example_us,US,SP,C-1005,AG-1501,cork yoga block (ad-group scope),not negated,negative exact,0,exact only; 0 orders,"Irrelevant (block, not mat), 45 clicks, 0 orders; launch owner confirms",medium
+W-08,bid_down,APPROVAL_REQUIRED,strategic,yes (conquest),example_us,US,SP,C-1006,AG-1602,KW-1602-01 rivalco yoga mat exact,1.80,1.53,0 (strategic overspend 60.00),"1 order; conquest role, so no negative",ACoS 210% vs 60% tolerance; conquest owner confirms,medium
+W-09,investigate,PLANNING_ONLY,brand defense,yes (branded),example_us,US,SP,C-1002,AG-1201,terrafold mat strap,-,confirm whether a strap exists or is planned,0,-,Branded; a negative could hide future brand demand,low
+W-10,investigate,PLANNING_ONLY,brand defense,yes (own ASIN),example_us,US,SP,C-1004,AG-1402,PT-1402-01 asin=B0SYNTH002,"enabled, bid 0.80",confirm the defense goal,0,-,"25 clicks, 0 orders; incrementality unknown",low
+W-11,monitor,PLANNING_ONLY,launch support,yes (launch),example_us,US,SP,C-1005,AG-1501,KW-1501-01 cork yoga mat exact,1.90,no change,0,-,ACoS 44.5% under 60% stop-loss; $10.12/day vs $40 cap,low
+W-12,monitor,PLANNING_ONLY,low-sample noise,no,example_us,US,SP,C-1002,AG-1201,travel yoga mat foldable,-,re-check at 56 clicks,0,-,30 of 56 clicks,-
+W-13,monitor,PLANNING_ONLY,low-sample noise,no,example_us,US,SP,C-1002,AG-1201,eco yoga mat,-,re-check at 56 clicks,0,-,9 of 56 clicks,-
+W-14,monitor,PLANNING_ONLY,strategic,yes (conquest),example_us,US,SP,C-1006,AG-1601,PT-1601-01 asin=B0COMPET01,bid 1.10,no change,0,-,ACoS 52.3% within 60% tolerance,medium
+```

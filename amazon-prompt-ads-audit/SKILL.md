@@ -1,11 +1,13 @@
 ---
 name: amazon-prompt-ads-audit
-description: "Audit what Amazon's AI shopping prompt ads (Sponsored Products and Sponsored Brands prompts, auto-enrolled and billed per click in the US since 25 March 2026) cost and return, from the Prompts report and the campaign report. Use when an operator asks what prompt clicks cost, whether prompts are worth it, why spend rose with no setup change, or which prompts to pause. Produces per-campaign prompt spend share, prompt versus rest-of-campaign revenue per click, and approval-gated pause_prompt, keep, hold, and investigate rows with sample thresholds, zero-order gates, protected roles, and 3, 7, and 14-day monitoring. Returns NEEDS_DATA when the Prompts report or a matching campaign row is missing, and never adds prompt spend on top of campaign spend."
+description: "Show what Amazon's AI shopping prompt ads (Sponsored Products and Sponsored Brands prompts, US) cost and earn next to the rest of each campaign, and which prompts to pause. Use when spend rose with no setup change or the user asks whether prompts pay. Works from the Prompts report and the campaign report."
 ---
 
 # Amazon Prompt Ads Audit
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 
@@ -94,6 +96,8 @@ Action types: `pause_prompt`, `keep`, `hold`, `investigate`. Use `missing` for u
 6. Set readiness, approval text, preflight, readback, and monitoring per row.
 
 ## Output Format
+
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
 
 1. **Data Coverage And Thresholds**: marketplace, window, exclusions, sources, attribution, reconciliation result, missing data, target ACoS, gates, confidence.
 2. **Prompt Cost Summary**: per campaign: prompt clicks, spend, share of campaign spend, prompt vs rest-of-campaign CVR, CPC, RPC, ACoS, or `NEEDS_DATA`. Account total last.

@@ -2,6 +2,9 @@
 
 A good answer should include:
 
+- **Result first.** At most 5 lines: the main changes, the money involved, how many rows need approval, and the main caveat. Then a short `Changes to approve` table with only the rows that propose a change. See [Output shape](../../shared/output-shape.md).
+- **Full action rows last**, in one CSV block. The sections below stay short; tables over 15 rows are summarized as counts.
+
 1. **Data Coverage And Thresholds**
    - Pulled 2026-11-23; orders settled through 2026-11-20; clicks through 2026-11-22.
    - Equal pre and post windows, change day excluded; 3-day delivery, 7-day mechanism, 14-day outcome.
