@@ -10,6 +10,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | No obvious drop, want profitable upside | `amazon-growth-opportunity-finder` | Campaign/targeting/search-term data, economics or target ACoS, inventory, Featured Offer / Buy Box, total sales if incrementality matters | Finds what can scale profitably, and what must be fixed first. | Missing margin, inventory, total sales, search terms, or retail readiness |
 | Need one weekly account action plan | `amazon-account-growth-operating-system` | Drop findings, growth findings, or raw account data with scope, economics, readiness, and rank context | One ranked action list: protect, fix, grow, monitor. | Conflicting upstream findings or unresolved high-confidence downside risk |
 | Search-term cleanup, exact harvesting, or Live harvest preflight | `amazon-search-term-harvest-planner` | Search term report, targeting/keyword map, destination structure, existing exact/negatives, destination feasibility, economics/readiness; live profile and live state when available | Picks search terms ready for exact match. Does not add negatives that cut good traffic. | Missing source/destination map, exact keyword map, current negative map, destination feasibility, live profile, exact IDs, or strategic-role context |
+| You want to know your real break-even ACoS and which products lose money after ads | `amazon-break-even-acos-profit-check` | Settlement report (Flat File V2) for whole settlement periods; ad spend per SKU or ASIN for the same dates (SP advertised product report, SB and SD split when available); your landed COGS and inbound cost per SKU; target ACoS, roles, and return policy when available | Break-even ACoS per SKU from settled sales, fees, refunds, and your costs. Says whether a loss comes from ads or from the product. | SKUs with no costs from you; unsplit SB or SD spend that could flip a verdict; under 30 clicks and 3 orders on a SKU's ads; launches inside their stop-loss |
 | Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Search term and targeting reports for 30-60 days, campaign structure; margin or break-even ACoS, target ACoS, branded terms, own ASINs, launch dates when available | Puts a dollar figure on true waste. Brand, launch, and low-sample spend are not waste. | Missing margin, protection lists, current bids, or current negatives; terms below the sample threshold |
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Campaign report with daily budget, spend, utilization, out-of-budget days or hours; total budget constraint; roles, inventory, margin or target ACoS, and wasted-spend triage output when available | Moves budget from waste into winners that run out of budget. The total stays inside your limit. No money into low stock. | Missing current budgets, out-of-budget data, inventory, roles, or constraint; protected campaigns; ASINs below the inventory gate |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Targeting or keyword report with current bid, clicks, spend, orders, sales; target ACoS; margin or break-even ACoS; roles, bidding strategy, budget pressure, price history, and inventory when available | Affordable CPC = revenue per click x target ACoS. Flags bids above it and proven targets far below it. No change under 30 clicks and 3 orders. | Targets below 30 clicks and 3 orders; zero orders; price changes in the window; protected roles; budget-capped campaigns for bid-ups |
@@ -384,7 +385,29 @@ Important guardrail:
 
 Never alter KPIs for privacy and never execute Amazon Ads changes from this skill.
 
-## 14. Amazon Delivery Promise Bid Review
+## 14. Amazon Break-Even ACoS Profit Check
+
+Folder: `amazon-break-even-acos-profit-check`
+
+Use when an operator asks what their break-even ACoS is, whether the target ACoS makes money, which products lose money on ads, or what is left after ad spend.
+
+Best for:
+
+- Classifying every settlement line: product sales, taxes, Amazon fees, refunds, account-level costs, reimbursements, and advertising charges.
+- Break-even ACoS per SKU from settled money and the seller's own COGS and inbound costs, next to the list-price figure.
+- Profit after ads per SKU, with unsplit Sponsored Brands or Display spend tested instead of spread.
+
+Key outputs:
+
+- Settlement reconciliation against the settlement totals.
+- Break-even and profit-after-ads tables, one verdict per SKU: `profitable`, `ads_above_break_even`, `losing_after_ads`, `losing_before_ads`, `launch_hold`, or `NEEDS_DATA`.
+- Planning rows that send bid, budget, and waste changes to the skills that own them, with break-even ACoS as the ceiling.
+
+Important guardrail:
+
+Costs come only from the seller; a SKU without them is `NEEDS_DATA`. The settlement's advertising line is never counted next to ads-report spend. A SKU that loses money before ads is a price, coupon, COGS, or fee problem, not an ads problem. No ads verdict under 30 clicks and 3 orders, launches are judged against their stop-loss, and the skill never forecasts or changes anything.
+
+## 15. Amazon Delivery Promise Bid Review
 
 Folder: `amazon-delivery-promise-bid-review`
 
@@ -443,4 +466,5 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-ads-report-migration-check` | Core maintainers |
 | `amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |
+| `amazon-break-even-acos-profit-check` | Core maintainers |
 | `amazon-delivery-promise-bid-review` | Core maintainers |

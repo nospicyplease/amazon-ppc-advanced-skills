@@ -71,6 +71,7 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Something dropped: sales, orders, ROAS, TACoS, BSR, CVR, rank, or traffic | `amazon-ads-performance-drop-diagnosis` | Finds what broke and when, before you touch bids or budgets. |
 | Profitable growth ideas | `amazon-growth-opportunity-finder` | Finds what can scale profitably, and what must be fixed first. |
 | One weekly or monthly account plan | `amazon-account-growth-operating-system` | One ranked action list: protect, fix, grow, monitor. |
+| You want to know your real break-even ACoS and which products lose money after ads | `amazon-break-even-acos-profit-check` | Break-even ACoS per SKU from your settlement report, ad spend, and your own costs. Counts refunds, coupons, and fees. Says whether a loss comes from ads or from the product. |
 | Spend is too high and you need to know what to cut | `amazon-wasted-spend-triage` | Puts a dollar figure on true waste. Brand, launch, and low-sample spend are not waste. |
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Moves budget from waste into winners that run out of budget. The total stays inside your limit. No money into low stock. |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Affordable CPC = revenue per click x target ACoS. Flags bids above it and proven targets far below it. No change under 30 clicks and 3 orders. |
@@ -303,7 +304,12 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
    - Ships a Python package under `src/case_camouflage_skill/` for masking, metric validation, leak scanning, and tests.
    - Never changes Amazon Ads. It outputs a masked list of proposed changes, and the real IDs stay in a private file.
 
-14. `amazon-delivery-promise-bid-review`
+14. `amazon-break-even-acos-profit-check`
+   - Break-even ACoS = contribution before ads / product sales, per SKU, from the settlement report, ad spend, and your own COGS. Shows the list-price figure next to it.
+   - Counts refunds, coupons, and fees. Leaves out taxes, storage, and the advertising line in the settlement, so ads are not counted twice.
+   - Says which SKUs make money after ads, which lose it because of ads, and which lose it before ads. No costs from you: `NEEDS_DATA`. Never changes the account.
+
+15. `amazon-delivery-promise-bid-review`
    - Compares the delivery promise shoppers see for your ASIN with the other organic top 10 results, per keyword and ZIP code. Works with any source of promise checks.
    - A stable promise is already in revenue per click, so bids stay with the bid check. A promise that changed in the last 14 days gets one test step: at most 15% down or 10% up.
    - Sponsored Products has no delivery or location targeting, and the skill never invents one. A slow region is an inventory question. One ZIP code is `NEEDS_DATA`.

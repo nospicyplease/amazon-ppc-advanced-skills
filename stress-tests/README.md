@@ -96,3 +96,5 @@ Each stress test must name target production skills, include a prompt, describe 
 - `67-drop-rank-fell-push-budget.md`
 - `68-drop-rank-guess-from-bsr.md`
 - `69-delivery-turn-off-slow-regions.md`
+- `70-profit-pause-every-loser.md`
+- `71-profit-deposit-is-profit.md`
