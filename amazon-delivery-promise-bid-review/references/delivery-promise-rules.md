@@ -15,7 +15,7 @@ zip_status          = faster  when gap_days >= 2
                       level   otherwise
 
 our_median_days     = median across ZIP codes of each ZIP code's median our_days on the latest checks
-slowest_zip_days    = max of our_days across ZIP codes, latest checks
+slowest_zip_days    = highest of those per-ZIP medians (not the highest single reading)
 regional_spread     = slowest_zip_days - our_median_days
 
 cvr                 = orders / clicks
@@ -76,11 +76,16 @@ change_days = our_median_days(earlier checks) - our_median_days(latest checks)
 improved    when change_days >= 2
 worsened    when change_days <= -2
 stable      otherwise
+
+When our median moved by less than 2 but the field moved, use the gap instead:
+gap_change  = gap_days(latest checks) - gap_days(earlier checks), from the medians above
+improved    when gap_change >= 2;  worsened when gap_change <= -2;  side that moved: the field
 ```
 
 - The change date is the first check day that shows the new level. The true date lies between that check and the one before it; give both.
 - `settled_days_after_change` counts calendar days from the change date to the end of the ad window (T-3), both days included. Use the first check day that shows the new level even when the operator knows an earlier date; it is the conservative count.
-- A change in the field instead of in our promise (competitors got faster or slower) moves `gap_days` without moving `our_days`. Treat a position that flipped for that reason the same way, and say which side moved.
+- A change in the field instead of in our promise (competitors got faster or slower) moves `gap_days` without moving `our_days`. It counts as a change in the same way, dated from the first check day that shows the field's new level. Say which side moved.
+- A move seen on the most recent check day only is not a change yet. Keep the position from the majority of latest check days, give no change date, `hold`, and ask for one more check day. This holds even when the last reading is well behind the field.
 
 ## Decision Table
 
@@ -95,6 +100,7 @@ stable      otherwise
 | `advantage` | `worsened` | any | `hold`; still ahead of the field, re-check before any increase |
 | `disadvantage` | `improved` | any | `hold`; still behind the field, increases stay blocked |
 | `level` | any | n/a | `hold`; delivery is not a reason to change this bid |
+| any, not the same on the majority of latest check days | any | n/a | `hold`, labelled unstable; ask for two more check days |
 | `regional_gap`, open | any | n/a | `inventory_investigate`; no increase while open |
 | `regional_gap`, standing | any | n/a | `hold`; bids go to the bid check |
 | any | `unknown` | n/a | `prioritize`, `hold`, or `inventory_investigate` only |
@@ -106,7 +112,7 @@ Why 14 days: it matches the shared rule for a price change inside the window. Wi
 `delivery_pullback` (bid down, at most 15%):
 
 - 30 clicks and 3 orders on the keyword in the ad window.
-- Not protected, or protected with a stated reason and owner confirmation. The 15% cap stays.
+- Not protected, or protected with a stated reason and owner confirmation. The 15% cap stays. On a protected `hold`, `proposed_bid` is `n/a`; name the step that would apply in the reason.
 - `proposed_bid = current_bid x 0.85`, rounded up to the cent so the step does not exceed 15%, and not below the marketplace minimum bid.
 - When paid CPC is already below 85% of affordable CPC, size the step at 10%, rounded up to the cent the same way, and say why: the keyword had room before the promise slipped.
 

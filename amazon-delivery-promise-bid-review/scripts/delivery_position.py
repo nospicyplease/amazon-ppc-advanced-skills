@@ -127,7 +127,7 @@ def review(rows, window_start, window_end, review_date):
         else:
             day_rows[day].append({
                 "zip": r["zip"].strip(), "region": (r.get("region") or "").strip(),
-                "our": our, "field": field,
+                "our": our, "field": field, "comp": num(r.get("competitors_read")),
                 "scope": (r.get("promise_scope") or "search").strip(),
             })
     out["rows_left_out"] = dict(dropped)
@@ -145,12 +145,14 @@ def review(rows, window_start, window_end, review_date):
     # Split at a shift inside the latest days when the new level holds on two check days.
     shifts = [i for i in range(1, len(latest))
               if abs(day_median[latest[i]] - day_median[latest[i - 1]]) >= CHANGE_DAYS]
+    last_day_only = False
     if shifts:
         if len(latest) - shifts[-1] >= 2:
             earlier = earlier + latest[:shifts[-1]]
             latest = latest[shifts[-1]:]
             out["notes"].append("Latest checks split at a shift on %s." % latest[0])
         else:
+            last_day_only = True
             out["notes"].append(
                 "Promise moved on the most recent check day only (%s); not confirmed by a second day."
                 % latest[-1])
@@ -208,7 +210,7 @@ def review(rows, window_start, window_end, review_date):
         zips_faster=statuses["faster"], zips_level=statuses["level"], zips_slower=statuses["slower"],
         slowest_zip=slowest if slowest_days > our_median else [],
         slowest_zip_days=clean(slowest_days), regional_spread=clean(slowest_days - our_median),
-        gap_zips=gap_zips, gap_status="open unless the operator confirms it is standing" if gap_zips else "n/a",
+        gap_zips=gap_zips, competitors_read_min=clean(min(r["comp"] for d in latest for r in day_rows[d])), gap_status="open" if gap_zips else "n/a",
     )
 
     if not gap_zips and slowest_days - our_median >= SPREAD_DAYS:
@@ -239,6 +241,10 @@ def review(rows, window_start, window_end, review_date):
 
     if change == "stable":
         out.update(change_date=None, settled_days_after_change=None)
+        return out
+    if last_day_only or not stable_position:
+        out.update(change_date=None, settled_days_after_change=None)
+        out["notes"].append("The promise is still moving, so there is no change date yet: hold and re-check.")
         return out
 
     # Change date: the first check day from which every later day stays at the new level.

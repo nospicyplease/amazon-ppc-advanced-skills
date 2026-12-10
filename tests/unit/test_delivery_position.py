@@ -43,6 +43,7 @@ class DeliveryPositionTests(unittest.TestCase):
         stove = rows["camp stove"]
         self.assertEqual(stove["position"], "level")
         self.assertFalse(stove["position_stable"])
+        self.assertIsNone(stove["change_date"])
         pillow = rows["camp pillow"]
         self.assertEqual((pillow["position"], pillow["change"], pillow["side_moved"]),
                          ("advantage", "improved", "field"))
