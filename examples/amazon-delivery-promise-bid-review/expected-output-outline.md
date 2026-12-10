@@ -3,8 +3,8 @@
 A good answer should include:
 
 1. **Data Coverage And Thresholds**
-   - Ad window with T-3 end, promise source, six ZIP codes in six regions, five check days (two in the last 7), 7 to 8 competitor promises per check, missing data.
-   - Target ACoS 30%. Per ZIP status at 2 days ahead or behind the field median; regional gap at 3 days behind our own median.
+   - Ad window with T-3 end, promise source, six ZIP codes in six regions, five check days (three in the latest 7 days), 7 to 8 competitor promises per check, missing data.
+   - Target ACoS 30%. Per ZIP status at 2 days ahead or behind the field median; regional gap at 3 days behind our own median and not faster than the field.
    - Test steps: pullback at most 15% with 30 clicks and 3 orders; test up at most 10% with 10 orders and the increase gates.
    - Standalone mode: nothing is `APPROVAL_READY`.
 

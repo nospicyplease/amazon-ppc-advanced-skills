@@ -7,7 +7,7 @@ This is the expected output for the synthetic example in this folder. It is writ
 - Scope: `example_us`, US, Sponsored Products, USD. Mode: standalone, read-only. No Amazon Ads change was made.
 - Ad window: 2026-10-11 to 2026-11-09 (30 complete days), pulled 2026-11-12, so it ends at T-3. No peak event and no price change in the window.
 - Promise source: the operator's rank tracker export, search page, standard delivery promise, checks at 10:00 local time.
-- Promise coverage: six ZIP codes in six regions (10001, 30301, 60601, 75201, 90001, 98101); five check days; latest checks 2026-11-06 and 2026-11-09; earlier checks 2026-10-20, 10-27, and 11-03; 7 or 8 competitor promises read on every check. "beach chair" was checked in two ZIP codes only.
+- Promise coverage: six ZIP codes in six regions (10001, 30301, 60601, 75201, 90001, 98101); five check days; latest checks 2026-11-03, 11-06, and 11-09; earlier checks 2026-10-20 and 10-27; 7 or 8 competitor promises read on every check. "beach chair" was checked in two ZIP codes only.
 - Ad data: 7 keywords in 5 campaigns. Spend $1,403.00, sales $7,398.00, ACoS 19.0%, 1,680 clicks, 147 orders.
 - Target ACoS: 30%. Break-even ACoS: chair 40%, table 45%, lantern 35%, cot 40%.
 - Thresholds: a ZIP code is `faster` at 2 or more days ahead of the field median and `slower` at 2 or more behind. A regional gap is a ZIP code 3 or more days behind our own median. A change is a move of 2 or more days in our median.
@@ -49,9 +49,9 @@ role: scale | protected: no
 reason: Promise for B0SYNTH502 went from 3 to 9 days in all six ZIP codes (field median 4) between 2026-10-27 and 2026-11-03; 7 settled days after the change, so the 30-day revenue per click mostly reflects the faster promise.
 account: example_us | marketplace: US | ad_type: SP
 campaign_id: C-5002 | ad_group_id: AG-5002 | keyword_or_target_id: K-5201 | keyword_text: folding camp table | match_type: exact | asin: B0SYNTH502
-promise_source: operator rank tracker export | zips_checked: 6 | regions_checked: 6 | check_days: 5 (2 latest) | competitors_read_min: 7
+promise_source: operator rank tracker export | zips_checked: 6 | regions_checked: 6 | check_days: 5 (3 latest) | competitors_read_min: 7
 our_median_days: 9 | field_median_days: 4 | zips_faster: 0 | zips_level: 0 | zips_slower: 6 | slowest_zip: all | slowest_zip_days: 9
-position: disadvantage | change: worsened | change_date: 2026-11-03 (after 2026-10-27) | settled_days_after_change: 7 | event_date: n/a
+position: disadvantage | gap_status: n/a | change: worsened | change_date: 2026-11-03 (after 2026-10-27) | settled_days_after_change: 7 | event_date: n/a
 current_bid: 1.20 | proposed_bid: 1.02 | bid_change_pct: -15% | step_capped: yes
 clicks: 300 | spend: 330.00 | orders: 18 | sales: 1080.00 | cvr: 6.0% | acos: 30.6% | rpc: 3.60 | avg_cpc: 1.10 | affordable_cpc: 1.08 | break_even_cpc: 1.62 | cpc_to_affordable: 1.02
 budget_capped: no | inventory_gate_result: n/a (decrease)
@@ -72,9 +72,9 @@ role: scale | protected: no
 reason: Promise for B0SYNTH503 went from 6 to 2 days in all six ZIP codes (field median 4) between 2026-10-27 and 2026-11-03; 7 settled days after the change, so the 30-day revenue per click mostly reflects the slower promise.
 account: example_us | marketplace: US | ad_type: SP
 campaign_id: C-5004 | ad_group_id: AG-5004 | keyword_or_target_id: K-5301 | keyword_text: camping lantern | match_type: exact | asin: B0SYNTH503
-promise_source: operator rank tracker export | zips_checked: 6 | regions_checked: 6 | check_days: 5 (2 latest) | competitors_read_min: 7
+promise_source: operator rank tracker export | zips_checked: 6 | regions_checked: 6 | check_days: 5 (3 latest) | competitors_read_min: 7
 our_median_days: 2 | field_median_days: 4 | zips_faster: 6 | zips_level: 0 | zips_slower: 0 | slowest_zip: none | slowest_zip_days: 2
-position: advantage | change: improved | change_date: 2026-11-03 (after 2026-10-27) | settled_days_after_change: 7 | event_date: n/a
+position: advantage | gap_status: n/a | change: improved | change_date: 2026-11-03 (after 2026-10-27) | settled_days_after_change: 7 | event_date: n/a
 current_bid: 1.00 | proposed_bid: 1.10 | bid_change_pct: +10% | step_capped: yes
 clicks: 300 | spend: 240.00 | orders: 30 | sales: 840.00 | cvr: 10.0% | acos: 28.6% | rpc: 2.80 | avg_cpc: 0.80 | affordable_cpc: 0.84 | break_even_cpc: 0.98 | cpc_to_affordable: 0.95
 budget_capped: no (3 of 30 days) | inventory_gate_result: pass (80 days of supply, gate 45)
@@ -97,6 +97,7 @@ rollback: Restore $1.00 when the advantage is lost on two consecutive check days
 
 - Sponsored Products cannot stop showing the cot ad on the West Coast. There is no location or delivery-speed setting, and none is proposed here.
 - K-5401 "camp cot" has CPC at 0.58 of affordable CPC with 18 orders, so the bid check would call it an increase candidate. A national increase would also buy more West Coast clicks at an 8-day promise against a 5-day field. `D-03` is `inventory_investigate`, `PLANNING_ONLY`; increases on K-5401 are `BLOCKED` while the gap is open.
+- The gap is `open`: the two West Coast ZIP codes are 6 days behind our own median and 3 days behind the field. If the operator confirms that stock placement cannot be changed, it becomes `standing`, the row turns into a `hold`, and K-5401 goes to `amazon-revenue-per-click-bid-check`. That confirmation has not been given.
 - If the operator wants a regional ads lever, that sits outside Sponsored Products (for example Amazon DSP location controls) and is a separate `investigate` question for someone with that access.
 - Table (B0SYNTH502): this is not a regional gap. Every ZIP code moved to 9 days when the offer became merchant fulfilled. The fix is the FBA inbound expected 2026-11-20, which is also the trigger for the D-01 rollback. Check the merchant shipping template in the meantime.
 
