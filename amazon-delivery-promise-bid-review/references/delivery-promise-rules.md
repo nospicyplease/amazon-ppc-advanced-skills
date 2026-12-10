@@ -25,7 +25,7 @@ break_even_cpc      = rpc x break_even_acos
 cpc_to_affordable   = avg_cpc / affordable_cpc
 ```
 
-"Latest checks" are the check days inside the last 7 days. Per ZIP code, use the status that holds on the majority of those days; a tie is `level`. "Earlier checks" are the check days before the latest ones and inside the ad window.
+"Latest checks" are the check days inside the last 7 days. Per ZIP code, use the status that holds on the majority of those days; a tie is `level`. The field median moves from check to check as the top 10 changes, so report `field_median_days` as the median across the latest check days, with its lowest and highest value, not the figure from one check. "Earlier checks" are the check days before the latest ones and inside the ad window.
 
 ## Coverage Gates
 
@@ -73,6 +73,8 @@ stable      otherwise
 | `disadvantage` | `stable` | n/a | `hold`; increases blocked while the position lasts |
 | `disadvantage` | `worsened` | fewer than 14 | `delivery_pullback` if the decrease gates pass; else `hold` |
 | `disadvantage` | `worsened` | 14 or more | `investigate`, routed to the bid check on post-change days |
+| `advantage` | `worsened` | any | `hold`; still ahead of the field, re-check before any increase |
+| `disadvantage` | `improved` | any | `hold`; still behind the field, increases stay blocked |
 | `level` | any | n/a | `hold`; delivery is not a reason to change this bid |
 | `regional_gap` | any | n/a | `inventory_investigate`; no increase while open |
 | any | `unknown` | n/a | `prioritize`, `hold`, or `inventory_investigate` only |
