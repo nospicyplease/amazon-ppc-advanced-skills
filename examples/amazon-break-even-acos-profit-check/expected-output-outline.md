@@ -20,7 +20,7 @@ A good answer should include:
 
 5. **Unallocated And Below-The-Line Costs**
    - SB 120.00: LM-BOARD-M would be -2.32 with all of it; LM-BOARD-L stays at 549.50.
-   - Account profit after ads and listed costs 496.49 before LM-SHARP-1 COGS.
+   - Account roll-up for SKUs with costs: 499.87 after all ads, 419.88 after listed account costs; LM-SHARP-1 (76.61 before COGS) listed separately.
 
 6. **Planning Rows**
    - LM-BOARD-L keep, bid-up candidates to the bid check with 42.3% ceiling.

@@ -57,7 +57,7 @@ Notes:
 
 - SB `C-9010`, 120.00, advertises B0SYNTH901 and B0SYNTH902, no split. With all of it: LM-BOARD-L 549.50 (still `profitable`); LM-BOARD-M -2.32 (would be `losing_after_ads`). LM-BOARD-M's verdict depends on this split.
 - Below the line: storage -58.40, subscription -39.99, reimbursement +18.40 = -79.99.
-- Account roll-up: profit after SP ads for the four costed SKUs 619.87; LM-SHARP-1 before COGS +76.61 (115.11 - 38.50); SB -120.00; below the line -79.99. Total 496.49 before LM-SHARP-1 COGS, overheads, and income tax. This is not net profit.
+- Account roll-up for the four SKUs with costs: profit after SP ads 619.87; SB -120.00 gives 499.87; below the line -79.99 gives 419.88. This is before overheads and income tax, and is not net profit. LM-SHARP-1 is left out: 76.61 before COGS (115.11 - 38.50), listed separately until its costs arrive.
 
 ## 6. Planning Rows
 

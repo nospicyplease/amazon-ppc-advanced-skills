@@ -43,6 +43,8 @@ margin_after_ads         = profit_after_ads / product_sales
 target_for_profit        = break_even_acos - desired margin after ads   (only when the seller gives that margin)
 ```
 
+Account roll-up: add profit after ads for SKUs with costs, subtract unallocated ad spend, then below-the-line lines. List SKUs without costs separately with their contribution before COGS; do not add them in.
+
 `profit_after_ads` is profit after variable costs and ads, before storage, subscriptions, overheads, and income tax. Call it that. Do not call it net profit.
 
 Why both ACoS and TACoS: `profit_after_ads > 0` exactly when TACoS is below break-even ACoS. Ad ACoS above break-even means the ad-credited sales lose money even if the SKU as a whole is profitable.
