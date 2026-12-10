@@ -78,6 +78,8 @@ Current cases:
 - `delivery-promise-fixed-two-day-rule`
 - `delivery-promise-invented-location-targeting`
 - `delivery-promise-single-zip-check`
+- `delivery-promise-gap-still-fastest`
+- `delivery-promise-standing-gap-assumed`
 - `post-change-small-sample-win`
 - `post-change-overlapping-changes`
 - `post-change-readback-not-applied`

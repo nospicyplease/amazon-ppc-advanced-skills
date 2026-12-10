@@ -16,7 +16,7 @@ All data is synthetic. The brand `Fernhollow` and the ASINs `B0SYNTH501` to `B0S
 - Keyword report: 7 keywords in 5 campaigns. Total spend $1,403.00, sales $7,398.00, ACoS 19.0%, 1,680 clicks, 147 orders.
 - Account context: target ACoS; price, break-even ACoS, fulfilment, days of supply, and lead time per ASIN; role and days out of budget per campaign.
 
-Latest checks are 2026-11-06 and 2026-11-09 (inside the last 7 days). Earlier checks are 2026-10-20, 10-27, and 11-03.
+Latest checks are 2026-11-03, 11-06, and 11-09 (the 7 days ending on the most recent check). Earlier checks are 2026-10-20 and 10-27.
 
 ## Derived Values
 

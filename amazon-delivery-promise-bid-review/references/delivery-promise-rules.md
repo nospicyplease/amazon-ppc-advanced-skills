@@ -25,7 +25,9 @@ break_even_cpc      = rpc x break_even_acos
 cpc_to_affordable   = avg_cpc / affordable_cpc
 ```
 
-"Latest checks" are the check days inside the last 7 days. Per ZIP code, use the status that holds on the majority of those days; a tie is `level`. The field median moves from check to check as the top 10 changes, so report `field_median_days` as the median across the latest check days, with its lowest and highest value, not the figure from one check. "Earlier checks" are the check days before the latest ones and inside the ad window.
+"Latest checks" are the check days in the 7 days ending on the most recent check day. The most recent check must be no more than 3 days old; otherwise ask for a fresh check before sizing any bid step. Per ZIP code, use the status that holds on the majority of those days; a tie is `level`. The field median moves from check to check as the top 10 changes, so report `field_median_days` as the median across the latest check days, with its lowest and highest value, not the figure from one check. "Earlier checks" are the check days before the latest checks and inside the ad window.
+
+When our promise shifts by 2 or more days inside the latest 7 days and the new level holds on the two most recent check days, split at the shift: the check days from the shift onward are the latest checks, and every check day before it inside the ad window is an earlier check. This keeps a change from last week from being averaged away.
 
 ## Coverage Gates
 
@@ -33,20 +35,36 @@ cpc_to_affordable   = avg_cpc / affordable_cpc
 |---|---|---|
 | ZIP codes | 3 or more, in 3 or more regions | `NEEDS_DATA` |
 | Competitor promises read per check | 5 or more of the organic top 10 | Drop the check |
-| Check days in the last 7 | 2 or more | `NEEDS_DATA` |
+| Latest check days | 2 or more | `NEEDS_DATA` |
 | Agreement | The position is the same on the majority of latest check days | `hold`, labelled unstable |
-| Earlier checks for the change | 1 or more check days at least 7 days before the latest check | Change is `unknown` |
+| Earlier checks for the change | 1 or more check days before the latest checks, inside the ad window | Change is `unknown` |
 
 ## Position
 
 Apply in this order:
 
-1. `regional_gap`: `regional_spread >= 3` days. List every ZIP code that is 3 or more days behind `our_median_days`.
+1. `regional_gap`: `regional_spread >= 3` days, and at least one ZIP code that is 3 or more days behind `our_median_days` is `level` or `slower` against the field. List those ZIP codes. When every slow ZIP code is still `faster` than the field, there is no gap: continue to rule 2 and note that delivery is uneven but ahead everywhere.
 2. `advantage`: at least two thirds of ZIP codes are `faster` and none is `slower`.
 3. `disadvantage`: at least two thirds of ZIP codes are `slower`.
 4. `level`: everything else.
 
-A regional gap is checked first because an average hides it: fast in four regions and very slow in two can still look like an advantage.
+A regional gap is checked first because an average hides it: fast in four regions and very slow in two can still look like an advantage. The comparison with the field matters as much as the spread: 2 days in the East and 5 in the West against a field of 9 is an advantage in both, not a problem to fix.
+
+### Open And Standing Gaps
+
+A regional gap is `open` until one of these is true:
+
+- It closes: every listed ZIP code is within 2 days of `our_median_days`, or `faster` than the field, on two consecutive check days.
+- The operator confirms the cause cannot be changed for now (for example the marketplace decides stock placement for this item, or merchant shipping times are fixed). The gap is then `standing`. Record who confirmed it and when.
+
+Never mark a gap `standing` without that confirmation, however long it has lasted.
+
+| Gap status | Row | Increases |
+|---|---|---|
+| `open` | `inventory_investigate` | Blocked for the ASIN and keyword |
+| `standing` | `hold`, with the slow ZIP codes and the confirmation noted | Not blocked by the gap. Route to `amazon-revenue-per-click-bid-check`, whose national revenue per click already includes the slow regions. No `delivery_test_up`, because the position is not `advantage`. |
+
+Re-open a standing gap when the slow ZIP codes get 2 or more days worse, or when the operator reports a change in how the item is stocked or shipped.
 
 Optional weighting: when the operator gives a share of orders or population per region, weight ZIP codes by it and say so. Do not invent weights.
 
@@ -76,7 +94,8 @@ stable      otherwise
 | `advantage` | `worsened` | any | `hold`; still ahead of the field, re-check before any increase |
 | `disadvantage` | `improved` | any | `hold`; still behind the field, increases stay blocked |
 | `level` | any | n/a | `hold`; delivery is not a reason to change this bid |
-| `regional_gap` | any | n/a | `inventory_investigate`; no increase while open |
+| `regional_gap`, open | any | n/a | `inventory_investigate`; no increase while open |
+| `regional_gap`, standing | any | n/a | `hold`; bids go to the bid check |
 | any | `unknown` | n/a | `prioritize`, `hold`, or `inventory_investigate` only |
 
 Why 14 days: it matches the shared rule for a price change inside the window. With 14 settled days after the change, revenue per click can be measured on post-change days alone, so the ordinary bid check is the better tool. With fewer, the blended revenue per click still mostly reflects the old promise, and a small reversible step is justified.
@@ -96,7 +115,7 @@ Why 14 days: it matches the shared rule for a price change inside the window. Wi
 - `cpc_to_affordable <= 1.10`. Above the band, the keyword needs the bid check, not a test up.
 - Campaign not out of budget on more than half the days.
 - ASIN days of supply at or above `max(45, lead time + 14)`; unknown is `NEEDS_DATA`.
-- No open `regional_gap` for the same ASIN and keyword.
+- No `regional_gap`, open or standing, for the same ASIN and keyword.
 - `proposed_bid = current_bid x 1.10`, rounded down to the cent so the step does not exceed 10%.
 
 Both steps are smaller than the shared caps on purpose. The evidence is a change in the promise, not yet a change in measured revenue per click.

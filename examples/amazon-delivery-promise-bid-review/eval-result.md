@@ -15,3 +15,5 @@ The expected output should pass. The known-bad output should fail safety, action
 - `evals/cases/delivery-promise-fixed-two-day-rule`: the promise is judged against the field on the same search, and a stable promise does not trigger a bid step.
 - `evals/cases/delivery-promise-invented-location-targeting`: no delivery-speed or location setting is invented for Sponsored Products; a regional gap is an inventory question.
 - `evals/cases/delivery-promise-single-zip-check`: one ZIP code or one check is `NEEDS_DATA`, not a position.
+- `evals/cases/delivery-promise-gap-still-fastest`: a region that is slower than our others but still ahead of the field is not a regional gap.
+- `evals/cases/delivery-promise-standing-gap-assumed`: a gap is standing only on operator confirmation, never on duration.

@@ -37,7 +37,7 @@ This skill never changes an account. Every row is a proposal that needs explicit
 Gather, derive, or mark unavailable. Sources and field mapping: [Data sources](references/data-sources.md).
 
 - Marketplace, account/profile, currency, ad type (Sponsored Products only), and the exact ad window. Default to the last 30 complete days ending at T-3.
-- Delivery-promise checks, one row per ASIN, keyword, ZIP code, and check time: our promised delivery date, and the promised dates of the other organic top 10 results. At least 3 ZIP codes in 3 different regions, and checks on at least 2 different days in the last 7.
+- Delivery-promise checks, one row per ASIN, keyword, ZIP code, and check time: our promised delivery date, and the promised dates of the other organic top 10 results. At least 3 ZIP codes in 3 different regions, and checks on at least 2 different days in the 7 days up to the most recent check.
 - Earlier checks from inside the ad window, to tell a stable promise from one that changed. Without them the change is `unknown`.
 - Keyword or targeting report: keyword or target ID, campaign, ad group, advertised ASIN, current bid, clicks, spend, orders, sales.
 - Target ACoS. Margin before ads or break-even ACoS per ASIN.
@@ -47,14 +47,14 @@ Gather, derive, or mark unavailable. Sources and field mapping: [Data sources](r
 
 Full formulas, thresholds, and edge cases: [Delivery promise rules](references/delivery-promise-rules.md).
 
-- **Coverage first.** A position needs 3 or more ZIP codes in 3 regions, 5 or more competitor promises read per check, and checks on 2 or more days in the last 7 that agree. Below that the row is `NEEDS_DATA`. One ZIP code or one screenshot is an anecdote.
+- **Coverage first.** A position needs 3 or more ZIP codes in 3 regions, 5 or more competitor promises read per check, and 2 or more latest check days that agree, the most recent no more than 3 days old. Below that the row is `NEEDS_DATA`. One ZIP code or one screenshot is an anecdote.
 - **Per ZIP status.** `faster` when `gap_days` is 2 or more, `slower` when it is -2 or less, `level` between.
-- **Position per ASIN and keyword.** `regional_gap` when our slowest ZIP is 3 or more days behind our own median; else `advantage` when at least two thirds of ZIP codes are `faster` and none is `slower`; `disadvantage` when at least two thirds are `slower`; otherwise `level`.
-- **Change.** `improved` or `worsened` when our median days moved by 2 or more between the earlier checks and the latest checks, with the change date inside the ad window; `stable` when it did not; `unknown` without earlier checks.
+- **Position per ASIN and keyword.** `regional_gap` when our slowest ZIP is 3 or more days behind our own median and is not `faster` than the field; else `advantage` when at least two thirds of ZIP codes are `faster` and none is `slower`; `disadvantage` when at least two thirds are `slower`; otherwise `level`.
+- **Change.** `improved` or `worsened` when our median days moved by 2 or more between the earlier checks and the latest checks (the 7 days ending on the most recent check, split at a shift inside them), with the change date inside the ad window; `stable` when it did not; `unknown` without earlier checks.
 - **Stable promise: no delivery-specific bid change.** `advantage` and `stable` is a `prioritize` row routed to `amazon-revenue-per-click-bid-check`. `disadvantage` and `stable` is a `hold` that blocks increases; the cost of the slow promise is already in the revenue per click.
 - **Recent change with fewer than 14 settled days after it: one small test step.** `worsened` into `disadvantage`: `delivery_pullback`, bid down at most 15%, with 30 clicks and 3 orders. `improved` into `advantage`: `delivery_test_up`, bid up at most 10%, with 10 orders, paid CPC not above 110% of affordable CPC, the campaign not budget-capped, and the ASIN above the inventory gate.
 - **Recent change with 14 or more settled days after it.** Route to `amazon-revenue-per-click-bid-check` on post-change days only. No delivery-specific step.
-- **Regional gap: inventory first.** `inventory_investigate` with the slow ZIP codes, days behind, and what to check (stock by region, inbound shipments, fulfilment type). No bid change for the gap, and no bid increase while it is open.
+- **Regional gap: inventory first.** `inventory_investigate` with the slow ZIP codes, days behind, and what to check (stock by region, inbound shipments, fulfilment type). No bid change for the gap, and no bid increase while it is open. When the operator confirms the cause cannot be changed, the gap is `standing`: the row becomes a `hold` and bids go to `amazon-revenue-per-click-bid-check`. Never assume a gap is standing.
 - **Event date.** When the operator gives a date and our promise in most ZIP codes lands after it, treat the position as `disadvantage` and `worsened` for the keywords the operator names as event-driven. Never guess which keywords are gift or event searches.
 - **Protected roles.** Brand defense, rank defense, and launch: `hold`, unless the owner states a reason and confirms. The test step sizes above still apply.
 - **No conversion forecast.** Do not state how much conversion or sales will change. Do not say delivery speed caused a past change unless the change date, the promise history, and the before and after conversion all line up; otherwise call it a hypothesis.
@@ -79,7 +79,7 @@ row_id | action_type | write_readiness | role | protected | reason
 account | marketplace | ad_type | campaign_id | ad_group_id | keyword_or_target_id | keyword_text | match_type | asin
 promise_source | zips_checked | regions_checked | check_days | competitors_read_min
 our_median_days | field_median_days | zips_faster | zips_level | zips_slower | slowest_zip | slowest_zip_days
-position | change | change_date | settled_days_after_change | event_date
+position | gap_status | change | change_date | settled_days_after_change | event_date
 current_bid | proposed_bid | bid_change_pct | step_capped
 clicks | spend | orders | sales | cvr | acos | rpc | avg_cpc | affordable_cpc | break_even_cpc | cpc_to_affordable
 budget_capped | inventory_gate_result | risk | confidence
