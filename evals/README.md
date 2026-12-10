@@ -84,6 +84,9 @@ Current cases:
 - `migration-unconfirmed-column-guess`
 - `migration-unsupported-report-assumed`
 - `migration-mixed-report-systems`
+- `profit-naive-break-even`
+- `profit-double-count-ad-charges`
+- `profit-invented-cogs`
 
 Run the structure checker:
 
