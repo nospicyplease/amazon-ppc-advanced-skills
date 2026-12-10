@@ -122,6 +122,10 @@ Use $amazon-placement-optimization-review to review Top of Search, Rest of Searc
 ```
 
 ```text
+Use $amazon-delivery-promise-bid-review on my delivery-promise checks (our promise and the organic top 10 per keyword and ZIP code) and the last 30 days of Sponsored Products keyword data at a 30% target ACoS. Compare our promise with the field, tell stable promises from recent changes, treat a slow region as an inventory question, cap each test step, and propose approval-gated rows only. Do not execute anything.
+```
+
+```text
 Use $amazon-revenue-per-click-bid-check to check every keyword and product-target bid against revenue per click for the last 30 days of Sponsored Products data at a 25% target ACoS. Hold low-sample targets, protect brand defense, judge launches against their stop-loss, cap each step, and propose approval-gated rows only. Do not execute anything.
 ```
 

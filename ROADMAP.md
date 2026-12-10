@@ -37,6 +37,7 @@ The skills must remain useful with static exports in Codex or Claude. Live Ads M
 | `amazon-post-change-learning-review` | Good-first-skill complete | Sponsored Brands and Sponsored Display examples with 14-day attribution, an example with no current-value export, and a partially applied multi-entity change. |
 | `amazon-break-even-acos-profit-check` | Good-first-skill complete | A real anonymized settlement, an EU example with VAT, merchant-fulfilled shipping, and Date Range report input. |
 | `amazon-ads-report-migration-check` | Good-first-skill complete | Refresh when Amazon changes the timeline or publishes the full field list; confirm spend and units names from a real unified export; DSP example. |
+| `amazon-delivery-promise-bid-review` | Good-first-skill complete | A real anonymized promise history, an example with time-of-day cutoff checks, weighting ZIP codes by order share, and other marketplaces. |
 | `amazon-ads-live-review` | Product-aware live review skill draft | More full-cycle examples for preflight/readback outcomes and broader Sponsored Brands/Sponsored Display boundaries. |
 
 ## Needed Before v1
@@ -70,6 +71,7 @@ Completed:
 - `amazon-prompt-ads-audit`: prompt spend share and prompt versus rest-of-campaign revenue per click from the Prompts report, one decision per prompt with zero-order and break-even gates, and no invented opt-out or prompt bid.
 - `amazon-break-even-acos-profit-check`: break-even ACoS and profit after ads per SKU from the settlement report, ad spend, and the seller's costs, with refunds, coupons, and unsplit ad spend handled, and losses split into ads versus unit economics.
 - `amazon-ads-report-migration-check`: legacy report inventory by migration outcome, sourced column map with value-based confirmation, and a dated export checklist before the 31 January 2027 deletion.
+- `amazon-delivery-promise-bid-review`: delivery promise against the organic top 10 per keyword and ZIP code from any data source, stable versus recently changed promises, capped test steps, regional gaps as inventory questions, and no invented delivery or location targeting.
 
 Next good first skills:
 

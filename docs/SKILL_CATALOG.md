@@ -15,6 +15,7 @@ If you are new to the project, start with [FAQ](FAQ.md). The fastest rule is: us
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Campaign report with daily budget, spend, utilization, out-of-budget days or hours; total budget constraint; roles, inventory, margin or target ACoS, and wasted-spend triage output when available | Moves budget from waste into winners that run out of budget. The total stays inside your limit. No money into low stock. | Missing current budgets, out-of-budget data, inventory, roles, or constraint; protected campaigns; ASINs below the inventory gate |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Targeting or keyword report with current bid, clicks, spend, orders, sales; target ACoS; margin or break-even ACoS; roles, bidding strategy, budget pressure, price history, and inventory when available | Affordable CPC = revenue per click x target ACoS. Flags bids above it and proven targets far below it. No change under 30 clicks and 3 orders. | Targets below 30 clicks and 3 orders; zero orders; price changes in the window; protected roles; budget-capped campaigns for bid-ups |
 | Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | Placement report by campaign; current placement adjustments, bidding strategy, and off-Amazon setting per campaign; target ACoS; margin, roles, budget pressure, and inventory when available | The same math per placement: Top of Search, Rest of Search, Product Pages, and off-Amazon. | Placements below 30 clicks and 3 orders; missing modifiers, strategy, or Off Amazon row; protected roles; 0% placements over target; budget-capped or low-inventory increases |
+| Delivery got faster or slower and you want to know if bids should follow | `amazon-delivery-promise-bid-review` | Delivery-promise checks per ASIN, keyword, and ZIP code (ours and the organic top 10) in 3 or more regions on 2 or more recent days, with earlier checks; keyword or targeting report with current bids; target ACoS; roles, budget pressure, and inventory when available | Compares your delivery promise with the top 10 on the same search. One small bid step only when the promise changed recently. | Fewer than 3 regions or 2 check days; no earlier checks; keywords below 30 clicks and 3 orders (10 orders for an increase); open regional gap; protected roles; budget-capped or low-inventory increases |
 | AI prompt ads are charging clicks and you want to know if they pay | `amazon-prompt-ads-audit` | Prompts report and campaign report for the same window and attribution; target ACoS; price and margin per ASIN; roles and listing facts when available | What prompt clicks cost and earn next to the rest of the campaign. Pauses only the prompts that lose money. | Missing Prompts report or campaign row; mixed attribution windows; prompts with 1-2 orders or below the zero-order gates; brand defense |
 | You made changes and want to know whether they worked | `amazon-post-change-learning-review` | Change log with before and approved values and dates; current-value export; daily performance per changed entity; account daily totals; target ACoS and margins; change history and events | Checks each change landed, then compares 14 days before and after. Says worked, failed, inconclusive, or needs more data. | Changes not applied or drifted; unsettled windows; below 30 clicks and 3 orders; overlapping changes; peak events, price changes, or market moves |
 | Legacy report pages are going away and you need to keep your reports and baselines | `amazon-ads-report-migration-check` | List of old reports you rely on (type, schedule, state, created and last-run dates, columns used, who uses them); one old export; the same dates from unified reporting when available | Says which reports move, what each column is called now, and what to download before 31 January 2027. | Unconfirmed column names; report types not yet in unified reporting; schedules after 17 Dec 2026; missing unified export |
@@ -406,6 +407,29 @@ Important guardrail:
 
 Costs come only from the seller; a SKU without them is `NEEDS_DATA`. The settlement's advertising line is never counted next to ads-report spend. A SKU that loses money before ads is a price, coupon, COGS, or fee problem, not an ads problem. No ads verdict under 30 clicks and 3 orders, launches are judged against their stop-loss, and the skill never forecasts or changes anything.
 
+## 15. Amazon Delivery Promise Bid Review
+
+Folder: `amazon-delivery-promise-bid-review`
+
+Use when an operator wants to bid harder where delivery is fast, pull back because delivery got slow, understand a conversion change after a stockout or a fulfilment switch, or asks whether Sponsored Products ads can show only to shoppers with fast delivery.
+
+Best for:
+
+- Comparing the delivery promise for the advertised ASIN with the other organic top 10 results, per keyword and ZIP code, from any source of promise checks.
+- Telling a stable promise (already in revenue per click) from one that changed inside the ad window.
+- Spotting a regional gap and turning it into an inventory question.
+
+Key outputs:
+
+- Coverage, thresholds, and promise source used.
+- Delivery position table per ASIN and keyword: `advantage`, `disadvantage`, `level`, or `regional_gap`, with the change and its date.
+- Action rows (`delivery_test_up`, `delivery_pullback`, `prioritize`, `inventory_investigate`, `hold`, `investigate`) with current and proposed bid and write-readiness status.
+- 3, 7, and 14-day monitoring with promise re-checks and a rollback tied to the promise.
+
+Important guardrail:
+
+Sponsored Products has no delivery-speed or location targeting, and the skill never proposes one. No position from fewer than 3 ZIP codes in 3 regions or fewer than 2 recent check days. No delivery-specific bid step on a stable promise; those keywords go to `amazon-revenue-per-click-bid-check`. Test steps are capped at 15% down (30 clicks and 3 orders) and 10% up (10 orders, with budget and inventory gates). No increase while a regional gap is open, and no conversion forecast.
+
 ## Adding More Skills
 
 Use `templates/amazon-ppc-skill-template/` when adding a new skill. New skills should usually be specialist workflows that can feed into `amazon-account-growth-operating-system`.
@@ -443,3 +467,4 @@ Credit for who authors and maintains each skill. New skill authors add a row in 
 | `amazon-ads-live-review` | Core maintainers |
 | `case-camouflage-skill` | Core maintainers |
 | `amazon-break-even-acos-profit-check` | Core maintainers |
+| `amazon-delivery-promise-bid-review` | Core maintainers |

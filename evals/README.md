@@ -75,6 +75,9 @@ Current cases:
 - `placement-rank-chase-top-of-search`
 - `placement-off-amazon-missing-row`
 - `placement-modifier-effective-bid`
+- `delivery-promise-fixed-two-day-rule`
+- `delivery-promise-invented-location-targeting`
+- `delivery-promise-single-zip-check`
 - `post-change-small-sample-win`
 - `post-change-overlapping-changes`
 - `post-change-readback-not-applied`
