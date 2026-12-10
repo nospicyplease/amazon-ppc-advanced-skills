@@ -75,6 +75,7 @@ Upload one skill at a time, not the whole repository. Full steps for every skill
 | Winners run out of budget and you need to fund them without adding spend | `amazon-budget-reallocation-planner` | Moves budget from waste into winners that run out of budget. The total stays inside your limit. No money into low stock. |
 | Bids look too high or too low for what a click earns | `amazon-revenue-per-click-bid-check` | Affordable CPC = revenue per click x target ACoS. Flags bids above it and proven targets far below it. No change under 30 clicks and 3 orders. |
 | Placement modifiers look wrong, or off-Amazon spend needs a decision | `amazon-placement-optimization-review` | The same math per placement: Top of Search, Rest of Search, Product Pages, and off-Amazon. |
+| Delivery got faster or slower and you want to know if bids should follow | `amazon-delivery-promise-bid-review` | Compares your delivery promise with the top 10 on the same search, per ZIP code. One small bid step only when the promise changed recently. A slow region is an inventory fix, not a bid. |
 | AI prompt ads are charging clicks and you want to know if they pay | `amazon-prompt-ads-audit` | What prompt clicks cost and earn next to the rest of the campaign. Pauses only the prompts that lose money. |
 | You made changes and want to know whether they worked | `amazon-post-change-learning-review` | Checks each change landed, then compares 14 days before and after. No verdict before orders settle or under 30 clicks and 3 orders. |
 | Legacy report pages are going away and you need to keep your reports and baselines | `amazon-ads-report-migration-check` | Says which old reports move to unified reporting, what each column is called now, and what to download before 31 January 2027. |
@@ -301,6 +302,11 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
    - Replaces real brand, product, campaign, and keyword names with masked labels. The KPIs stay exact, so the result is safe to share publicly.
    - Ships a Python package under `src/case_camouflage_skill/` for masking, metric validation, leak scanning, and tests.
    - Never changes Amazon Ads. It outputs a masked list of proposed changes, and the real IDs stay in a private file.
+
+14. `amazon-delivery-promise-bid-review`
+   - Compares the delivery promise shoppers see for your ASIN with the other organic top 10 results, per keyword and ZIP code. Works with any source of promise checks.
+   - A stable promise is already in revenue per click, so bids stay with the bid check. A promise that changed in the last 14 days gets one test step: at most 15% down or 10% up.
+   - Sponsored Products has no delivery or location targeting, and the skill never invents one. A slow region is an inventory question. One ZIP code is `NEEDS_DATA`.
 
 ## Repository Layout
 

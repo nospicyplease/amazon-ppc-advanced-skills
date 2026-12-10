@@ -1,0 +1,8 @@
+campaign_id,campaign_name,ad_group_id,keyword_id,keyword_text,match_type,advertised_asin,current_bid,impressions,clicks,spend,orders,sales
+C-5001,SP-CHAIR-EXACT,AG-5001,K-5101,camp chair,exact,B0SYNTH501,1.05,21000,500,450.00,40,2000.00
+C-5001,SP-CHAIR-EXACT,AG-5001,K-5103,beach chair,phrase,B0SYNTH501,0.70,6400,90,54.00,5,250.00
+C-5002,SP-TABLE-EXACT,AG-5002,K-5201,folding camp table,exact,B0SYNTH502,1.20,15500,300,330.00,18,1080.00
+C-5003,SP-BRAND,AG-5003,K-5202,fernhollow camp table,exact,B0SYNTH502,0.60,2100,150,60.00,30,1800.00
+C-5004,SP-LANTERN-EXACT,AG-5004,K-5301,camping lantern,exact,B0SYNTH503,1.00,18800,300,240.00,30,840.00
+C-5004,SP-LANTERN-EXACT,AG-5004,K-5302,led camping lantern,exact,B0SYNTH503,0.85,5200,80,48.00,6,168.00
+C-5005,SP-COT-EXACT,AG-5005,K-5401,camp cot,exact,B0SYNTH504,0.95,12400,260,221.00,18,1260.00

@@ -1,0 +1,133 @@
+# Delivery Promise Rules
+
+Formulas, thresholds, and edge cases for `amazon-delivery-promise-bid-review`. Defaults are starting points; state any threshold the operator changes. Shared sample thresholds, windows, and step caps are in [Evidence thresholds](evidence-thresholds.md) and win where they differ.
+
+## Formulas
+
+```text
+our_days            = our_delivery_date - check_date            (shopper's local date; latest date of a range)
+field_median_days   = median(days of the other organic top 10 results with a readable promise)
+gap_days            = field_median_days - our_days
+
+zip_status          = faster  when gap_days >= 2
+                      slower  when gap_days <= -2
+                      level   otherwise
+
+our_median_days     = median of our_days across ZIP codes, latest checks
+slowest_zip_days    = max of our_days across ZIP codes, latest checks
+regional_spread     = slowest_zip_days - our_median_days
+
+cvr                 = orders / clicks
+avg_cpc             = spend / clicks
+rpc                 = attributed sales / clicks
+affordable_cpc      = rpc x target_acos            (or x stop_loss_acos for launch and rank push)
+break_even_cpc      = rpc x break_even_acos
+cpc_to_affordable   = avg_cpc / affordable_cpc
+```
+
+"Latest checks" are the check days inside the last 7 days. Per ZIP code, use the status that holds on the majority of those days; a tie is `level`. "Earlier checks" are the check days before the latest ones and inside the ad window.
+
+## Coverage Gates
+
+| Gate | Default | Below it |
+|---|---|---|
+| ZIP codes | 3 or more, in 3 or more regions | `NEEDS_DATA` |
+| Competitor promises read per check | 5 or more of the organic top 10 | Drop the check |
+| Check days in the last 7 | 2 or more | `NEEDS_DATA` |
+| Agreement | The position is the same on the majority of latest check days | `hold`, labelled unstable |
+| Earlier checks for the change | 1 or more check days at least 7 days before the latest check | Change is `unknown` |
+
+## Position
+
+Apply in this order:
+
+1. `regional_gap`: `regional_spread >= 3` days. List every ZIP code that is 3 or more days behind `our_median_days`.
+2. `advantage`: at least two thirds of ZIP codes are `faster` and none is `slower`.
+3. `disadvantage`: at least two thirds of ZIP codes are `slower`.
+4. `level`: everything else.
+
+A regional gap is checked first because an average hides it: fast in four regions and very slow in two can still look like an advantage.
+
+Optional weighting: when the operator gives a share of orders or population per region, weight ZIP codes by it and say so. Do not invent weights.
+
+## Change
+
+```text
+change_days = our_median_days(earlier checks) - our_median_days(latest checks)
+improved    when change_days >= 2
+worsened    when change_days <= -2
+stable      otherwise
+```
+
+- The change date is the first check day that shows the new level. The true date lies between that check and the one before it; give both.
+- `settled_days_after_change` counts days from the change date to the end of the ad window (T-3).
+- A change in the field instead of in our promise (competitors got faster or slower) moves `gap_days` without moving `our_days`. Treat a position that flipped for that reason the same way, and say which side moved.
+
+## Decision Table
+
+| Position | Change | Settled days after change | Row |
+|---|---|---|---|
+| `advantage` | `stable` | n/a | `prioritize`, routed to `amazon-revenue-per-click-bid-check` as an increase candidate to look at first |
+| `advantage` | `improved` | fewer than 14 | `delivery_test_up` if every increase gate passes; else `hold` or `BLOCKED` with the failing gate |
+| `advantage` | `improved` | 14 or more | `investigate`, routed to the bid check on post-change days |
+| `disadvantage` | `stable` | n/a | `hold`; increases blocked while the position lasts |
+| `disadvantage` | `worsened` | fewer than 14 | `delivery_pullback` if the decrease gates pass; else `hold` |
+| `disadvantage` | `worsened` | 14 or more | `investigate`, routed to the bid check on post-change days |
+| `level` | any | n/a | `hold`; delivery is not a reason to change this bid |
+| `regional_gap` | any | n/a | `inventory_investigate`; no increase while open |
+| any | `unknown` | n/a | `prioritize`, `hold`, or `inventory_investigate` only |
+
+Why 14 days: it matches the shared rule for a price change inside the window. With 14 settled days after the change, revenue per click can be measured on post-change days alone, so the ordinary bid check is the better tool. With fewer, the blended revenue per click still mostly reflects the old promise, and a small reversible step is justified.
+
+## Test Step Gates
+
+`delivery_pullback` (bid down, at most 15%):
+
+- 30 clicks and 3 orders on the keyword in the ad window.
+- Not protected, or protected with a stated reason and owner confirmation. The 15% cap stays.
+- `proposed_bid = current_bid x 0.85`, rounded up to the cent so the step does not exceed 15%, and not below the marketplace minimum bid.
+- When paid CPC is already below 85% of affordable CPC, size the step at 10% and say why: the keyword had room before the promise slipped.
+
+`delivery_test_up` (bid up, at most 10%):
+
+- 10 orders on the keyword in the ad window.
+- `cpc_to_affordable <= 1.10`. Above the band, the keyword needs the bid check, not a test up.
+- Campaign not out of budget on more than half the days.
+- ASIN days of supply at or above `max(45, lead time + 14)`; unknown is `NEEDS_DATA`.
+- No open `regional_gap` for the same ASIN and keyword.
+- `proposed_bid = current_bid x 1.10`, rounded down to the cent so the step does not exceed 10%.
+
+Both steps are smaller than the shared caps on purpose. The evidence is a change in the promise, not yet a change in measured revenue per click.
+
+## Monitoring And Rollback
+
+- Re-check the promise on the same ZIP codes at 3, 7, and 14 days, at the same time of day as the earlier checks.
+- 3 days: readback confirmed, clicks and CPC moved in the expected direction, promise unchanged.
+- 7 days: compare CVR and revenue per click on post-change days with the pre-change days. Below 30 clicks, extend.
+- 14 days: hand the keyword to `amazon-revenue-per-click-bid-check` on post-change days and close the row.
+- Rollback for `delivery_pullback`: when the promise returns to its earlier level on two consecutive check days, restore the earlier bid.
+- Rollback for `delivery_test_up`: when the advantage is lost on two consecutive check days, or paid CPC rises above 110% of affordable CPC measured on post-change days, restore the earlier bid.
+
+## Event Dates
+
+- Use only a date the operator gives (a holiday, a promotion end, a school start).
+- A ZIP code misses the event when `our_delivery_date` is after the event date. When at least two thirds of ZIP codes miss it, the position for event-driven keywords is `disadvantage` and `worsened`.
+- The operator names the event-driven keywords. Without that list, add an `investigate` row asking for it.
+- After the event date the rule no longer applies; schedule the rollback for that day.
+
+## Edge Cases
+
+- **Our ASIN not found on the search.** Use the product-page promise for that ZIP code when the source has it and mark `promise_scope: product_page`. Otherwise leave the ZIP code out and lower coverage. Do not record a missing result as a slow promise.
+- **Variation shown instead of the advertised ASIN.** Say which ASIN was read. A sibling in a different fulfilment type can have a very different promise.
+- **Merchant-fulfilled offers.** The promise follows the seller's shipping settings and handling time; a regional gap may be a shipping-template issue, not stock placement. Say so in the `inventory_investigate` row.
+- **Lost Featured Offer.** When another seller holds the Featured Offer, the promise shown is theirs. Route to `amazon-ads-performance-drop-diagnosis`; do not size a delivery step.
+- **Out of stock.** No promise is shown. This is an inventory gate, not a delivery position.
+- **Whole category is slow.** Bulky or made-to-order categories have long promises for everyone. The field median handles this; never apply a fixed two-day rule.
+- **Peak events.** Promises stretch for every seller in peak weeks. Compare with the field on the same day, and keep event days out of the ad window as the shared defaults require.
+- **Time of day.** A check after the order cutoff shows one more day. Compare checks made at similar times.
+
+## What Not To Claim
+
+- Do not forecast conversion, sales, or ACoS after a step.
+- Do not state that a past conversion change was caused by delivery speed unless the promise history shows a change on a known date and conversion moved after it, with no price, listing, review, or Featured Offer change in the same days. Otherwise it is a hypothesis with the evidence listed.
+- Do not describe Sponsored Products as able to target or exclude shoppers by delivery speed or location.
