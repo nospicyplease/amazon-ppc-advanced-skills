@@ -5,13 +5,13 @@ description: "Review whether Amazon delivery speed should change Sponsored Produ
 
 # Amazon Delivery Promise Bid Review
 
-Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win, with one exception: the two delivery test steps keep their own smaller caps (15% down, 10% up) and their own sample gates, for every role.
 
 ## Purpose
 
 Amazon shows each shopper a delivery promise that depends on where they are, where the stock is, and the time of day. A slow promise costs conversions; a fast one wins them. Sponsored Products has no delivery-speed targeting and no shopper-location targeting, so the promise cannot be targeted directly. It can be measured, and bids can react to it.
 
-This skill measures the promise against the competitors on the same search and turns the result into one decision per ASIN and keyword.
+This skill measures the promise against the competitors on the same search and turns the result into one decision per ASIN and keyword. A question about a lever outside Sponsored Products (for example excluding a region) gets its own `investigate` row.
 
 ```text
 our_days          = promised delivery date - check date        (latest date of a range)
@@ -47,7 +47,7 @@ Gather, derive, or mark unavailable. Sources and field mapping: [Data sources](r
 
 Full formulas, thresholds, and edge cases: [Delivery promise rules](references/delivery-promise-rules.md).
 
-- **Coverage first.** A position needs 3 or more ZIP codes in 3 regions, 5 or more competitor promises read per check, and 2 or more latest check days that agree, the most recent no more than 3 days old. Below that the row is `NEEDS_DATA`. One ZIP code or one screenshot is an anecdote.
+- **Coverage first.** A position needs 3 or more ZIP codes in 3 regions, 5 or more competitor promises read per check, and 2 or more latest check days that agree. Below that the row is `NEEDS_DATA`. The most recent check must also be no more than 3 days older than the review date (the day the ad report was pulled, not the day the skill runs on saved files); when it is older, report the position and mark every bid step `NEEDS_DATA` until a fresh check. One ZIP code or one screenshot is an anecdote.
 - **Per ZIP status.** `faster` when `gap_days` is 2 or more, `slower` when it is -2 or less, `level` between.
 - **Position per ASIN and keyword.** `regional_gap` when our slowest ZIP is 3 or more days behind our own median and is not `faster` than the field; else `advantage` when at least two thirds of ZIP codes are `faster` and none is `slower`; `disadvantage` when at least two thirds are `slower`; otherwise `level`.
 - **Change.** `improved` or `worsened` when our median days moved by 2 or more between the earlier checks and the latest checks (the 7 days ending on the most recent check, split at a shift inside them), with the change date inside the ad window; `stable` when it did not; `unknown` without earlier checks.
@@ -56,7 +56,7 @@ Full formulas, thresholds, and edge cases: [Delivery promise rules](references/d
 - **Recent change with 14 or more settled days after it.** Route to `amazon-revenue-per-click-bid-check` on post-change days only. No delivery-specific step.
 - **Regional gap: inventory first.** `inventory_investigate` with the slow ZIP codes, days behind, and what to check (stock by region, inbound shipments, fulfilment type). No bid change for the gap, and no bid increase while it is open. When the operator confirms the cause cannot be changed, the gap is `standing`: the row becomes a `hold` and bids go to `amazon-revenue-per-click-bid-check`. Never assume a gap is standing.
 - **Event date.** When the operator gives a date and our promise in most ZIP codes lands after it, treat the position as `disadvantage` and `worsened` for the keywords the operator names as event-driven. Never guess which keywords are gift or event searches.
-- **Protected roles.** Brand defense, rank defense, and launch: `hold`, unless the owner states a reason and confirms. The test step sizes above still apply.
+- **Protected roles.** Brand defense, rank defense, and launch: `hold`, unless the owner states a reason and confirms. A changed promise is not a stated reason by itself, and neither is a general instruction such as "act if the numbers look wrong": show the position, the change, and the step that would apply, and ask. The test step sizes above still apply.
 - **No conversion forecast.** Do not state how much conversion or sales will change. Do not say delivery speed caused a past change unless the change date, the promise history, and the before and after conversion all line up; otherwise call it a hypothesis.
 - **One step, then measure.** A second step on the same keyword waits for the 7-day check. When the promise returns to its earlier state, the rollback is the earlier bid.
 
@@ -64,9 +64,9 @@ Full formulas, thresholds, and edge cases: [Delivery promise rules](references/d
 
 Every row uses exactly one status:
 
-- `PLANNING_ONLY`: prioritize, hold, inventory, or investigate row with no live write.
+- `PLANNING_ONLY`: prioritize, hold, inventory, or investigate row with no live write. This includes a `hold` because a test step gate failed, a protected keyword without owner confirmation, and an open regional gap; name the failing gate and what would unblock it.
 - `NEEDS_DATA`: ZIP coverage, competitor promises, check history, current bid, clicks, orders, target ACoS, role, or inventory is missing and could change the decision.
-- `BLOCKED`: the change is unsafe: below the sample threshold for the direction, protected without a reason, budget-capped or low-inventory increase, an open regional gap, or ad types blended.
+- `BLOCKED`: the operator asked for a specific bid change and a gate refuses it: below the sample threshold for the direction, protected without a reason, budget-capped or low-inventory increase, an open regional gap, or ad types blended.
 - `APPROVAL_REQUIRED`: specific enough to review; still needs explicit human approval and live preflight.
 - `APPROVAL_READY`: every field below is present and live preflight matched the current bid and a fresh promise check. Still not "execute now".
 
@@ -86,7 +86,7 @@ budget_capped | inventory_gate_result | risk | confidence
 approval_text | preflight_checks | readback_checks | monitoring_3d | monitoring_7d | monitoring_14d | rollback
 ```
 
-Action types: `delivery_test_up`, `delivery_pullback`, `prioritize`, `inventory_investigate`, `hold`, `investigate`. Use `missing` for unavailable values and `n/a` where a field does not apply. Do not invent promise dates, competitor promises, bids, or IDs.
+Action types: `delivery_test_up`, `delivery_pullback`, `prioritize`, `inventory_investigate`, `hold`, `investigate`. A row that lacks the data for a position is an `investigate` row with status `NEEDS_DATA`. Full action rows are required for bid test steps; other rows can be one table line each. Use `missing` for unavailable values and `n/a` where a field does not apply. Do not invent promise dates, competitor promises, bids, or IDs.
 
 ## Workflow
 
