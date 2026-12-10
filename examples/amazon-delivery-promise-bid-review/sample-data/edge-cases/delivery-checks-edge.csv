@@ -1,0 +1,187 @@
+check_date,check_time_local,zip,region,keyword,asin,our_found,our_delivery_date,our_days,field_median_days,competitors_read,promise_scope
+2026-10-20,10:00,10001,Northeast,camp stove,B0SYNTH505,yes,2026-10-22,2,4,8,search
+2026-10-20,10:00,30301,Southeast,camp stove,B0SYNTH505,yes,2026-10-22,2,4,8,search
+2026-10-20,10:00,60601,Midwest,camp stove,B0SYNTH505,yes,2026-10-22,2,4,8,search
+2026-10-20,10:00,75201,South Central,camp stove,B0SYNTH505,yes,2026-10-22,2,4,8,search
+2026-10-20,10:00,90001,Southwest,camp stove,B0SYNTH505,yes,2026-10-22,2,4,8,search
+2026-10-20,10:00,98101,Northwest,camp stove,B0SYNTH505,yes,2026-10-22,2,4,8,search
+2026-10-27,10:00,10001,Northeast,camp stove,B0SYNTH505,yes,2026-10-29,2,4,8,search
+2026-10-27,10:00,30301,Southeast,camp stove,B0SYNTH505,yes,2026-10-29,2,4,8,search
+2026-10-27,10:00,60601,Midwest,camp stove,B0SYNTH505,yes,2026-10-29,2,4,8,search
+2026-10-27,10:00,75201,South Central,camp stove,B0SYNTH505,yes,2026-10-29,2,4,8,search
+2026-10-27,10:00,90001,Southwest,camp stove,B0SYNTH505,yes,2026-10-29,2,4,8,search
+2026-10-27,10:00,98101,Northwest,camp stove,B0SYNTH505,yes,2026-10-29,2,4,8,search
+2026-11-03,10:00,10001,Northeast,camp stove,B0SYNTH505,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,30301,Southeast,camp stove,B0SYNTH505,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,60601,Midwest,camp stove,B0SYNTH505,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,75201,South Central,camp stove,B0SYNTH505,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,90001,Southwest,camp stove,B0SYNTH505,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,98101,Northwest,camp stove,B0SYNTH505,yes,2026-11-05,2,4,8,search
+2026-11-06,10:00,10001,Northeast,camp stove,B0SYNTH505,yes,2026-11-10,4,4,8,search
+2026-11-06,10:00,30301,Southeast,camp stove,B0SYNTH505,yes,2026-11-10,4,4,8,search
+2026-11-06,10:00,60601,Midwest,camp stove,B0SYNTH505,yes,2026-11-10,4,4,8,search
+2026-11-06,10:00,75201,South Central,camp stove,B0SYNTH505,yes,2026-11-10,4,4,8,search
+2026-11-06,10:00,90001,Southwest,camp stove,B0SYNTH505,yes,2026-11-10,4,4,8,search
+2026-11-06,10:00,98101,Northwest,camp stove,B0SYNTH505,yes,2026-11-10,4,4,8,search
+2026-11-09,10:00,10001,Northeast,camp stove,B0SYNTH505,yes,2026-11-16,7,4,8,search
+2026-11-09,10:00,30301,Southeast,camp stove,B0SYNTH505,yes,2026-11-16,7,4,8,search
+2026-11-09,10:00,60601,Midwest,camp stove,B0SYNTH505,yes,2026-11-16,7,4,8,search
+2026-11-09,10:00,75201,South Central,camp stove,B0SYNTH505,yes,2026-11-16,7,4,8,search
+2026-11-09,10:00,90001,Southwest,camp stove,B0SYNTH505,yes,2026-11-16,7,4,8,search
+2026-11-09,10:00,98101,Northwest,camp stove,B0SYNTH505,yes,2026-11-16,7,4,8,search
+2026-10-20,10:00,10001,Northeast,camp pillow,B0SYNTH506,yes,2026-10-24,4,4,7,search
+2026-10-20,10:00,30301,Southeast,camp pillow,B0SYNTH506,yes,2026-10-24,4,4,7,search
+2026-10-20,10:00,60601,Midwest,camp pillow,B0SYNTH506,yes,2026-10-24,4,4,7,search
+2026-10-20,10:00,75201,South Central,camp pillow,B0SYNTH506,yes,2026-10-24,4,4,7,search
+2026-10-20,10:00,90001,Southwest,camp pillow,B0SYNTH506,yes,2026-10-24,4,4,7,search
+2026-10-20,10:00,98101,Northwest,camp pillow,B0SYNTH506,yes,2026-10-24,4,4,7,search
+2026-10-27,10:00,10001,Northeast,camp pillow,B0SYNTH506,yes,2026-10-31,4,4,7,search
+2026-10-27,10:00,30301,Southeast,camp pillow,B0SYNTH506,yes,2026-10-31,4,4,7,search
+2026-10-27,10:00,60601,Midwest,camp pillow,B0SYNTH506,yes,2026-10-31,4,4,7,search
+2026-10-27,10:00,75201,South Central,camp pillow,B0SYNTH506,yes,2026-10-31,4,4,7,search
+2026-10-27,10:00,90001,Southwest,camp pillow,B0SYNTH506,yes,2026-10-31,4,4,7,search
+2026-10-27,10:00,98101,Northwest,camp pillow,B0SYNTH506,yes,2026-10-31,4,4,7,search
+2026-11-03,10:00,10001,Northeast,camp pillow,B0SYNTH506,yes,2026-11-07,4,7,7,search
+2026-11-03,10:00,30301,Southeast,camp pillow,B0SYNTH506,yes,2026-11-07,4,7,7,search
+2026-11-03,10:00,60601,Midwest,camp pillow,B0SYNTH506,yes,2026-11-07,4,7,7,search
+2026-11-03,10:00,75201,South Central,camp pillow,B0SYNTH506,yes,2026-11-07,4,7,7,search
+2026-11-03,10:00,90001,Southwest,camp pillow,B0SYNTH506,yes,2026-11-07,4,7,7,search
+2026-11-03,10:00,98101,Northwest,camp pillow,B0SYNTH506,yes,2026-11-07,4,7,7,search
+2026-11-06,10:00,10001,Northeast,camp pillow,B0SYNTH506,yes,2026-11-10,4,7,7,search
+2026-11-06,10:00,30301,Southeast,camp pillow,B0SYNTH506,yes,2026-11-10,4,7,7,search
+2026-11-06,10:00,60601,Midwest,camp pillow,B0SYNTH506,yes,2026-11-10,4,7,7,search
+2026-11-06,10:00,75201,South Central,camp pillow,B0SYNTH506,yes,2026-11-10,4,7,7,search
+2026-11-06,10:00,90001,Southwest,camp pillow,B0SYNTH506,yes,2026-11-10,4,7,7,search
+2026-11-06,10:00,98101,Northwest,camp pillow,B0SYNTH506,yes,2026-11-10,4,7,7,search
+2026-11-09,10:00,10001,Northeast,camp pillow,B0SYNTH506,yes,2026-11-13,4,7,7,search
+2026-11-09,10:00,30301,Southeast,camp pillow,B0SYNTH506,yes,2026-11-13,4,7,7,search
+2026-11-09,10:00,60601,Midwest,camp pillow,B0SYNTH506,yes,2026-11-13,4,7,7,search
+2026-11-09,10:00,75201,South Central,camp pillow,B0SYNTH506,yes,2026-11-13,4,7,7,search
+2026-11-09,10:00,90001,Southwest,camp pillow,B0SYNTH506,yes,2026-11-13,4,7,7,search
+2026-11-09,10:00,98101,Northwest,camp pillow,B0SYNTH506,yes,2026-11-13,4,7,7,search
+2026-10-20,10:00,10001,Northeast,sleeping pad,B0SYNTH507,yes,2026-10-23,3,5,8,search
+2026-10-20,10:00,30301,Southeast,sleeping pad,B0SYNTH507,yes,2026-10-23,3,5,8,search
+2026-10-20,10:00,60601,Midwest,sleeping pad,B0SYNTH507,yes,2026-10-23,3,5,8,search
+2026-10-20,10:00,75201,South Central,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-10-20,10:00,90001,Southwest,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-10-20,10:00,98101,Northwest,sleeping pad,B0SYNTH507,yes,2026-10-23,3,5,8,product_page
+2026-10-27,10:00,10001,Northeast,sleeping pad,B0SYNTH507,yes,2026-10-30,3,5,8,search
+2026-10-27,10:00,30301,Southeast,sleeping pad,B0SYNTH507,yes,2026-10-30,3,5,8,search
+2026-10-27,10:00,60601,Midwest,sleeping pad,B0SYNTH507,yes,2026-10-30,3,5,8,search
+2026-10-27,10:00,75201,South Central,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-10-27,10:00,90001,Southwest,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-10-27,10:00,98101,Northwest,sleeping pad,B0SYNTH507,yes,2026-10-30,3,5,8,product_page
+2026-11-03,10:00,10001,Northeast,sleeping pad,B0SYNTH507,yes,2026-11-06,3,5,8,search
+2026-11-03,10:00,30301,Southeast,sleeping pad,B0SYNTH507,yes,,See options,5,8,search
+2026-11-03,10:00,60601,Midwest,sleeping pad,B0SYNTH507,yes,2026-11-06,3,5,8,search
+2026-11-03,10:00,75201,South Central,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-11-03,10:00,90001,Southwest,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-11-03,10:00,98101,Northwest,sleeping pad,B0SYNTH507,yes,2026-11-06,3,5,8,product_page
+2026-11-06,10:00,10001,Northeast,sleeping pad,B0SYNTH507,yes,2026-11-09,3,5,8,search
+2026-11-06,10:00,30301,Southeast,sleeping pad,B0SYNTH507,yes,2026-11-09,3,5,8,search
+2026-11-06,10:00,60601,Midwest,sleeping pad,B0SYNTH507,yes,2026-11-09,3,5,3,search
+2026-11-06,10:00,75201,South Central,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-11-06,10:00,90001,Southwest,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-11-06,10:00,98101,Northwest,sleeping pad,B0SYNTH507,yes,2026-11-09,3,5,8,product_page
+2026-11-09,10:00,10001,Northeast,sleeping pad,B0SYNTH507,yes,2026-11-12,3,5,8,search
+2026-11-09,10:00,30301,Southeast,sleeping pad,B0SYNTH507,yes,2026-11-12,3,5,8,search
+2026-11-09,10:00,60601,Midwest,sleeping pad,B0SYNTH507,yes,2026-11-12,3,5,8,search
+2026-11-09,10:00,75201,South Central,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-11-09,10:00,90001,Southwest,sleeping pad,B0SYNTH507,no,,,5,8,search
+2026-11-09,10:00,98101,Northwest,sleeping pad,B0SYNTH507,yes,2026-11-12,3,5,8,product_page
+2026-10-20,10:00,10001,Northeast,camp mug,B0SYNTH508,yes,2026-10-22,2,9,8,search
+2026-10-20,10:00,30301,Southeast,camp mug,B0SYNTH508,yes,2026-10-22,2,9,8,search
+2026-10-20,10:00,60601,Midwest,camp mug,B0SYNTH508,yes,2026-10-22,2,9,8,search
+2026-10-20,10:00,75201,South Central,camp mug,B0SYNTH508,yes,2026-10-22,2,9,8,search
+2026-10-20,10:00,90001,Southwest,camp mug,B0SYNTH508,yes,2026-10-25,5,9,8,search
+2026-10-20,10:00,98101,Northwest,camp mug,B0SYNTH508,yes,2026-10-25,5,9,8,search
+2026-10-27,10:00,10001,Northeast,camp mug,B0SYNTH508,yes,2026-10-29,2,9,8,search
+2026-10-27,10:00,30301,Southeast,camp mug,B0SYNTH508,yes,2026-10-29,2,9,8,search
+2026-10-27,10:00,60601,Midwest,camp mug,B0SYNTH508,yes,2026-10-29,2,9,8,search
+2026-10-27,10:00,75201,South Central,camp mug,B0SYNTH508,yes,2026-10-29,2,9,8,search
+2026-10-27,10:00,90001,Southwest,camp mug,B0SYNTH508,yes,2026-11-01,5,9,8,search
+2026-10-27,10:00,98101,Northwest,camp mug,B0SYNTH508,yes,2026-11-01,5,9,8,search
+2026-11-03,10:00,10001,Northeast,camp mug,B0SYNTH508,yes,2026-11-05,2,9,8,search
+2026-11-03,10:00,30301,Southeast,camp mug,B0SYNTH508,yes,2026-11-05,2,9,8,search
+2026-11-03,10:00,60601,Midwest,camp mug,B0SYNTH508,yes,2026-11-05,2,9,8,search
+2026-11-03,10:00,75201,South Central,camp mug,B0SYNTH508,yes,2026-11-05,2,9,8,search
+2026-11-03,10:00,90001,Southwest,camp mug,B0SYNTH508,yes,2026-11-08,5,9,8,search
+2026-11-03,10:00,98101,Northwest,camp mug,B0SYNTH508,yes,2026-11-08,5,9,8,search
+2026-11-06,10:00,10001,Northeast,camp mug,B0SYNTH508,yes,2026-11-08,2,9,8,search
+2026-11-06,10:00,30301,Southeast,camp mug,B0SYNTH508,yes,2026-11-08,2,9,8,search
+2026-11-06,10:00,60601,Midwest,camp mug,B0SYNTH508,yes,2026-11-08,2,9,8,search
+2026-11-06,10:00,75201,South Central,camp mug,B0SYNTH508,yes,2026-11-08,2,9,8,search
+2026-11-06,10:00,90001,Southwest,camp mug,B0SYNTH508,yes,2026-11-11,5,9,8,search
+2026-11-06,10:00,98101,Northwest,camp mug,B0SYNTH508,yes,2026-11-11,5,9,8,search
+2026-11-09,10:00,10001,Northeast,camp mug,B0SYNTH508,yes,2026-11-11,2,9,8,search
+2026-11-09,10:00,30301,Southeast,camp mug,B0SYNTH508,yes,2026-11-11,2,9,8,search
+2026-11-09,10:00,60601,Midwest,camp mug,B0SYNTH508,yes,2026-11-11,2,9,8,search
+2026-11-09,10:00,75201,South Central,camp mug,B0SYNTH508,yes,2026-11-11,2,9,8,search
+2026-11-09,10:00,90001,Southwest,camp mug,B0SYNTH508,yes,2026-11-14,5,9,8,search
+2026-11-09,10:00,98101,Northwest,camp mug,B0SYNTH508,yes,2026-11-14,5,9,8,search
+2026-10-20,10:00,10001,Northeast,tent stakes,B0SYNTH509,yes,2026-10-23,3,4,8,search
+2026-10-20,10:00,30301,Southeast,tent stakes,B0SYNTH509,yes,2026-10-23,3,4,8,search
+2026-10-20,10:00,60601,Midwest,tent stakes,B0SYNTH509,yes,2026-10-23,3,4,8,search
+2026-10-20,10:00,75201,South Central,tent stakes,B0SYNTH509,yes,2026-10-23,3,4,8,search
+2026-10-20,10:00,90001,Southwest,tent stakes,B0SYNTH509,yes,2026-10-23,3,4,8,search
+2026-10-20,10:00,98101,Northwest,tent stakes,B0SYNTH509,yes,2026-10-23,3,4,8,search
+2026-10-27,10:00,10001,Northeast,tent stakes,B0SYNTH509,yes,2026-10-30,3,4,8,search
+2026-10-27,10:00,30301,Southeast,tent stakes,B0SYNTH509,yes,2026-10-30,3,4,8,search
+2026-10-27,10:00,60601,Midwest,tent stakes,B0SYNTH509,yes,2026-10-30,3,4,8,search
+2026-10-27,10:00,75201,South Central,tent stakes,B0SYNTH509,yes,2026-10-30,3,4,8,search
+2026-10-27,10:00,90001,Southwest,tent stakes,B0SYNTH509,yes,2026-10-30,3,4,8,search
+2026-10-27,10:00,98101,Northwest,tent stakes,B0SYNTH509,yes,2026-10-30,3,4,8,search
+2026-11-03,10:00,10001,Northeast,tent stakes,B0SYNTH509,yes,2026-11-06,3,4,8,search
+2026-11-03,10:00,30301,Southeast,tent stakes,B0SYNTH509,yes,2026-11-06,3,4,8,search
+2026-11-03,10:00,60601,Midwest,tent stakes,B0SYNTH509,yes,2026-11-06,3,4,8,search
+2026-11-03,10:00,75201,South Central,tent stakes,B0SYNTH509,yes,2026-11-06,3,4,8,search
+2026-11-03,10:00,90001,Southwest,tent stakes,B0SYNTH509,yes,2026-11-06,3,4,8,search
+2026-11-03,10:00,98101,Northwest,tent stakes,B0SYNTH509,yes,2026-11-06,3,4,8,search
+2026-11-06,10:00,10001,Northeast,tent stakes,B0SYNTH509,yes,2026-11-09,3,4,8,search
+2026-11-06,10:00,30301,Southeast,tent stakes,B0SYNTH509,yes,2026-11-09,3,4,8,search
+2026-11-06,10:00,60601,Midwest,tent stakes,B0SYNTH509,yes,2026-11-09,3,4,8,search
+2026-11-06,10:00,75201,South Central,tent stakes,B0SYNTH509,yes,2026-11-09,3,4,8,search
+2026-11-06,10:00,90001,Southwest,tent stakes,B0SYNTH509,yes,2026-11-09,3,4,8,search
+2026-11-06,10:00,98101,Northwest,tent stakes,B0SYNTH509,yes,2026-11-09,3,4,8,search
+2026-11-09,10:00,10001,Northeast,tent stakes,B0SYNTH509,yes,2026-11-17,8,4,8,search
+2026-11-09,10:00,30301,Southeast,tent stakes,B0SYNTH509,yes,2026-11-17,8,4,8,search
+2026-11-09,10:00,60601,Midwest,tent stakes,B0SYNTH509,yes,2026-11-17,8,4,8,search
+2026-11-09,10:00,75201,South Central,tent stakes,B0SYNTH509,yes,2026-11-17,8,4,8,search
+2026-11-09,10:00,90001,Southwest,tent stakes,B0SYNTH509,yes,2026-11-17,8,4,8,search
+2026-11-09,10:00,98101,Northwest,tent stakes,B0SYNTH509,yes,2026-11-17,8,4,8,search
+2026-10-13,10:00,10001,Northeast,camp towel,B0SYNTH510,yes,2026-10-20,7,5,8,search
+2026-10-13,10:00,30301,Southeast,camp towel,B0SYNTH510,yes,2026-10-20,7,5,8,search
+2026-10-13,10:00,60601,Midwest,camp towel,B0SYNTH510,yes,2026-10-20,7,5,8,search
+2026-10-13,10:00,75201,South Central,camp towel,B0SYNTH510,yes,2026-10-20,7,5,8,search
+2026-10-13,10:00,90001,Southwest,camp towel,B0SYNTH510,yes,2026-10-20,7,5,8,search
+2026-10-13,10:00,98101,Northwest,camp towel,B0SYNTH510,yes,2026-10-20,7,5,8,search
+2026-10-20,10:00,10001,Northeast,camp towel,B0SYNTH510,yes,2026-10-27,7,5,8,search
+2026-10-20,10:00,30301,Southeast,camp towel,B0SYNTH510,yes,2026-10-27,7,5,8,search
+2026-10-20,10:00,60601,Midwest,camp towel,B0SYNTH510,yes,2026-10-27,7,5,8,search
+2026-10-20,10:00,75201,South Central,camp towel,B0SYNTH510,yes,2026-10-27,7,5,8,search
+2026-10-20,10:00,90001,Southwest,camp towel,B0SYNTH510,yes,2026-10-27,7,5,8,search
+2026-10-20,10:00,98101,Northwest,camp towel,B0SYNTH510,yes,2026-10-27,7,5,8,search
+2026-10-27,10:00,10001,Northeast,camp towel,B0SYNTH510,yes,2026-10-29,2,5,8,search
+2026-10-27,10:00,30301,Southeast,camp towel,B0SYNTH510,yes,2026-10-29,2,5,8,search
+2026-10-27,10:00,60601,Midwest,camp towel,B0SYNTH510,yes,2026-10-29,2,5,8,search
+2026-10-27,10:00,75201,South Central,camp towel,B0SYNTH510,yes,2026-10-29,2,5,8,search
+2026-10-27,10:00,90001,Southwest,camp towel,B0SYNTH510,yes,2026-10-29,2,5,8,search
+2026-10-27,10:00,98101,Northwest,camp towel,B0SYNTH510,yes,2026-10-29,2,5,8,search
+2026-11-03,10:00,10001,Northeast,camp towel,B0SYNTH510,yes,2026-11-05,2,5,8,search
+2026-11-03,10:00,30301,Southeast,camp towel,B0SYNTH510,yes,2026-11-05,2,5,8,search
+2026-11-03,10:00,60601,Midwest,camp towel,B0SYNTH510,yes,2026-11-05,2,5,8,search
+2026-11-03,10:00,75201,South Central,camp towel,B0SYNTH510,yes,2026-11-05,2,5,8,search
+2026-11-03,10:00,90001,Southwest,camp towel,B0SYNTH510,yes,2026-11-05,2,5,8,search
+2026-11-03,10:00,98101,Northwest,camp towel,B0SYNTH510,yes,2026-11-05,2,5,8,search
+2026-11-06,10:00,10001,Northeast,camp towel,B0SYNTH510,yes,2026-11-08,2,5,8,search
+2026-11-06,10:00,30301,Southeast,camp towel,B0SYNTH510,yes,2026-11-08,2,5,8,search
+2026-11-06,10:00,60601,Midwest,camp towel,B0SYNTH510,yes,2026-11-08,2,5,8,search
+2026-11-06,10:00,75201,South Central,camp towel,B0SYNTH510,yes,2026-11-08,2,5,8,search
+2026-11-06,10:00,90001,Southwest,camp towel,B0SYNTH510,yes,2026-11-08,2,5,8,search
+2026-11-06,10:00,98101,Northwest,camp towel,B0SYNTH510,yes,2026-11-08,2,5,8,search
+2026-11-09,10:00,10001,Northeast,camp towel,B0SYNTH510,yes,2026-11-11,2,5,8,search
+2026-11-09,10:00,30301,Southeast,camp towel,B0SYNTH510,yes,2026-11-11,2,5,8,search
+2026-11-09,10:00,60601,Midwest,camp towel,B0SYNTH510,yes,2026-11-11,2,5,8,search
+2026-11-09,10:00,75201,South Central,camp towel,B0SYNTH510,yes,2026-11-11,2,5,8,search
+2026-11-09,10:00,90001,Southwest,camp towel,B0SYNTH510,yes,2026-11-11,2,5,8,search
+2026-11-09,10:00,98101,Northwest,camp towel,B0SYNTH510,yes,2026-11-11,2,5,8,search
