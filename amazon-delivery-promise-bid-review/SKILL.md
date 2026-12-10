@@ -30,6 +30,7 @@ This skill never changes an account. Every row is a proposal that needs explicit
 
 - Sponsored Products bids, budgets, and placement adjustments apply to every shopper nationally. There is no setting for delivery speed, ZIP code, state, or region. Never propose one, and never describe a workaround as if it were one.
 - A regional gap is an inventory problem first. The ads lever for regions sits outside Sponsored Products (for example Amazon DSP location controls); this skill only raises it as an `investigate` row.
+- Checked in December 2026 against Amazon's own [Sponsored Products best practices guide](https://advertising.amazon.com/library/guides/sponsored-products-best-practices): it lists keyword, product, category, and negative targeting plus placement bid adjustments, and no location or delivery-speed option. Amazon's self-service display ads for businesses that do not sell in the Amazon store do accept locations (postal codes, cities, states); that is a different product and does not advertise a listing.
 - Platform features change. If the operator says Amazon has added a delivery or location control, ask for the help page or a screenshot before using it.
 
 ## Required Inputs
@@ -92,7 +93,7 @@ Action types: `delivery_test_up`, `delivery_pullback`, `prioritize`, `inventory_
 
 1. Establish coverage: ad window and T-3 end, promise source, ZIP codes and regions, check days, competitors read per check, earlier checks, target ACoS, margins, roles, budget pressure, inventory.
 2. Convert every promise to days. Compute `gap_days` and the status per ZIP code and check.
-3. Per ASIN and keyword: position on the latest checks, change against the earlier checks, change date, settled days after the change.
+3. Per ASIN and keyword: position on the latest checks, change against the earlier checks, change date, settled days after the change. When the checks are in a CSV and Python is available, run `scripts/delivery_position.py --checks <file> --window-start <date> --window-end <date>` for steps 2 and 3 and use its figures; it applies the formulas in the rules file and prints JSON. Without Python, apply the formulas by hand. The script does the arithmetic only; steps 4 to 6 stay with you.
 4. Compute CVR, average CPC, RPC, affordable CPC, and CPC vs affordable per keyword from the ad report.
 5. Apply gates in order: coverage, regional gap, protected role, change, settled days after change, sample threshold for the direction, band, budget and inventory (increases only).
 6. Size each test step, set readiness, approval text, preflight, readback, and monitoring per row.

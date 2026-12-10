@@ -18,6 +18,8 @@ All data is synthetic. The brand `Fernhollow` and the ASINs `B0SYNTH501` to `B0S
 
 Latest checks are 2026-11-03, 11-06, and 11-09 (the 7 days ending on the most recent check). Earlier checks are 2026-10-20 and 10-27.
 
+A second file, `sample-data/edge-cases/delivery-checks-edge.csv`, holds six keywords with uneven data (an unstable position, a change on the competitors' side, a product not found in some ZIP codes, a region that is slower but still ahead, a move on the last check day only, and a change that settled 14 days ago). Its expected results are in `sample-data/edge-cases/README.md`. The prompt in this pack does not use it.
+
 ## Derived Values
 
 Delivery position on the latest checks:
