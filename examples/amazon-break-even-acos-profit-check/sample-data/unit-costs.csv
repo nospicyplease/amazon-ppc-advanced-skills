@@ -1,0 +1,6 @@
+sku,asin,product,cogs_landed_per_unit,inbound_shipping_per_unit,cost_source,cost_date
+LM-BOARD-L,B0SYNTH901,Larchmere bamboo cutting board large,7.20,0.80,supplier invoice PO-2210,2026-09-15
+LM-BOARD-M,B0SYNTH902,Larchmere bamboo cutting board medium,5.40,0.60,supplier invoice PO-2210,2026-09-15
+LM-BOARD-XL-END,B0SYNTH903,Larchmere end-grain butcher block XL,6.80,0.70,supplier invoice PO-2241,2026-09-20
+LM-GLASS-2PK,B0SYNTH904,Larchmere tempered glass cutting boards 2-pack,5.10,0.50,supplier invoice PO-2198,2026-08-30
+LM-SHARP-1,B0SYNTH905,Larchmere 2-stage knife sharpener,,,,

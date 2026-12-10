@@ -102,6 +102,10 @@ Installing these open-source skills is separate from connecting Live Ads MCP. If
 To smoke-test the live review skill after install:
 
 ```text
+Use $amazon-break-even-acos-profit-check to work out break-even ACoS and profit after ads per SKU from my Flat File V2 settlement report, the ads report for the same dates, and my COGS and inbound cost per SKU. Leave out taxes and the settlement's advertising line, count refunds and coupons, keep unsplit Sponsored Brands spend unallocated, and tell me which SKUs lose money because of ads and which lose money before ads. Do not change anything.
+```
+
+```text
 Use $amazon-post-change-learning-review to check whether the bid, budget, placement, and negative changes in my change log worked. Target ACoS 25%. Read back each change against today's bulk export, compare equal windows before and after each change day on settled data, flag overlapping changes, and propose keep, revert, or next-step rows only. Do not execute anything.
 ```
 

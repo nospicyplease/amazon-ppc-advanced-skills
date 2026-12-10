@@ -11,6 +11,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Performance drop: `amazon-ads-performance-drop-diagnosis`.
    - Growth review: `amazon-growth-opportunity-finder`.
    - Search-term harvest: `amazon-search-term-harvest-planner`.
+   - Break-even ACoS and profit after ads per SKU: `amazon-break-even-acos-profit-check`.
    - Wasted spend: `amazon-wasted-spend-triage`.
    - Budget reallocation: `amazon-budget-reallocation-planner`.
    - Bid check: `amazon-revenue-per-click-bid-check`.
@@ -156,6 +157,10 @@ Use it to:
 - Leave brand defense, rank defense, and launch campaigns alone unless there is a stated reason and a risk note.
 
 Carry its rows into Step 4 with their execution sequence: decreases read back before increases.
+
+### Optional: Set Break-Even ACoS From Real Costs
+
+Run or apply `amazon-break-even-acos-profit-check` when break-even ACoS or margin per ASIN is missing or is a list-price guess, or the operator asks which products lose money after ads. Use its break-even ACoS per SKU as the margin input for Steps 3c, 3d, and 3e, and do not plan ad scale on a SKU it marks `losing_before_ads`.
 
 ### Optional Step 3e: Check Bids Against Revenue Per Click
 
