@@ -11,6 +11,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Performance drop: `amazon-ads-performance-drop-diagnosis`.
    - Growth review: `amazon-growth-opportunity-finder`.
    - Search-term harvest: `amazon-search-term-harvest-planner`.
+   - Break-even ACoS and profit after ads per SKU: `amazon-break-even-acos-profit-check`.
    - Wasted spend: `amazon-wasted-spend-triage`.
    - Budget reallocation: `amazon-budget-reallocation-planner`.
    - Bid check: `amazon-revenue-per-click-bid-check`.
@@ -18,6 +19,7 @@ Use this path when the user provides CSVs, pasted tables, screenshots, or summar
    - Did last cycle's changes work: `amazon-post-change-learning-review`.
    - AI prompt ads: `amazon-prompt-ads-audit`.
    - Legacy report pages going away, or legacy and unified numbers disagree: `amazon-ads-report-migration-check`.
+   - Delivery promise got faster or slower: `amazon-delivery-promise-bid-review`.
    - Unified plan: `amazon-account-growth-operating-system`.
 3. State missing data and confidence limits before recommendations.
 4. Produce approval-ready action rows, not live writes.
@@ -157,6 +159,10 @@ Use it to:
 
 Carry its rows into Step 4 with their execution sequence: decreases read back before increases.
 
+### Optional: Set Break-Even ACoS From Real Costs
+
+Run or apply `amazon-break-even-acos-profit-check` when break-even ACoS or margin per ASIN is missing or is a list-price guess, or the operator asks which products lose money after ads. Use its break-even ACoS per SKU as the margin input for Steps 3c, 3d, and 3e, and do not plan ad scale on a SKU it marks `losing_before_ads`.
+
 ### Optional Step 3e: Check Bids Against Revenue Per Click
 
 Run or apply `amazon-revenue-per-click-bid-check` when ACoS is off target on specific keywords, or the operator asks whether bids are too high or too low.
@@ -192,6 +198,18 @@ Use it to:
 - Hand campaigns whose non-prompt traffic is also above break-even to Step 3e and wasted-spend triage.
 
 Carry its rows into Step 4. A prompt pause and a bid change on the same campaign in one cycle make the 7-day check hard to read; say which one the monitoring measures.
+
+### Optional Step 3h: Review Delivery Promise
+
+Run or apply `amazon-delivery-promise-bid-review` when the delivery promise changed (a stockout, a fulfilment switch, new regional stock), the operator wants to bid by delivery speed, or one region looks slow.
+
+Use it to:
+
+- Compare the promise for each advertised ASIN with the other organic top 10 results per keyword and ZIP code.
+- Propose one capped test step only where the promise changed inside the ad window; leave stable promises to Step 3e.
+- Turn a regional gap into an inventory question, with increases blocked while it is open.
+
+Carry its rows into Step 4. Do not stack a delivery test step and a bid-check change on the same keyword in one cycle.
 
 ### Step 4: Orchestrate The Account
 

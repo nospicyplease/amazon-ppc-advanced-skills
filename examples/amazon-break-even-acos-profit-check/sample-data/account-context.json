@@ -1,0 +1,19 @@
+{
+  "_note": "Synthetic fixture. Brand, SKUs, ASINs, order IDs, and all numbers are invented.",
+  "account": "example_us",
+  "marketplace": "US",
+  "currency": "USD",
+  "window": {"start": "2026-10-29", "end": "2026-11-26", "days": 29, "pulled_on": "2026-12-01", "note": "Two full settlement periods. Ends on Thanksgiving, before Black Friday. Ads report covers the same dates with 7-day attribution."},
+  "target_acos": 0.30,
+  "branded_terms": ["larchmere"],
+  "products": [
+    {"sku": "LM-BOARD-L", "asin": "B0SYNTH901", "role": "scale", "price": 34.99},
+    {"sku": "LM-BOARD-M", "asin": "B0SYNTH902", "role": "scale", "price": 24.99, "note": "Customer reviews mention warping after washing."},
+    {"sku": "LM-BOARD-XL-END", "asin": "B0SYNTH903", "role": "launch", "price": 29.99, "launch_date": "2026-10-01", "launch_stop_loss_acos": 0.60},
+    {"sku": "LM-GLASS-2PK", "asin": "B0SYNTH904", "role": "scale", "price": 14.99, "coupon": {"id": "LM-COUPON-3OFF", "amount": 3.00, "start": "2026-10-20", "end": "2026-12-31"}},
+    {"sku": "LM-SHARP-1", "asin": "B0SYNTH905", "role": "scale", "price": 19.99}
+  ],
+  "returns": "Returned units are not resold (inspection cost exceeds value).",
+  "sb_campaigns": [{"campaign_id": "C-9010", "advertises": ["B0SYNTH901", "B0SYNTH902"], "note": "No purchased-product report pulled, so SB sales and spend are not split by ASIN."}],
+  "missing": ["sb_purchased_product_report", "cogs_LM-SHARP-1", "storage_fee_report_by_sku", "business_report_sessions"]
+}

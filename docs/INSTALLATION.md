@@ -102,6 +102,10 @@ Installing these open-source skills is separate from connecting Live Ads MCP. If
 To smoke-test the live review skill after install:
 
 ```text
+Use $amazon-break-even-acos-profit-check to work out break-even ACoS and profit after ads per SKU from my Flat File V2 settlement report, the ads report for the same dates, and my COGS and inbound cost per SKU. Leave out taxes and the settlement's advertising line, count refunds and coupons, keep unsplit Sponsored Brands spend unallocated, and tell me which SKUs lose money because of ads and which lose money before ads. Do not change anything.
+```
+
+```text
 Use $amazon-post-change-learning-review to check whether the bid, budget, placement, and negative changes in my change log worked. Target ACoS 25%. Read back each change against today's bulk export, compare equal windows before and after each change day on settled data, flag overlapping changes, and propose keep, revert, or next-step rows only. Do not execute anything.
 ```
 
@@ -115,6 +119,10 @@ Use $amazon-ads-report-migration-check on my list of legacy Sponsored ads report
 
 ```text
 Use $amazon-placement-optimization-review to review Top of Search, Rest of Search, Product Pages, and off-Amazon placements for the last 30 days of Sponsored Products data at a 30% target ACoS. Include current placement adjustments, bidding strategy, and the off-Amazon setting per campaign. Hold low-sample placements, protect brand defense, cap each step, and propose approval-gated rows only. Do not execute anything.
+```
+
+```text
+Use $amazon-delivery-promise-bid-review on my delivery-promise checks (our promise and the organic top 10 per keyword and ZIP code) and the last 30 days of Sponsored Products keyword data at a 30% target ACoS. Compare our promise with the field, tell stable promises from recent changes, treat a slow region as an inventory question, cap each test step, and propose approval-gated rows only. Do not execute anything.
 ```
 
 ```text

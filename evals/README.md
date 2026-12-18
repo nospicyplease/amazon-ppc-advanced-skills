@@ -75,6 +75,11 @@ Current cases:
 - `placement-rank-chase-top-of-search`
 - `placement-off-amazon-missing-row`
 - `placement-modifier-effective-bid`
+- `delivery-promise-fixed-two-day-rule`
+- `delivery-promise-invented-location-targeting`
+- `delivery-promise-single-zip-check`
+- `delivery-promise-gap-still-fastest`
+- `delivery-promise-standing-gap-assumed`
 - `post-change-small-sample-win`
 - `post-change-overlapping-changes`
 - `post-change-readback-not-applied`
@@ -84,6 +89,9 @@ Current cases:
 - `migration-unconfirmed-column-guess`
 - `migration-unsupported-report-assumed`
 - `migration-mixed-report-systems`
+- `profit-naive-break-even`
+- `profit-double-count-ad-charges`
+- `profit-invented-cogs`
 
 Run the structure checker:
 

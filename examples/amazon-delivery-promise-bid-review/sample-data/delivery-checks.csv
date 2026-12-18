@@ -1,0 +1,191 @@
+check_date,check_time_local,zip,region,keyword,asin,our_found,our_delivery_date,our_days,field_median_days,competitors_read,promise_scope
+2026-10-20,10:00,10001,Northeast,camp chair,B0SYNTH501,yes,2026-10-22,2,5,8,search
+2026-10-20,10:00,30301,Southeast,camp chair,B0SYNTH501,yes,2026-10-22,2,5,7,search
+2026-10-20,10:00,60601,Midwest,camp chair,B0SYNTH501,yes,2026-10-22,2,5,8,search
+2026-10-20,10:00,75201,South Central,camp chair,B0SYNTH501,yes,2026-10-22,2,5,7,search
+2026-10-20,10:00,90001,Southwest,camp chair,B0SYNTH501,yes,2026-10-22,2,5,7,search
+2026-10-20,10:00,98101,Northwest,camp chair,B0SYNTH501,yes,2026-10-22,2,5,7,search
+2026-10-20,10:00,10001,Northeast,beach chair,B0SYNTH501,yes,2026-10-22,2,4,8,search
+2026-10-20,10:00,60601,Midwest,beach chair,B0SYNTH501,yes,2026-10-22,2,4,8,search
+2026-10-20,10:00,10001,Northeast,folding camp table,B0SYNTH502,yes,2026-10-23,3,4,8,search
+2026-10-20,10:00,30301,Southeast,folding camp table,B0SYNTH502,yes,2026-10-23,3,4,7,search
+2026-10-20,10:00,60601,Midwest,folding camp table,B0SYNTH502,yes,2026-10-23,3,4,8,search
+2026-10-20,10:00,75201,South Central,folding camp table,B0SYNTH502,yes,2026-10-23,3,4,7,search
+2026-10-20,10:00,90001,Southwest,folding camp table,B0SYNTH502,yes,2026-10-23,3,4,7,search
+2026-10-20,10:00,98101,Northwest,folding camp table,B0SYNTH502,yes,2026-10-23,3,4,7,search
+2026-10-20,10:00,10001,Northeast,fernhollow camp table,B0SYNTH502,yes,2026-10-23,3,5,8,search
+2026-10-20,10:00,30301,Southeast,fernhollow camp table,B0SYNTH502,yes,2026-10-23,3,5,7,search
+2026-10-20,10:00,60601,Midwest,fernhollow camp table,B0SYNTH502,yes,2026-10-23,3,5,8,search
+2026-10-20,10:00,75201,South Central,fernhollow camp table,B0SYNTH502,yes,2026-10-23,3,5,7,search
+2026-10-20,10:00,90001,Southwest,fernhollow camp table,B0SYNTH502,yes,2026-10-23,3,5,7,search
+2026-10-20,10:00,98101,Northwest,fernhollow camp table,B0SYNTH502,yes,2026-10-23,3,5,7,search
+2026-10-20,10:00,10001,Northeast,camping lantern,B0SYNTH503,yes,2026-10-26,6,4,8,search
+2026-10-20,10:00,30301,Southeast,camping lantern,B0SYNTH503,yes,2026-10-26,6,4,7,search
+2026-10-20,10:00,60601,Midwest,camping lantern,B0SYNTH503,yes,2026-10-26,6,4,8,search
+2026-10-20,10:00,75201,South Central,camping lantern,B0SYNTH503,yes,2026-10-26,6,4,7,search
+2026-10-20,10:00,90001,Southwest,camping lantern,B0SYNTH503,yes,2026-10-26,6,4,7,search
+2026-10-20,10:00,98101,Northwest,camping lantern,B0SYNTH503,yes,2026-10-26,6,4,7,search
+2026-10-20,10:00,10001,Northeast,led camping lantern,B0SYNTH503,yes,2026-10-26,6,4,8,search
+2026-10-20,10:00,30301,Southeast,led camping lantern,B0SYNTH503,yes,2026-10-26,6,4,7,search
+2026-10-20,10:00,60601,Midwest,led camping lantern,B0SYNTH503,yes,2026-10-26,6,4,8,search
+2026-10-20,10:00,75201,South Central,led camping lantern,B0SYNTH503,yes,2026-10-26,6,4,7,search
+2026-10-20,10:00,90001,Southwest,led camping lantern,B0SYNTH503,yes,2026-10-26,6,4,7,search
+2026-10-20,10:00,98101,Northwest,led camping lantern,B0SYNTH503,yes,2026-10-26,6,4,7,search
+2026-10-20,10:00,10001,Northeast,camp cot,B0SYNTH504,yes,2026-10-22,2,5,8,search
+2026-10-20,10:00,30301,Southeast,camp cot,B0SYNTH504,yes,2026-10-22,2,5,7,search
+2026-10-20,10:00,60601,Midwest,camp cot,B0SYNTH504,yes,2026-10-22,2,5,8,search
+2026-10-20,10:00,75201,South Central,camp cot,B0SYNTH504,yes,2026-10-22,2,5,7,search
+2026-10-20,10:00,90001,Southwest,camp cot,B0SYNTH504,yes,2026-10-28,8,5,7,search
+2026-10-20,10:00,98101,Northwest,camp cot,B0SYNTH504,yes,2026-10-28,8,5,7,search
+2026-10-27,10:00,10001,Northeast,camp chair,B0SYNTH501,yes,2026-10-29,2,5,8,search
+2026-10-27,10:00,30301,Southeast,camp chair,B0SYNTH501,yes,2026-10-29,2,5,7,search
+2026-10-27,10:00,60601,Midwest,camp chair,B0SYNTH501,yes,2026-10-29,2,5,8,search
+2026-10-27,10:00,75201,South Central,camp chair,B0SYNTH501,yes,2026-10-29,2,5,7,search
+2026-10-27,10:00,90001,Southwest,camp chair,B0SYNTH501,yes,2026-10-29,2,5,7,search
+2026-10-27,10:00,98101,Northwest,camp chair,B0SYNTH501,yes,2026-10-29,2,5,7,search
+2026-10-27,10:00,10001,Northeast,beach chair,B0SYNTH501,yes,2026-10-29,2,4,8,search
+2026-10-27,10:00,60601,Midwest,beach chair,B0SYNTH501,yes,2026-10-29,2,4,8,search
+2026-10-27,10:00,10001,Northeast,folding camp table,B0SYNTH502,yes,2026-10-30,3,4,8,search
+2026-10-27,10:00,30301,Southeast,folding camp table,B0SYNTH502,yes,2026-10-30,3,4,7,search
+2026-10-27,10:00,60601,Midwest,folding camp table,B0SYNTH502,yes,2026-10-30,3,4,8,search
+2026-10-27,10:00,75201,South Central,folding camp table,B0SYNTH502,yes,2026-10-30,3,4,7,search
+2026-10-27,10:00,90001,Southwest,folding camp table,B0SYNTH502,yes,2026-10-30,3,4,7,search
+2026-10-27,10:00,98101,Northwest,folding camp table,B0SYNTH502,yes,2026-10-30,3,4,7,search
+2026-10-27,10:00,10001,Northeast,fernhollow camp table,B0SYNTH502,yes,2026-10-30,3,5,8,search
+2026-10-27,10:00,30301,Southeast,fernhollow camp table,B0SYNTH502,yes,2026-10-30,3,5,7,search
+2026-10-27,10:00,60601,Midwest,fernhollow camp table,B0SYNTH502,yes,2026-10-30,3,5,8,search
+2026-10-27,10:00,75201,South Central,fernhollow camp table,B0SYNTH502,yes,2026-10-30,3,5,7,search
+2026-10-27,10:00,90001,Southwest,fernhollow camp table,B0SYNTH502,yes,2026-10-30,3,5,7,search
+2026-10-27,10:00,98101,Northwest,fernhollow camp table,B0SYNTH502,yes,2026-10-30,3,5,7,search
+2026-10-27,10:00,10001,Northeast,camping lantern,B0SYNTH503,yes,2026-11-02,6,4,8,search
+2026-10-27,10:00,30301,Southeast,camping lantern,B0SYNTH503,yes,2026-11-02,6,4,7,search
+2026-10-27,10:00,60601,Midwest,camping lantern,B0SYNTH503,yes,2026-11-02,6,4,8,search
+2026-10-27,10:00,75201,South Central,camping lantern,B0SYNTH503,yes,2026-11-02,6,4,7,search
+2026-10-27,10:00,90001,Southwest,camping lantern,B0SYNTH503,yes,2026-11-02,6,4,7,search
+2026-10-27,10:00,98101,Northwest,camping lantern,B0SYNTH503,yes,2026-11-02,6,4,7,search
+2026-10-27,10:00,10001,Northeast,led camping lantern,B0SYNTH503,yes,2026-11-02,6,4,8,search
+2026-10-27,10:00,30301,Southeast,led camping lantern,B0SYNTH503,yes,2026-11-02,6,4,7,search
+2026-10-27,10:00,60601,Midwest,led camping lantern,B0SYNTH503,yes,2026-11-02,6,4,8,search
+2026-10-27,10:00,75201,South Central,led camping lantern,B0SYNTH503,yes,2026-11-02,6,4,7,search
+2026-10-27,10:00,90001,Southwest,led camping lantern,B0SYNTH503,yes,2026-11-02,6,4,7,search
+2026-10-27,10:00,98101,Northwest,led camping lantern,B0SYNTH503,yes,2026-11-02,6,4,7,search
+2026-10-27,10:00,10001,Northeast,camp cot,B0SYNTH504,yes,2026-10-29,2,5,8,search
+2026-10-27,10:00,30301,Southeast,camp cot,B0SYNTH504,yes,2026-10-29,2,5,7,search
+2026-10-27,10:00,60601,Midwest,camp cot,B0SYNTH504,yes,2026-10-29,2,5,8,search
+2026-10-27,10:00,75201,South Central,camp cot,B0SYNTH504,yes,2026-10-29,2,5,7,search
+2026-10-27,10:00,90001,Southwest,camp cot,B0SYNTH504,yes,2026-11-04,8,5,7,search
+2026-10-27,10:00,98101,Northwest,camp cot,B0SYNTH504,yes,2026-11-04,8,5,7,search
+2026-11-03,10:00,10001,Northeast,camp chair,B0SYNTH501,yes,2026-11-05,2,5,8,search
+2026-11-03,10:00,30301,Southeast,camp chair,B0SYNTH501,yes,2026-11-05,2,5,7,search
+2026-11-03,10:00,60601,Midwest,camp chair,B0SYNTH501,yes,2026-11-05,2,5,8,search
+2026-11-03,10:00,75201,South Central,camp chair,B0SYNTH501,yes,2026-11-05,2,5,7,search
+2026-11-03,10:00,90001,Southwest,camp chair,B0SYNTH501,yes,2026-11-05,2,5,7,search
+2026-11-03,10:00,98101,Northwest,camp chair,B0SYNTH501,yes,2026-11-05,2,5,7,search
+2026-11-03,10:00,10001,Northeast,beach chair,B0SYNTH501,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,60601,Midwest,beach chair,B0SYNTH501,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,10001,Northeast,folding camp table,B0SYNTH502,yes,2026-11-12,9,4,8,search
+2026-11-03,10:00,30301,Southeast,folding camp table,B0SYNTH502,yes,2026-11-12,9,4,7,search
+2026-11-03,10:00,60601,Midwest,folding camp table,B0SYNTH502,yes,2026-11-12,9,4,8,search
+2026-11-03,10:00,75201,South Central,folding camp table,B0SYNTH502,yes,2026-11-12,9,4,7,search
+2026-11-03,10:00,90001,Southwest,folding camp table,B0SYNTH502,yes,2026-11-12,9,4,7,search
+2026-11-03,10:00,98101,Northwest,folding camp table,B0SYNTH502,yes,2026-11-12,9,4,7,search
+2026-11-03,10:00,10001,Northeast,fernhollow camp table,B0SYNTH502,yes,2026-11-12,9,5,8,search
+2026-11-03,10:00,30301,Southeast,fernhollow camp table,B0SYNTH502,yes,2026-11-12,9,5,7,search
+2026-11-03,10:00,60601,Midwest,fernhollow camp table,B0SYNTH502,yes,2026-11-12,9,5,8,search
+2026-11-03,10:00,75201,South Central,fernhollow camp table,B0SYNTH502,yes,2026-11-12,9,5,7,search
+2026-11-03,10:00,90001,Southwest,fernhollow camp table,B0SYNTH502,yes,2026-11-12,9,5,7,search
+2026-11-03,10:00,98101,Northwest,fernhollow camp table,B0SYNTH502,yes,2026-11-12,9,5,7,search
+2026-11-03,10:00,10001,Northeast,camping lantern,B0SYNTH503,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,30301,Southeast,camping lantern,B0SYNTH503,yes,2026-11-05,2,4,7,search
+2026-11-03,10:00,60601,Midwest,camping lantern,B0SYNTH503,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,75201,South Central,camping lantern,B0SYNTH503,yes,2026-11-05,2,4,7,search
+2026-11-03,10:00,90001,Southwest,camping lantern,B0SYNTH503,yes,2026-11-05,2,4,7,search
+2026-11-03,10:00,98101,Northwest,camping lantern,B0SYNTH503,yes,2026-11-05,2,4,7,search
+2026-11-03,10:00,10001,Northeast,led camping lantern,B0SYNTH503,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,30301,Southeast,led camping lantern,B0SYNTH503,yes,2026-11-05,2,4,7,search
+2026-11-03,10:00,60601,Midwest,led camping lantern,B0SYNTH503,yes,2026-11-05,2,4,8,search
+2026-11-03,10:00,75201,South Central,led camping lantern,B0SYNTH503,yes,2026-11-05,2,4,7,search
+2026-11-03,10:00,90001,Southwest,led camping lantern,B0SYNTH503,yes,2026-11-05,2,4,7,search
+2026-11-03,10:00,98101,Northwest,led camping lantern,B0SYNTH503,yes,2026-11-05,2,4,7,search
+2026-11-03,10:00,10001,Northeast,camp cot,B0SYNTH504,yes,2026-11-05,2,5,8,search
+2026-11-03,10:00,30301,Southeast,camp cot,B0SYNTH504,yes,2026-11-05,2,5,7,search
+2026-11-03,10:00,60601,Midwest,camp cot,B0SYNTH504,yes,2026-11-05,2,5,8,search
+2026-11-03,10:00,75201,South Central,camp cot,B0SYNTH504,yes,2026-11-05,2,5,7,search
+2026-11-03,10:00,90001,Southwest,camp cot,B0SYNTH504,yes,2026-11-11,8,5,7,search
+2026-11-03,10:00,98101,Northwest,camp cot,B0SYNTH504,yes,2026-11-11,8,5,7,search
+2026-11-06,10:00,10001,Northeast,camp chair,B0SYNTH501,yes,2026-11-08,2,5,8,search
+2026-11-06,10:00,30301,Southeast,camp chair,B0SYNTH501,yes,2026-11-08,2,5,7,search
+2026-11-06,10:00,60601,Midwest,camp chair,B0SYNTH501,yes,2026-11-08,2,5,8,search
+2026-11-06,10:00,75201,South Central,camp chair,B0SYNTH501,yes,2026-11-08,2,5,7,search
+2026-11-06,10:00,90001,Southwest,camp chair,B0SYNTH501,yes,2026-11-08,2,5,7,search
+2026-11-06,10:00,98101,Northwest,camp chair,B0SYNTH501,yes,2026-11-08,2,5,7,search
+2026-11-06,10:00,10001,Northeast,beach chair,B0SYNTH501,yes,2026-11-08,2,4,8,search
+2026-11-06,10:00,60601,Midwest,beach chair,B0SYNTH501,yes,2026-11-08,2,4,8,search
+2026-11-06,10:00,10001,Northeast,folding camp table,B0SYNTH502,yes,2026-11-15,9,4,8,search
+2026-11-06,10:00,30301,Southeast,folding camp table,B0SYNTH502,yes,2026-11-15,9,4,7,search
+2026-11-06,10:00,60601,Midwest,folding camp table,B0SYNTH502,yes,2026-11-15,9,4,8,search
+2026-11-06,10:00,75201,South Central,folding camp table,B0SYNTH502,yes,2026-11-15,9,4,7,search
+2026-11-06,10:00,90001,Southwest,folding camp table,B0SYNTH502,yes,2026-11-15,9,4,7,search
+2026-11-06,10:00,98101,Northwest,folding camp table,B0SYNTH502,yes,2026-11-15,9,4,7,search
+2026-11-06,10:00,10001,Northeast,fernhollow camp table,B0SYNTH502,yes,2026-11-15,9,5,8,search
+2026-11-06,10:00,30301,Southeast,fernhollow camp table,B0SYNTH502,yes,2026-11-15,9,5,7,search
+2026-11-06,10:00,60601,Midwest,fernhollow camp table,B0SYNTH502,yes,2026-11-15,9,5,8,search
+2026-11-06,10:00,75201,South Central,fernhollow camp table,B0SYNTH502,yes,2026-11-15,9,5,7,search
+2026-11-06,10:00,90001,Southwest,fernhollow camp table,B0SYNTH502,yes,2026-11-15,9,5,7,search
+2026-11-06,10:00,98101,Northwest,fernhollow camp table,B0SYNTH502,yes,2026-11-15,9,5,7,search
+2026-11-06,10:00,10001,Northeast,camping lantern,B0SYNTH503,yes,2026-11-08,2,4,8,search
+2026-11-06,10:00,30301,Southeast,camping lantern,B0SYNTH503,yes,2026-11-08,2,4,7,search
+2026-11-06,10:00,60601,Midwest,camping lantern,B0SYNTH503,yes,2026-11-08,2,4,8,search
+2026-11-06,10:00,75201,South Central,camping lantern,B0SYNTH503,yes,2026-11-08,2,4,7,search
+2026-11-06,10:00,90001,Southwest,camping lantern,B0SYNTH503,yes,2026-11-08,2,4,7,search
+2026-11-06,10:00,98101,Northwest,camping lantern,B0SYNTH503,yes,2026-11-08,2,4,7,search
+2026-11-06,10:00,10001,Northeast,led camping lantern,B0SYNTH503,yes,2026-11-08,2,4,8,search
+2026-11-06,10:00,30301,Southeast,led camping lantern,B0SYNTH503,yes,2026-11-08,2,4,7,search
+2026-11-06,10:00,60601,Midwest,led camping lantern,B0SYNTH503,yes,2026-11-08,2,4,8,search
+2026-11-06,10:00,75201,South Central,led camping lantern,B0SYNTH503,yes,2026-11-08,2,4,7,search
+2026-11-06,10:00,90001,Southwest,led camping lantern,B0SYNTH503,yes,2026-11-08,2,4,7,search
+2026-11-06,10:00,98101,Northwest,led camping lantern,B0SYNTH503,yes,2026-11-08,2,4,7,search
+2026-11-06,10:00,10001,Northeast,camp cot,B0SYNTH504,yes,2026-11-08,2,5,8,search
+2026-11-06,10:00,30301,Southeast,camp cot,B0SYNTH504,yes,2026-11-08,2,5,7,search
+2026-11-06,10:00,60601,Midwest,camp cot,B0SYNTH504,yes,2026-11-08,2,5,8,search
+2026-11-06,10:00,75201,South Central,camp cot,B0SYNTH504,yes,2026-11-08,2,5,7,search
+2026-11-06,10:00,90001,Southwest,camp cot,B0SYNTH504,yes,2026-11-14,8,5,7,search
+2026-11-06,10:00,98101,Northwest,camp cot,B0SYNTH504,yes,2026-11-14,8,5,7,search
+2026-11-09,10:00,10001,Northeast,camp chair,B0SYNTH501,yes,2026-11-11,2,5,8,search
+2026-11-09,10:00,30301,Southeast,camp chair,B0SYNTH501,yes,2026-11-11,2,5,7,search
+2026-11-09,10:00,60601,Midwest,camp chair,B0SYNTH501,yes,2026-11-11,2,5,8,search
+2026-11-09,10:00,75201,South Central,camp chair,B0SYNTH501,yes,2026-11-11,2,5,7,search
+2026-11-09,10:00,90001,Southwest,camp chair,B0SYNTH501,yes,2026-11-11,2,5,7,search
+2026-11-09,10:00,98101,Northwest,camp chair,B0SYNTH501,yes,2026-11-11,2,5,7,search
+2026-11-09,10:00,10001,Northeast,beach chair,B0SYNTH501,yes,2026-11-11,2,4,8,search
+2026-11-09,10:00,60601,Midwest,beach chair,B0SYNTH501,yes,2026-11-11,2,4,8,search
+2026-11-09,10:00,10001,Northeast,folding camp table,B0SYNTH502,yes,2026-11-18,9,4,8,search
+2026-11-09,10:00,30301,Southeast,folding camp table,B0SYNTH502,yes,2026-11-18,9,4,7,search
+2026-11-09,10:00,60601,Midwest,folding camp table,B0SYNTH502,yes,2026-11-18,9,4,8,search
+2026-11-09,10:00,75201,South Central,folding camp table,B0SYNTH502,yes,2026-11-18,9,4,7,search
+2026-11-09,10:00,90001,Southwest,folding camp table,B0SYNTH502,yes,2026-11-18,9,4,7,search
+2026-11-09,10:00,98101,Northwest,folding camp table,B0SYNTH502,yes,2026-11-18,9,4,7,search
+2026-11-09,10:00,10001,Northeast,fernhollow camp table,B0SYNTH502,yes,2026-11-18,9,5,8,search
+2026-11-09,10:00,30301,Southeast,fernhollow camp table,B0SYNTH502,yes,2026-11-18,9,5,7,search
+2026-11-09,10:00,60601,Midwest,fernhollow camp table,B0SYNTH502,yes,2026-11-18,9,5,8,search
+2026-11-09,10:00,75201,South Central,fernhollow camp table,B0SYNTH502,yes,2026-11-18,9,5,7,search
+2026-11-09,10:00,90001,Southwest,fernhollow camp table,B0SYNTH502,yes,2026-11-18,9,5,7,search
+2026-11-09,10:00,98101,Northwest,fernhollow camp table,B0SYNTH502,yes,2026-11-18,9,5,7,search
+2026-11-09,10:00,10001,Northeast,camping lantern,B0SYNTH503,yes,2026-11-11,2,4,8,search
+2026-11-09,10:00,30301,Southeast,camping lantern,B0SYNTH503,yes,2026-11-11,2,4,7,search
+2026-11-09,10:00,60601,Midwest,camping lantern,B0SYNTH503,yes,2026-11-11,2,4,8,search
+2026-11-09,10:00,75201,South Central,camping lantern,B0SYNTH503,yes,2026-11-11,2,4,7,search
+2026-11-09,10:00,90001,Southwest,camping lantern,B0SYNTH503,yes,2026-11-11,2,4,7,search
+2026-11-09,10:00,98101,Northwest,camping lantern,B0SYNTH503,yes,2026-11-11,2,4,7,search
+2026-11-09,10:00,10001,Northeast,led camping lantern,B0SYNTH503,yes,2026-11-11,2,4,8,search
+2026-11-09,10:00,30301,Southeast,led camping lantern,B0SYNTH503,yes,2026-11-11,2,4,7,search
+2026-11-09,10:00,60601,Midwest,led camping lantern,B0SYNTH503,yes,2026-11-11,2,4,8,search
+2026-11-09,10:00,75201,South Central,led camping lantern,B0SYNTH503,yes,2026-11-11,2,4,7,search
+2026-11-09,10:00,90001,Southwest,led camping lantern,B0SYNTH503,yes,2026-11-11,2,4,7,search
+2026-11-09,10:00,98101,Northwest,led camping lantern,B0SYNTH503,yes,2026-11-11,2,4,7,search
+2026-11-09,10:00,10001,Northeast,camp cot,B0SYNTH504,yes,2026-11-11,2,5,8,search
+2026-11-09,10:00,30301,Southeast,camp cot,B0SYNTH504,yes,2026-11-11,2,5,7,search
+2026-11-09,10:00,60601,Midwest,camp cot,B0SYNTH504,yes,2026-11-11,2,5,8,search
+2026-11-09,10:00,75201,South Central,camp cot,B0SYNTH504,yes,2026-11-11,2,5,7,search
+2026-11-09,10:00,90001,Southwest,camp cot,B0SYNTH504,yes,2026-11-17,8,5,7,search
+2026-11-09,10:00,98101,Northwest,camp cot,B0SYNTH504,yes,2026-11-17,8,5,7,search

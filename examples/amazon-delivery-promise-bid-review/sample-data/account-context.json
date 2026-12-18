@@ -1,0 +1,25 @@
+{
+  "_note": "Synthetic fixture. Brand, ASINs, and all numbers are invented.",
+  "account": "example_us",
+  "marketplace": "US",
+  "currency": "USD",
+  "ad_type": "SP",
+  "ad_window": {"start": "2026-10-11", "end": "2026-11-09", "pulled": "2026-11-12"},
+  "target_acos": 0.30,
+  "promise_source": "operator rank tracker export, search page, standard delivery promise, checks at 10:00 local time",
+  "asins": [
+    {"asin": "B0SYNTH501", "product": "Fernhollow camp chair", "price": 50.00, "break_even_acos": 0.40, "fulfilment": "FBA", "days_of_supply": 90, "lead_time_days": 30},
+    {"asin": "B0SYNTH502", "product": "Fernhollow folding camp table", "price": 60.00, "break_even_acos": 0.45, "fulfilment": "merchant fulfilled since 2026-11-02 (FBA stock ran out); FBA inbound shipment expected 2026-11-20", "days_of_supply": 70, "lead_time_days": 35},
+    {"asin": "B0SYNTH503", "product": "Fernhollow camping lantern", "price": 28.00, "break_even_acos": 0.35, "fulfilment": "FBA since 2026-11-02 (merchant fulfilled before)", "days_of_supply": 80, "lead_time_days": 30},
+    {"asin": "B0SYNTH504", "product": "Fernhollow camp cot", "price": 70.00, "break_even_acos": 0.40, "fulfilment": "FBA", "days_of_supply": 60, "lead_time_days": 30, "stock_by_region": "unknown"}
+  ],
+  "campaigns": [
+    {"campaign_id": "C-5001", "campaign_name": "SP-CHAIR-EXACT", "role": "scale", "days_out_of_budget": 2},
+    {"campaign_id": "C-5002", "campaign_name": "SP-TABLE-EXACT", "role": "scale", "days_out_of_budget": 0},
+    {"campaign_id": "C-5003", "campaign_name": "SP-BRAND", "role": "brand defense", "days_out_of_budget": 0},
+    {"campaign_id": "C-5004", "campaign_name": "SP-LANTERN-EXACT", "role": "scale", "days_out_of_budget": 3},
+    {"campaign_id": "C-5005", "campaign_name": "SP-COT-EXACT", "role": "scale", "days_out_of_budget": 1}
+  ],
+  "events_in_window": "none",
+  "price_changes_in_window": "none"
+}
