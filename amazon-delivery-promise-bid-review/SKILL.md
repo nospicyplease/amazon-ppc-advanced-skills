@@ -1,11 +1,13 @@
 ---
 name: amazon-delivery-promise-bid-review
-description: "Review whether Amazon delivery speed should change Sponsored Products bids. Compares the delivery promise shoppers see for the advertised ASIN with the promise of the other organic top 10 results on the same search, per keyword and delivery ZIP code, then decides whether to hold, test a bid up, pull a bid back, or fix regional inventory first. Use when an operator asks to bid harder where delivery is fast, to pull back because delivery got slow, why conversion fell after a stockout or a switch to merchant fulfilment, or whether ads can show only to shoppers with 2-day delivery. Produces approval-gated delivery_test_up, delivery_pullback, prioritize, inventory_investigate, hold, and investigate rows with sample thresholds, step caps, protected roles, and 3, 7, and 14-day monitoring. Works with any source of promise checks (rank tracker, search results API, browser, or CSV) plus a keyword or targeting report; returns NEEDS_DATA when ZIP coverage, competitor promises, or check history is too thin."
+description: "Check whether Amazon delivery speed should change Sponsored Products bids, by comparing your delivery promise with the organic top 10 per keyword and ZIP code. Use when delivery got faster or slower, or conversion fell after a stockout or a switch to merchant fulfilment. Proposes one small capped bid step; a slow region is an inventory fix. Works from dated promise checks plus a keyword report."
 ---
 
 # Amazon Delivery Promise Bid Review
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win, with one exception: the two delivery test steps keep their own smaller caps (15% down, 10% up) and their own sample gates, for every role.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 
@@ -99,6 +101,8 @@ Action types: `delivery_test_up`, `delivery_pullback`, `prioritize`, `inventory_
 6. Size each test step, set readiness, approval text, preflight, readback, and monitoring per row.
 
 ## Output Format
+
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
 
 1. **Data Coverage And Thresholds**: ad window, promise source, ZIP codes, check days, competitors read, missing data, target ACoS, thresholds, caps, confidence.
 2. **Delivery Position Table**: ASIN | Keyword | Our median days | Field median days | Faster / level / slower ZIP codes | Slowest ZIP | Position | Change | Decision.

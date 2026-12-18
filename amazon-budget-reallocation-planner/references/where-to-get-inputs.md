@@ -15,6 +15,8 @@ Menu names change. If a path below does not match the console, say what you need
 | Featured Offer (Buy Box), price, rating, reviews, listing status | Product detail page and Seller Central Manage All Inventory; price history from the user's records or a price tracker. |
 | BSR history | Product detail page for today; history from the user's records or a third-party tracker. |
 | Top-of-search impression share | Sponsored Products targeting report column, per keyword; Campaign manager campaign list column, per campaign. |
+| Settlement report (fees, refunds, promotions, payouts) | Seller Central, Payments, All Statements: download the Flat File V2 for each whole settlement period. A Date Range transaction report from the Payments Reports Repository works as a fallback. |
+| Delivery promise checks (ours and the organic top 10) | Search results checked with a delivery ZIP code set, on dated days: by hand in a browser, a rank tracker, or a search results API. Record date, time, ZIP code, keyword, ASIN, and the promise shown. Not in any Amazon Ads report. |
 | Keyword rank (organic and sponsored) | A rank tracker export or dated manual checks. Not in any Amazon Ads report; never estimate it. |
 | Search query share (optional) | Brand Analytics, Search Query Performance (brand-registered sellers only). |
-| Margin, target ACoS, branded terms, own ASINs, launch dates, campaign roles | The user. Ask; never assume. |
+| Unit costs (COGS, inbound shipping), margin, target ACoS, branded terms, own ASINs, launch dates, campaign roles | The user. Ask; never assume. |

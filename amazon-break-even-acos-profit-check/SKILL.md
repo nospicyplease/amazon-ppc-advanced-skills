@@ -1,11 +1,13 @@
 ---
 name: amazon-break-even-acos-profit-check
-description: "Work out break-even ACoS and true profit after ads per SKU for an Amazon seller, from the settlement report (Flat File V2 or a payments export), ad spend per SKU, and the seller's unit costs (COGS, inbound shipping). Separates Amazon fees, refunds, promotions, and taxes from product sales, computes contribution before ads, break-even ACoS, TACoS, and profit after ads, then says which SKUs make money, which lose money because of ads, and which lose money before ads. Use when an operator asks what their break-even ACoS is, whether their target ACoS is profitable, which products lose money on ads, or what they actually earn after ad spend. Produces planning rows only (keep, review_target_acos, route_bid_check, fix_unit_economics, launch_hold, investigate, NEEDS_DATA) and never changes an account; bid and budget changes go to the bid, budget, and waste skills with the computed break-even."
+description: "Work out break-even ACoS and profit after ads per SKU, and say whether a loss comes from ads or from the product. Use when the user asks what their break-even ACoS is, whether their target ACoS makes money, or which products lose money on ads. Works from the settlement report, ad spend per SKU, and the user's unit costs. Proposes no account changes."
 ---
 
 # Amazon Break-Even ACoS Profit Check
 
 Shared defaults for sample thresholds, data windows, step caps, and gates: [Evidence thresholds](references/evidence-thresholds.md). User-provided thresholds override them. Where this file and the shared defaults differ, the shared defaults win.
+
+Where to download each input, and what to tell the user when one is missing: [Where to get inputs](references/where-to-get-inputs.md).
 
 ## Purpose
 
@@ -99,6 +101,8 @@ Action types: `keep`, `review_target_acos`, `route_bid_check`, `fix_unit_economi
 6. Build planning rows and the account roll-up.
 
 ## Output Format
+
+Follow [Output shape](references/output-shape.md): open with the Result and Changes to approve, keep these sections short, and end with the full action rows in one CSV block.
 
 1. **Data Coverage And Assumptions**: window, settlement IDs, sources, missing costs and reports, tax and return treatment, thresholds, confidence.
 2. **Settlement Reconciliation**: product sales, tax (net), fees, refunds, account-level lines, ad charges excluded, against the settlement totals.
