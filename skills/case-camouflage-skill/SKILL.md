@@ -1,6 +1,6 @@
 ---
 name: case-camouflage-skill
-description: Use when Amazon Ads optimization analysis, recommendations, approval packets, demos, recordings, or public artifacts must preserve exact source KPIs while masking account/profile/project names, products, ASINs, SKUs, campaigns, ad groups, keywords, search terms, targets, placements, filenames, URLs, and source-derived identifiers. Produces masked approval packets only; it must not directly mutate Amazon Ads.
+description: "Replace real brand, product, ASIN, campaign, and keyword names in Amazon Ads analysis output with stable masked labels, keeping every number exact. Use when results will be shared publicly, in a demo, or in a recording. Keeps the real IDs in a private file and does not change the account."
 ---
 
 # Case Camouflage Skill

@@ -16,6 +16,7 @@ Conversion rate and revenue per click come from a small count of orders, so they
 | Window for clicks, impressions, spend, live state | May end at T-1. |
 | Default length | 30 complete days for decisions; 60 days for low-volume accounts if price and listing were stable. |
 | Peak events (Prime Day, Black Friday to Cyber Monday, big deals) | Excluded from decision windows, or read as a separate window. |
+| Attribution window | Sponsored Products: 7-day sales and orders (the default SP report columns). Sponsored Brands and Sponsored Display: 14-day. Use one window per ad type, state it, and never mix windows in one revenue-per-click, ACoS, or before-and-after comparison. |
 | Price, coupon, or deal change inside the window | Do not act on blended conversion rate or revenue per click; use post-change days only when they cover at least 14 days and meet the threshold below. |
 
 ## Minimum Evidence By Decision

@@ -2,6 +2,9 @@
 
 A good answer should include:
 
+- **Result first.** At most 5 lines: the main changes, the money involved, how many rows need approval, and the main caveat. Then a short `Changes to approve` table with only the rows that propose a change. See [Output shape](../../shared/output-shape.md).
+- **Full action rows last**, in one CSV block. The sections below stay short; tables over 15 rows are summarized as counts.
+
 1. **Data Coverage And Thresholds**
    - Ad window with T-3 end, promise source, six ZIP codes in six regions, five check days (three in the latest 7 days), 7 to 8 competitor promises per check, missing data.
    - Target ACoS 30%. Per ZIP status at 2 days ahead or behind the field median; regional gap at 3 days behind our own median and not faster than the field.

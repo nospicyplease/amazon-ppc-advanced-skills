@@ -164,7 +164,7 @@ Use plain operator language. Prefer concrete action rows and evidence gates over
 
 ## Shared References
 
-Thresholds, data windows, and step caps that more than one skill uses live in `shared/evidence-thresholds.md`. Each skill keeps an identical copy at `references/evidence-thresholds.md`, so a skill installed on its own still has it. Edit the file in `shared/`, then run:
+Thresholds, data windows, and step caps that more than one skill uses live in `shared/evidence-thresholds.md`; where to download each input lives in `shared/where-to-get-inputs.md`. Each skill keeps an identical copy of every file in `shared/` under `references/`, so a skill installed on its own still has them. Edit the file in `shared/`, then run:
 
 ```bash
 make sync-shared

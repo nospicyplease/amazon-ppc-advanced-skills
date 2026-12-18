@@ -2,6 +2,9 @@
 
 A good answer should include:
 
+- **Result first.** At most 5 lines: the main changes, the money involved, how many rows need approval, and the main caveat. Then a short `Changes to approve` table with only the rows that propose a change. See [Output shape](../../shared/output-shape.md).
+- **Full action rows last**, in one CSV block. The sections below stay short; tables over 15 rows are summarized as counts.
+
 1. **Data Coverage And Thresholds**
    - US, window, Thanksgiving and Black Friday to Cyber Monday excluded, T-3 end, every day billed (after 25 March 2026).
    - Sources and attribution: Prompts report 7-day; SP campaign rows 7-day; SB campaign row 14-day.

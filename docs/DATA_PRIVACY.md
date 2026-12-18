@@ -37,4 +37,4 @@ Live Ads MCP can expose live account state in real deployments. Do not paste or 
 
 ## Live Writes
 
-These skills do not execute Amazon Ads changes by themselves. Any live write must remain approval-gated with preflight, exact entity IDs, current/proposed values, readback, and monitoring.
+Only `amazon-search-term-harvest-planner` can apply changes, only the rows you approve by row ID, and only through an Amazon Ads MCP server you connect. It checks current values first and reads the result back. Every other skill only proposes changes.
