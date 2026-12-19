@@ -1,6 +1,6 @@
 # Output Shape
 
-Shared answer shape for every skill in this repository. The canonical copy is `shared/output-shape.md`; each skill carries a copy at `references/output-shape.md`. Edit the canonical copy, then run `make sync-shared`.
+Shared answer shape for every skill in this repository.
 
 The reader is a seller or PPC manager who wants to know what to do. Put that first, keep the rest short, and put the full machine-readable rows last.
 

@@ -49,6 +49,18 @@ if old not in s:
 open(p, "w").write(s.replace(old, "Keep the summarized form as a CSV with these column names:"))
 PY
 fi
+# The directory's policy check refuses text that reads like commands
+# (install steps, "run `make ...`"). Strip the maintainer notes from the
+# plugin copy; the repo copies keep them.
+python3 - "$stage/skills" <<'PY'
+import pathlib, re, sys
+for f in pathlib.Path(sys.argv[1]).rglob("*.md"):
+    s = f.read_text()
+    t = re.sub(r" The canonical copy is `shared/[^`]+`;[^\n]*?then run `make sync-shared`\.", "", s)
+    t = t.replace("row to run `amazon-", "row to use `amazon-")
+    if t != s:
+        f.write_text(t)
+PY
 cp LICENSE "$stage/LICENSE"
 
 if test "$mode" = "--check"; then

@@ -4,14 +4,6 @@ Made by [Rocketcart](https://rocketcart.io). 5 open-source skills for Amazon Ads
 
 Source, examples, and tests: https://github.com/nospicyplease/amazon-ppc-advanced-skills
 
-## Install
-
-In Claude Code:
-
-```text
-/plugin install rocketcart-ppc-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
-```
-
 ## Skills
 
 | Skill | Use it when |
@@ -25,13 +17,13 @@ In Claude Code:
 ## What the plugin does and does not do
 
 - The skills are instructions and reference files. They read the reports you attach and write their analysis in the chat.
-- The plugin has no hooks, no MCP servers, and sends no data anywhere.
+- The plugin sends no data anywhere.
 - The plugin holds no scripts or programs, only Markdown and JSON.
-- No skill in this plugin changes your account. They propose changes for you to make.
+- No skill in this plugin changes your account. They propose changes for you to review.
 
 ## More skills
 
-The GitHub repo has 10 more skills, including search term harvesting, performance drop diagnosis, post-change review, prompt ads, report migration, and delivery promise checks. Install them from the repo.
+The GitHub repo has 10 more skills, including search term harvesting, performance drop diagnosis, post-change review, prompt ads, report migration, and delivery promise checks.
 
 ## License
 
