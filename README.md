@@ -48,7 +48,7 @@ Every example in [`examples/`](examples) has a prompt, synthetic data, an expect
 Claude Code (12 core skills):
 
 ```text
-/plugin install amazon-ppc-advanced-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
+/plugin install rocketcart-ppc-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
 ```
 
 Claude Code, Codex, Cursor, and other agents that read skill folders, with the open [`skills`](https://skills.sh) installer:
