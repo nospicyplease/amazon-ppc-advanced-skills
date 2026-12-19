@@ -9,14 +9,45 @@ repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repo_root"
 mode="${1:-build}"
 plugin_dir="plugins/amazon-ppc-advanced-skills"
+# The Claude directory accepts only Markdown, text, JSON, YAML and images,
+# with non-image files under 500 KiB in total, from unverified publishers.
+# So the plugin leaves out scripts, Codex-only agents/openai.yaml files, and
+# the broad skills that overlap the specialist ones. They stay in the repo.
+plugin_exclude="amazon-ads-live-review amazon-growth-opportunity-finder amazon-account-growth-operating-system"
+max_bytes=512000
 
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/skills"
 for skill in $(make --no-print-directory list-skills); do
+  case " $plugin_exclude " in *" $skill "*) continue ;; esac
   if test -f "$skill/SKILL.md"; then parent="."; else parent="skills"; fi
-  (cd "$parent" && git ls-files -z -- "$skill" | xargs -0 -I{} cp --parents {} "$stage/skills/")
+  (cd "$parent" && git ls-files -z -- "$skill" ':!:*/agents/openai.yaml' ':!:*/scripts/*' | xargs -0 -I{} cp --parents {} "$stage/skills/")
 done
+# The delivery promise skill can run a helper script in the repo; the plugin
+# copy has no script, so point it at the by-hand formulas instead.
+delivery="$stage/skills/amazon-delivery-promise-bid-review/SKILL.md"
+if test -f "$delivery"; then
+  python3 - "$delivery" <<'PY'
+import re, sys
+p = sys.argv[1]
+s = open(p).read()
+s2 = re.sub(r" When the checks are in a CSV and Python is available, run `scripts/delivery_position\.py[^`]*` for steps 2 and 3 and use its figures; it applies the formulas in the rules file and prints JSON\. Without Python, apply the formulas by hand\. The script does the arithmetic only; steps 4 to 6 stay with you\.",
+            " Apply the formulas in the rules file by hand.", s)
+if s2 == s:
+    sys.exit("build_plugin.sh: delivery_position.py sentence not found in " + p)
+open(p, "w").write(s2)
+PY
+  python3 - "$stage/skills/amazon-delivery-promise-bid-review/references/data-sources.md" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+old = "`scripts/delivery_position.py` reads the summarized form as a CSV with these column names:"
+if old not in s:
+    sys.exit("build_plugin.sh: delivery_position.py line not found in " + p)
+open(p, "w").write(s.replace(old, "Keep the summarized form as a CSV with these column names:"))
+PY
+fi
 cp LICENSE "$stage/LICENSE"
 
 if test "$mode" = "--check"; then
@@ -24,7 +55,12 @@ if test "$mode" = "--check"; then
     echo "plugin copy out of date: run make build-plugin" >&2
     exit 1
   fi
-  echo "Plugin copy in sync."
+  total="$(find "$plugin_dir" -type f ! -name '*.png' -print0 | du -cb --files0-from=- | tail -1 | cut -f1)"
+  if test "$total" -ge "$max_bytes"; then
+    echo "plugin non-image files are $total bytes; the Claude directory limit is $max_bytes" >&2
+    exit 1
+  fi
+  echo "Plugin copy in sync ($total bytes of $max_bytes)."
 else
   rm -rf "$plugin_dir/skills"
   mkdir -p "$plugin_dir"

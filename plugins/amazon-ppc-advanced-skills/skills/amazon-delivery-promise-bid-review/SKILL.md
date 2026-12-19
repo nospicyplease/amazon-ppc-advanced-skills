@@ -95,7 +95,7 @@ Action types: `delivery_test_up`, `delivery_pullback`, `prioritize`, `inventory_
 
 1. Establish coverage: ad window and T-3 end, promise source, ZIP codes and regions, check days, competitors read per check, earlier checks, target ACoS, margins, roles, budget pressure, inventory.
 2. Convert every promise to days. Compute `gap_days` and the status per ZIP code and check.
-3. Per ASIN and keyword: position on the latest checks, change against the earlier checks, change date, settled days after the change. When the checks are in a CSV and Python is available, run `scripts/delivery_position.py --checks <file> --window-start <date> --window-end <date> --review-date <day the ad report was pulled>` for steps 2 and 3 and use its figures; it applies the formulas in the rules file and prints JSON. Without Python, apply the formulas by hand. The script does the arithmetic only; steps 4 to 6 stay with you.
+3. Per ASIN and keyword: position on the latest checks, change against the earlier checks, change date, settled days after the change. Apply the formulas in the rules file by hand.
 4. Compute CVR, average CPC, RPC, affordable CPC, and CPC vs affordable per keyword from the ad report.
 5. Apply gates in order: coverage, regional gap, protected role, change, settled days after change, sample threshold for the direction, band, budget and inventory (increases only).
 6. Size each test step, set readiness, approval text, preflight, readback, and monitoring per row.
