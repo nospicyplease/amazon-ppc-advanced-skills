@@ -33,7 +33,7 @@ In Claude Code:
 
 - The skills are instructions and reference files. They read the reports you attach and write their analysis in the chat.
 - The plugin has no hooks, no MCP servers, and sends no data anywhere.
-- The plugin holds no scripts or programs, only Markdown, JSON and an icon.
+- The plugin holds no scripts or programs, only Markdown and JSON.
 - If you connect your own Amazon Ads MCP server, `amazon-search-term-harvest-planner` can read live data through it. The harvest planner applies only the rows you approve by ID. No other skill changes your account.
 
 ## More skills
