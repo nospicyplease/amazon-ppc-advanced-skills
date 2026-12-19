@@ -1,5 +1,5 @@
 {
-  "name": "amazon-ppc-advanced-skills",
+  "name": "rocketcart-ppc-skills",
   "description": "Amazon Ads PPC skills for Claude: analyze exported reports and propose changes for your approval.",
   "owner": {
     "name": "nospicyplease",
@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "amazon-ppc-advanced-skills",
+      "name": "rocketcart-ppc-skills",
       "source": "./plugins/amazon-ppc-advanced-skills",
       "description": "12 skills that analyze Amazon Ads PPC from exported reports and propose changes for your approval."
     }

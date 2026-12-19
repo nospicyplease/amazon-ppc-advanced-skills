@@ -14,10 +14,10 @@ Read [FAQ](FAQ.md) first if you are new to Codex skills, Claude skills, or Live 
 In Claude Code, install the plugin, which holds the 12 core skills (it leaves out the growth finder, operating system, and live review skills):
 
 ```text
-/plugin install amazon-ppc-advanced-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
+/plugin install rocketcart-ppc-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
 ```
 
-On older Claude Code versions, add the marketplace first with `/plugin marketplace add nospicyplease/amazon-ppc-advanced-skills`, then run `/plugin install amazon-ppc-advanced-skills@amazon-ppc-advanced-skills`.
+On older Claude Code versions, add the marketplace first with `/plugin marketplace add nospicyplease/amazon-ppc-advanced-skills`, then run `/plugin install rocketcart-ppc-skills@rocketcart-ppc-skills`.
 
 For Claude Code, Codex, Cursor, and other agents that read skill folders, the open `skills` installer finds all skills in the repo:
 

@@ -1,6 +1,6 @@
-# Amazon PPC Advanced Skills
+# Rocketcart PPC Skills for Amazon Ads
 
-12 skills for Amazon Ads PPC. Give Claude an exported report and a skill returns a list of exact changes: what to cut, fund, harvest, or leave alone, with the evidence for each row.
+Made by [Rocketcart](https://rocketcart.io). 12 open-source skills for Amazon Ads PPC. Give Claude an exported report and a skill returns a list of exact changes: what to cut, fund, harvest, or leave alone, with the evidence for each row.
 
 Source, examples, and tests: https://github.com/nospicyplease/amazon-ppc-advanced-skills
 
@@ -9,7 +9,7 @@ Source, examples, and tests: https://github.com/nospicyplease/amazon-ppc-advance
 In Claude Code:
 
 ```text
-/plugin install amazon-ppc-advanced-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
+/plugin install rocketcart-ppc-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
 ```
 
 ## Skills
