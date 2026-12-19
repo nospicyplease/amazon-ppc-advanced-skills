@@ -45,7 +45,7 @@ Every example in [`examples/`](examples) has a prompt, synthetic data, an expect
 
 ## Install All Skills At Once
 
-Claude Code (12 core skills):
+Claude Code (5 core skills; the rest install from this repo):
 
 ```text
 /plugin install rocketcart-ppc-skills --marketplace nospicyplease/amazon-ppc-advanced-skills

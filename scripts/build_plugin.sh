@@ -9,18 +9,19 @@ repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$repo_root"
 mode="${1:-build}"
 plugin_dir="plugins/amazon-ppc-advanced-skills"
-# The Claude directory accepts only Markdown, text, JSON, YAML and images,
-# with non-image files under 500 KiB in total, from unverified publishers.
-# So the plugin leaves out scripts, Codex-only agents/openai.yaml files, and
-# the broad skills that overlap the specialist ones. They stay in the repo.
-plugin_exclude="amazon-ads-live-review amazon-growth-opportunity-finder amazon-account-growth-operating-system"
-max_bytes=512000
+# The Claude directory accepts only Markdown, text, JSON, YAML and images
+# from unverified publishers, and its automated policy review refuses a
+# plugin with too much text to read. So the plugin holds only the core
+# skills listed below, without scripts or Codex-only agents/openai.yaml.
+# Every skill stays in the repo and the release ZIPs.
+plugin_include="amazon-wasted-spend-triage amazon-revenue-per-click-bid-check amazon-budget-reallocation-planner amazon-placement-optimization-review amazon-break-even-acos-profit-check"
+max_bytes=204800
 
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/skills"
 for skill in $(make --no-print-directory list-skills); do
-  case " $plugin_exclude " in *" $skill "*) continue ;; esac
+  case " $plugin_include " in *" $skill "*) ;; *) continue ;; esac
   if test -f "$skill/SKILL.md"; then parent="."; else parent="skills"; fi
   (cd "$parent" && git ls-files -z -- "$skill" ':!:*/agents/openai.yaml' ':!:*/scripts/*' | xargs -0 -I{} cp --parents {} "$stage/skills/")
 done
@@ -57,7 +58,7 @@ if test "$mode" = "--check"; then
   fi
   total="$(find "$plugin_dir" -type f ! -name '*.png' -print0 | du -cb --files0-from=- | tail -1 | cut -f1)"
   if test "$total" -ge "$max_bytes"; then
-    echo "plugin non-image files are $total bytes; the Claude directory limit is $max_bytes" >&2
+    echo "plugin non-image files are $total bytes; keep it under $max_bytes so the directory review can read it" >&2
     exit 1
   fi
   echo "Plugin copy in sync ($total bytes of $max_bytes)."

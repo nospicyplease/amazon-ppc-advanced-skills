@@ -9,7 +9,7 @@
     {
       "name": "rocketcart-ppc-skills",
       "source": "./plugins/amazon-ppc-advanced-skills",
-      "description": "12 skills that analyze Amazon Ads PPC from exported reports and propose changes for your approval."
+      "description": "5 core skills that analyze Amazon Ads PPC from exported reports and propose changes for your approval."
     }
   ]
 }
