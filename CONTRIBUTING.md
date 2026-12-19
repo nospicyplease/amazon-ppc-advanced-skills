@@ -174,7 +174,7 @@ make sync-shared
 
 ## Claude Plugin Copy
 
-`plugins/amazon-ppc-advanced-skills/skills/` holds a copy of the core skills, so the Claude plugin installs them at once. To fit the Claude directory's rules it leaves out scripts, `agents/openai.yaml`, and the skills listed in `plugin_exclude` in `scripts/build_plugin.sh`, and stays under 500 KiB. After you change any skill or run `make sync-shared`, commit your change, then run:
+`plugins/amazon-ppc-advanced-skills/skills/` holds a copy of the core skills, so the Claude plugin installs them at once. To fit the Claude directory's rules it leaves out scripts, `agents/openai.yaml`, and holds only the skills listed in `plugin_include` in `scripts/build_plugin.sh`, so the directory's automated review can read all of it. After you change any skill or run `make sync-shared`, commit your change, then run:
 
 ```bash
 make build-plugin
