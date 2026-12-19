@@ -1,6 +1,6 @@
 # Where To Get Each Input
 
-Shared guide for every skill in this repository. The canonical copy is `shared/where-to-get-inputs.md`; each skill carries a copy at `references/where-to-get-inputs.md`. Edit the canonical copy, then run `make sync-shared`.
+Shared guide for every skill in this repository.
 
 Menu names change. If a path below does not match the console, say what you need (report type, columns, dates) and let the user find it. Amazon is moving sponsored ads reports from the legacy report pages to unified reporting (no new legacy reports from 17 December 2026, legacy pages deleted 31 January 2027); column names can differ between the two.
 

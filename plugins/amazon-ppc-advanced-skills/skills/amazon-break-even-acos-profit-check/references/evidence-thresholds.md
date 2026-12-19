@@ -1,6 +1,6 @@
 # Evidence Thresholds
 
-Shared default thresholds for every skill in this repository. The canonical copy is `shared/evidence-thresholds.md`; each skill carries an identical copy at `references/evidence-thresholds.md` so it still works when installed alone. Edit the canonical copy, then run `make sync-shared`.
+Shared default thresholds for every skill in this repository.
 
 User-provided thresholds always override these defaults. State which thresholds were used at the top of every output.
 

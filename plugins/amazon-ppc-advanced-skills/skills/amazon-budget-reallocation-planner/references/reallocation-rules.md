@@ -64,7 +64,7 @@ Check in this order. The first match sets the donor type.
 | Isolated waste | Wasted-spend triage found true waste in the campaign, and ACoS after removing it is still above target | `current - min(daily true waste, current x 0.30)`, rounded up | `average daily spend - proposed budget`, if the campaign is capped; else about 0 |
 | Strategic over tolerance | Declared conquest, category defense, or discovery role with ACoS above its stated tolerance over the whole window | `round_up(current x 0.70, 1)` | `average daily spend - proposed budget`, if capped |
 | Blocked growth | The advertised ASIN fails the inventory gate, has lost the Featured Offer, or has a listing blocker; the campaign is not that ASIN's most efficient campaign | `round_up(current x 0.70, 1)` | `average daily spend - proposed budget`, if capped |
-| Above break-even | Not protected, `ACoS > break-even ACoS`, `orders >= 20`, no triage output | `round_up(current x 0.70, 1)` and an `investigate` row to run `amazon-wasted-spend-triage` | `average daily spend - proposed budget`, if capped |
+| Above break-even | Not protected, `ACoS > break-even ACoS`, `orders >= 20`, no triage output | `round_up(current x 0.70, 1)` and an `investigate` row to use `amazon-wasted-spend-triage` | `average daily spend - proposed budget`, if capped |
 
 Notes:
 
