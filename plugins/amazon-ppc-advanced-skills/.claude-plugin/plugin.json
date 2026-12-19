@@ -1,8 +1,8 @@
 {
   "name": "amazon-ppc-advanced-skills",
   "displayName": "Amazon PPC Advanced Skills",
-  "description": "15 read-only skills that analyze Amazon Ads PPC from exported reports: wasted spend, bids, budgets, search term harvesting, placements, drops, and profit. They propose changes, and nothing changes in your account without your approval.",
-  "version": "1.7.0",
+  "description": "12 skills that analyze Amazon Ads PPC from exported reports: wasted spend, bids, budgets, search term harvesting, placements, drops, and profit. They propose changes, and nothing changes in your account without your approval.",
+  "version": "1.7.1",
   "author": {
     "name": "nospicyplease",
     "url": "https://github.com/nospicyplease"
@@ -10,5 +10,11 @@
   "homepage": "https://github.com/nospicyplease/amazon-ppc-advanced-skills",
   "repository": "https://github.com/nospicyplease/amazon-ppc-advanced-skills",
   "license": "MIT",
-  "keywords": ["amazon-ads", "amazon-ppc", "advertising", "ecommerce", "sponsored-products"]
+  "keywords": [
+    "amazon-ads",
+    "amazon-ppc",
+    "advertising",
+    "ecommerce",
+    "sponsored-products"
+  ]
 }

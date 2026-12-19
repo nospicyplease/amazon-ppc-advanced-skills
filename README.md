@@ -45,7 +45,7 @@ Every example in [`examples/`](examples) has a prompt, synthetic data, an expect
 
 ## Install All Skills At Once
 
-Claude Code:
+Claude Code (12 core skills):
 
 ```text
 /plugin install amazon-ppc-advanced-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
@@ -333,7 +333,7 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
 ```text
 amazon-*/                         Production skill folders
 skills/                            New-style skill folders, including case-camouflage-skill
-plugins/                           Claude plugin: a generated copy of every skill (run make build-plugin)
+plugins/                           Claude plugin: a generated copy of the core skills (run make build-plugin)
 .claude-plugin/                    Claude Code marketplace file that points to the plugin
 src/                               Testable helper modules for case-camouflage-skill
 schemas/                           JSON schemas for masked packets, registries, manifests, and inputs

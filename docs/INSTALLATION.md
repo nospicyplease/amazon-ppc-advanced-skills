@@ -11,7 +11,7 @@ Read [FAQ](FAQ.md) first if you are new to Codex skills, Claude skills, or Live 
 
 ## Install All Skills At Once
 
-In Claude Code, install the plugin, which holds every skill:
+In Claude Code, install the plugin, which holds the 12 core skills (it leaves out the growth finder, operating system, and live review skills):
 
 ```text
 /plugin install amazon-ppc-advanced-skills --marketplace nospicyplease/amazon-ppc-advanced-skills

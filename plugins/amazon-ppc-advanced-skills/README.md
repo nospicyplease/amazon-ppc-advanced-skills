@@ -1,6 +1,6 @@
 # Amazon PPC Advanced Skills
 
-15 skills for Amazon Ads PPC. Give Claude an exported report and a skill returns a list of exact changes: what to cut, fund, harvest, or leave alone, with the evidence for each row.
+12 skills for Amazon Ads PPC. Give Claude an exported report and a skill returns a list of exact changes: what to cut, fund, harvest, or leave alone, with the evidence for each row.
 
 Source, examples, and tests: https://github.com/nospicyplease/amazon-ppc-advanced-skills
 
@@ -27,17 +27,18 @@ In Claude Code:
 | `amazon-break-even-acos-profit-check` | You want break-even ACoS and profit after ads per SKU. |
 | `amazon-delivery-promise-bid-review` | You want to check bids against delivery speed. |
 | `amazon-ads-report-migration-check` | You are moving from legacy Sponsored ads reports to unified reporting. |
-| `amazon-growth-opportunity-finder` | You want a ranked list of growth opportunities. |
-| `amazon-account-growth-operating-system` | You want a weekly account plan. |
-| `amazon-ads-live-review` | You have an Amazon Ads MCP server connected and want a live review. |
 | `case-camouflage-skill` | You want to share results publicly with brand, ASIN, and campaign names masked. |
 
 ## What the plugin does and does not do
 
 - The skills are instructions and reference files. They read the reports you attach and write their analysis in the chat.
 - The plugin has no hooks, no MCP servers, and sends no data anywhere.
-- `amazon-delivery-promise-bid-review` includes a small local Python script (`scripts/delivery_position.py`) that Claude may run on your attached files.
-- If you connect your own Amazon Ads MCP server, `amazon-ads-live-review` and `amazon-search-term-harvest-planner` can read live data through it. The harvest planner applies only the rows you approve by ID. No other skill changes your account.
+- The plugin holds no scripts or programs, only Markdown, JSON and an icon.
+- If you connect your own Amazon Ads MCP server, `amazon-search-term-harvest-planner` can read live data through it. The harvest planner applies only the rows you approve by ID. No other skill changes your account.
+
+## More skills
+
+The GitHub repo also has a growth opportunity finder, a weekly account operating system, a live MCP review skill, and a helper script for the delivery promise review. They are left out of this plugin to keep it small. Install them from the repo.
 
 ## License
 

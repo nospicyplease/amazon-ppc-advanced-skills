@@ -20,7 +20,7 @@ One row per ASIN, keyword, ZIP code, and check time.
 
 A summarized form is fine: `our_days`, `field_median_days`, `competitors_read` per row.
 
-`scripts/delivery_position.py` reads the summarized form as a CSV with these column names: `check_date` (YYYY-MM-DD, the shopper's local date), `zip`, `region`, `keyword`, `asin`, `our_found` (yes or no), `our_delivery_date` or `our_days`, `field_median_days`, `competitors_read`, and optionally `promise_scope`. `region` is needed for the three-regions gate. Leave our own other ASINs out of the field before computing `field_median_days` when you know them.
+Keep the summarized form as a CSV with these column names: `check_date` (YYYY-MM-DD, the shopper's local date), `zip`, `region`, `keyword`, `asin`, `our_found` (yes or no), `our_delivery_date` or `our_days`, `field_median_days`, `competitors_read`, and optionally `promise_scope`. `region` is needed for the three-regions gate. Leave our own other ASINs out of the field before computing `field_median_days` when you know them.
 
 ## Sources, In Order Of Preference
 
