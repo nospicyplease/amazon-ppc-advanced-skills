@@ -1,6 +1,6 @@
 # Rocketcart PPC Skills for Amazon Ads
 
-Made by [Rocketcart](https://rocketcart.io). 5 open-source skills for Amazon Ads PPC. Give Claude an exported report and a skill returns a list of exact changes: what to cut, fund, or leave alone, with the evidence for each row.
+Made by [Rocketcart](https://rocketcart.io). 5 open-source skills for Amazon Ads PPC. Give Claude an exported report, or connect an Amazon Ads connector for live data, and a skill returns a list of exact changes: what to cut, fund, or leave alone, with the evidence for each row.
 
 Source, examples, and tests: https://github.com/nospicyplease/amazon-ppc-advanced-skills
 

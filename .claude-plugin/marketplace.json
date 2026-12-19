@@ -1,6 +1,6 @@
 {
   "name": "rocketcart-ppc-skills",
-  "description": "Amazon Ads PPC skills for Claude: analyze exported reports and propose changes for your approval.",
+  "description": "Amazon Ads PPC skills for Claude: analyze exported reports or live Amazon Ads data, and propose changes for your approval.",
   "owner": {
     "name": "nospicyplease",
     "url": "https://github.com/nospicyplease"
@@ -9,7 +9,7 @@
     {
       "name": "rocketcart-ppc-skills",
       "source": "./plugins/amazon-ppc-advanced-skills",
-      "description": "5 core skills that analyze Amazon Ads PPC from exported reports and propose changes for your approval."
+      "description": "5 core skills that analyze Amazon Ads PPC from exported reports, or live through any Amazon Ads connector, and propose changes for your approval."
     }
   ]
 }
