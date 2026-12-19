@@ -9,6 +9,22 @@ Read [FAQ](FAQ.md) first if you are new to Codex skills, Claude skills, or Live 
 - Optional: Amazon Ads, Business Reports, BSR, inventory, and retail-readiness exports.
 - Optional: Live Ads MCP for live Amazon Ads reads, product intelligence, recent-change context, preflight, approval-gated writes, and readback.
 
+## Install All Skills At Once
+
+In Claude Code, install the plugin, which holds every skill:
+
+```text
+/plugin install amazon-ppc-advanced-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
+```
+
+On older Claude Code versions, add the marketplace first with `/plugin marketplace add nospicyplease/amazon-ppc-advanced-skills`, then run `/plugin install amazon-ppc-advanced-skills@amazon-ppc-advanced-skills`.
+
+For Claude Code, Codex, Cursor, and other agents that read skill folders, the open `skills` installer finds all skills in the repo:
+
+```bash
+npx skills add nospicyplease/amazon-ppc-advanced-skills
+```
+
 ## Clone The Repo
 
 ```bash
