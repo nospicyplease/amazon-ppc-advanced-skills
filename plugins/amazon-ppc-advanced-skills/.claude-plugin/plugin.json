@@ -2,7 +2,7 @@
   "name": "rocketcart-ppc-skills",
   "displayName": "Rocketcart PPC Skills for Amazon Ads",
   "description": "12 skills that analyze Amazon Ads PPC from exported reports: wasted spend, bids, budgets, search term harvesting, placements, drops, and profit. They propose changes, and nothing changes in your account without your approval.",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "author": {
     "name": "Rocketcart",
     "url": "https://rocketcart.io"
