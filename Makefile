@@ -7,7 +7,7 @@ include .env
 export ALLOW_REAL_PROFILE_TESTS AMAZON_ADS_CLIENT_ID AMAZON_ADS_CLIENT_SECRET AMAZON_ADS_REFRESH_TOKEN AMAZON_ADS_PROFILE_IDS MASKING_REGISTRY_URI MASKING_HMAC_SECRET PRIVATE_TEST_DATA_DIR ALLOW_LIVE_EXECUTION_TESTS LIVE_EXECUTION_ALLOWLIST LIVE_EXECUTION_ADAPTER
 endif
 
-.PHONY: list-skills package sync-shared check-shared check-docs check-examples eval review-fixtures validate test test-unit test-e2e test-leakage prepare-private-dry-run check-private-dry-run-config test-real-dry-run production-readiness
+.PHONY: list-skills package build-plugin check-plugin sync-shared check-shared check-docs check-examples eval review-fixtures validate test test-unit test-e2e test-leakage prepare-private-dry-run check-private-dry-run-config test-real-dry-run production-readiness
 
 list-skills:
 	@for skill in $(SKILLS); do \
@@ -22,6 +22,12 @@ check-shared:
 
 package:
 	@scripts/package_skills.sh dist
+
+build-plugin:
+	@scripts/build_plugin.sh
+
+check-plugin:
+	@scripts/build_plugin.sh --check
 
 check-docs:
 	@test -f README.md
@@ -69,7 +75,7 @@ eval:
 review-fixtures:
 	@ruby scripts/review_fixtures.rb
 
-validate: check-docs check-examples review-fixtures check-shared
+validate: check-docs check-examples review-fixtures check-shared check-plugin
 	@for skill in $(SKILLS); do \
 		if test -f "$$skill/SKILL.md"; then skill_path="$$skill"; else skill_path="skills/$$skill"; fi; \
 		test -f "$$skill_path/SKILL.md"; \

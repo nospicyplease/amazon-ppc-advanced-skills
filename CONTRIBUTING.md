@@ -171,3 +171,13 @@ make sync-shared
 ```
 
 `make validate` fails when a copy is out of sync.
+
+## Claude Plugin Copy
+
+`plugins/amazon-ppc-advanced-skills/skills/` holds a copy of every skill, so the Claude plugin installs them all at once. After you change any skill or run `make sync-shared`, commit your change, then run:
+
+```bash
+make build-plugin
+```
+
+It copies only files tracked by git. `make validate` fails when the plugin copy is out of date.

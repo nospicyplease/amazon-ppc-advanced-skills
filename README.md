@@ -43,6 +43,20 @@ Output from `amazon-search-term-harvest-planner` (shortened from [`expected-outp
 
 Every example in [`examples/`](examples) has a prompt, synthetic data, an expected output, and a known-bad output for comparison.
 
+## Install All Skills At Once
+
+Claude Code:
+
+```text
+/plugin install amazon-ppc-advanced-skills --marketplace nospicyplease/amazon-ppc-advanced-skills
+```
+
+Claude Code, Codex, Cursor, and other agents that read skill folders, with the open [`skills`](https://skills.sh) installer:
+
+```bash
+npx skills add nospicyplease/amazon-ppc-advanced-skills
+```
+
 ## Install From Source
 
 Claude: zip one skill folder and upload it as in step 2 above.
@@ -319,6 +333,8 @@ Do not upload the whole repository to Claude as one skill. See [Installation](do
 ```text
 amazon-*/                         Production skill folders
 skills/                            New-style skill folders, including case-camouflage-skill
+plugins/                           Claude plugin: a generated copy of every skill (run make build-plugin)
+.claude-plugin/                    Claude Code marketplace file that points to the plugin
 src/                               Testable helper modules for case-camouflage-skill
 schemas/                           JSON schemas for masked packets, registries, manifests, and inputs
 tests/                             Unit, leakage, E2E, and gated real-profile dry-run tests
