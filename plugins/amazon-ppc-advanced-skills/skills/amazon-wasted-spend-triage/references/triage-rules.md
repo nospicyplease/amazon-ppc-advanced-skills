@@ -61,13 +61,11 @@ Do not pause a search term; search terms are controlled with negatives. Do not p
 
 ## Bid-Down Math
 
-```text
-step_ratio   = target_ACoS / actual_ACoS          (use break-even ACoS if no target)
-step_ratio   = max(step_ratio, 0.70)              (10+ orders: never cut more than 30% in one step)
-step_ratio   = max(step_ratio, 0.85)              (under 10 orders: never more than 15%)
-proposed_bid = round_down(current_bid x step_ratio, 0.01)
-proposed_bid = max(proposed_bid, marketplace minimum bid)
-```
+- `step_ratio   = target_ACoS / actual_ACoS          (use break-even ACoS if no target)`
+- `step_ratio   = max(step_ratio, 0.70)              (10+ orders: never cut more than 30% in one step)`
+- `step_ratio   = max(step_ratio, 0.85)              (under 10 orders: never more than 15%)`
+- `proposed_bid = round_down(current_bid x step_ratio, 0.01)`
+- `proposed_bid = max(proposed_bid, marketplace minimum bid)`
 
 For zero-order bid-downs, use a fixed 15% step. Show the current bid, the step ratio, and the proposed bid in the row. If the current bid is missing, the row is `NEEDS_DATA`.
 
@@ -77,10 +75,8 @@ Placement modifiers and bidding strategy also raise effective CPC. If the target
 
 Report true waste as a number so the operator can size the problem:
 
-```text
-zero-order true waste      = spend
-above-break-even waste     = spend - (sales x break-even ACoS)
-```
+- `zero-order true waste      = spend`
+- `above-break-even waste     = spend - (sales x break-even ACoS)`
 
 If only target ACoS is known (no margin), label the second figure "spend above target" and do not call it unprofitable. Report strategic spend above its tolerance separately as "strategic overspend", not as waste. Never add brand defense, launch support, or low-sample spend to the waste figure.
 

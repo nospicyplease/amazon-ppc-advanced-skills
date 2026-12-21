@@ -35,13 +35,11 @@ A protected campaign that is capped is not funded automatically. Brand defense a
 
 Applies to every budget increase, per advertised ASIN.
 
-```text
-days_of_supply         = units_available / avg_daily_units_all_channels
-gate_days              = max(45, replenishment_lead_time_days + 14)     (45 if lead time unknown)
-added_units_per_day    = sum over increases for that ASIN of (increase / marginal_CPA)
-days_of_supply_after   = units_available / (avg_daily_units_all_channels + added_units_per_day)
-inventory_cap (spend)  = max(0, units_available / gate_days - avg_daily_units_all_channels) x marginal_CPA
-```
+- `days_of_supply         = units_available / avg_daily_units_all_channels`
+- `gate_days              = max(45, replenishment_lead_time_days + 14)     (45 if lead time unknown)`
+- `added_units_per_day    = sum over increases for that ASIN of (increase / marginal_CPA)`
+- `days_of_supply_after   = units_available / (avg_daily_units_all_channels + added_units_per_day)`
+- `inventory_cap (spend)  = max(0, units_available / gate_days - avg_daily_units_all_channels) x marginal_CPA`
 
 - Use units sold through all channels, not ad orders alone; organic sales use stock too.
 - Ignore decreases on the same ASIN when checking the gate. That keeps the check conservative.

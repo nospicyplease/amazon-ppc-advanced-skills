@@ -13,11 +13,9 @@ Where to download each input, and what to tell the user when one is missing: [Wh
 
 Find bids that do not match what a click is worth.
 
-```text
-revenue_per_click (RPC) = attributed sales / clicks
-affordable_cpc          = RPC x target ACoS
-break_even_cpc          = RPC x break-even ACoS
-```
+- `revenue_per_click (RPC) = attributed sales / clicks`
+- `affordable_cpc          = RPC x target ACoS`
+- `break_even_cpc          = RPC x break-even ACoS`
 
 If a keyword brings $2.40 in sales per click and the target ACoS is 25%, the account can afford $0.60 per click. Paying $1.30 per click loses money on average, however good the placement looks. If a proven keyword pays $0.70 and can afford $0.90, it may be leaving profitable traffic on the table.
 
@@ -66,15 +64,13 @@ No row is `APPROVAL_READY` without account, marketplace, ad type, campaign ID, a
 
 ## Action Row Schema
 
-```text
-row_id | action_type | write_readiness | role | protected | reason
-account | marketplace | ad_type | campaign_id | ad_group_id | target_id | target_text | match_type | advertised_asin
-current_bid | uncapped_bid | proposed_bid | delta_pct | step_capped
-clicks | spend | orders | sales | acos | rpc | avg_cpc | affordable_cpc | break_even_cpc | cpc_to_affordable
-bidding_strategy | placement_note | budget_capped | inventory_gate_result | price_change_in_window
-expected_cpc_after | risk | confidence
-approval_text | preflight_checks | readback_checks | monitoring_3d | monitoring_7d | monitoring_14d | rollback
-```
+- `row_id | action_type | write_readiness | role | protected | reason`
+- `account | marketplace | ad_type | campaign_id | ad_group_id | target_id | target_text | match_type | advertised_asin`
+- `current_bid | uncapped_bid | proposed_bid | delta_pct | step_capped`
+- `clicks | spend | orders | sales | acos | rpc | avg_cpc | affordable_cpc | break_even_cpc | cpc_to_affordable`
+- `bidding_strategy | placement_note | budget_capped | inventory_gate_result | price_change_in_window`
+- `expected_cpc_after | risk | confidence`
+- `approval_text | preflight_checks | readback_checks | monitoring_3d | monitoring_7d | monitoring_14d | rollback`
 
 Action types: `bid_decrease`, `bid_increase`, `hold`, `investigate`. Use `missing` for unavailable values. Do not invent bids, margins, or prices.
 

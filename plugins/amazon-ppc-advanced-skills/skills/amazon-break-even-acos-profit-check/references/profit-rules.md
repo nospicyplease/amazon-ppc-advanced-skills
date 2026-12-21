@@ -24,24 +24,22 @@ Amazon names vary by marketplace and change over time. When a description is not
 
 All money is for the same window and currency. Costs below are positive numbers.
 
-```text
-units                    = sum of quantity on Order principal rows
-product_sales            = Order principal + Order promotion            (promotion is negative)
-amazon_fees              = -(Order fee rows)
-net_refund_cost          = -(Refund principal + Refund promotion + Refund commission credit + RefundCommission)
-cogs_total               = units x COGS per unit                        (returned units not resold stay lost)
-other_unit_costs         = units x (inbound + any other per-unit cost the seller gives)
-contribution_before_ads  = product_sales - amazon_fees - net_refund_cost - cogs_total - other_unit_costs
-contribution_per_unit    = contribution_before_ads / units
-break_even_acos          = contribution_before_ads / product_sales
-naive_break_even_acos    = (price - commission - FBA fee - COGS - inbound) / price, at list price, no refunds or promotions
-ad_spend                 = all ad spend for the SKU from the ads reports (SP + SB + SD where split)
-ad_acos                  = ad_spend / ad-attributed sales
-tacos                    = ad_spend / product_sales
-profit_after_ads         = contribution_before_ads - ad_spend
-margin_after_ads         = profit_after_ads / product_sales
-target_for_profit        = break_even_acos - desired margin after ads   (only when the seller gives that margin)
-```
+- `units                    = sum of quantity on Order principal rows`
+- `product_sales            = Order principal + Order promotion            (promotion is negative)`
+- `amazon_fees              = -(Order fee rows)`
+- `net_refund_cost          = -(Refund principal + Refund promotion + Refund commission credit + RefundCommission)`
+- `cogs_total               = units x COGS per unit                        (returned units not resold stay lost)`
+- `other_unit_costs         = units x (inbound + any other per-unit cost the seller gives)`
+- `contribution_before_ads  = product_sales - amazon_fees - net_refund_cost - cogs_total - other_unit_costs`
+- `contribution_per_unit    = contribution_before_ads / units`
+- `break_even_acos          = contribution_before_ads / product_sales`
+- `naive_break_even_acos    = (price - commission - FBA fee - COGS - inbound) / price, at list price, no refunds or promotions`
+- `ad_spend                 = all ad spend for the SKU from the ads reports (SP + SB + SD where split)`
+- `ad_acos                  = ad_spend / ad-attributed sales`
+- `tacos                    = ad_spend / product_sales`
+- `profit_after_ads         = contribution_before_ads - ad_spend`
+- `margin_after_ads         = profit_after_ads / product_sales`
+- `target_for_profit        = break_even_acos - desired margin after ads   (only when the seller gives that margin)`
 
 Account roll-up: add profit after ads for SKUs with costs, subtract unallocated ad spend, then below-the-line lines. List SKUs without costs separately with their contribution before COGS; do not add them in.
 

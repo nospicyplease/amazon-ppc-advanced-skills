@@ -84,15 +84,13 @@ No row is `APPROVAL_READY` without account, marketplace, ad type, campaign ID, a
 
 ## Action Row Schema
 
-```text
-row_id | action_type | write_readiness | bucket | protected | protection_reason
-account | marketplace | ad_type | campaign_id | campaign_name | ad_group_id | ad_group_name
-entity_type | entity_id | entity_text | match_type | negative_scope
-clicks | spend | orders | sales | acos | sample_threshold_result
-current_state | current_value | proposed_value | waste_spend
-blast_radius | recent_orders_check | reason | risk | confidence
-approval_text | preflight_checks | readback_checks | monitoring_7d | monitoring_14d
-```
+- `row_id | action_type | write_readiness | bucket | protected | protection_reason`
+- `account | marketplace | ad_type | campaign_id | campaign_name | ad_group_id | ad_group_name`
+- `entity_type | entity_id | entity_text | match_type | negative_scope`
+- `clicks | spend | orders | sales | acos | sample_threshold_result`
+- `current_state | current_value | proposed_value | waste_spend`
+- `blast_radius | recent_orders_check | reason | risk | confidence`
+- `approval_text | preflight_checks | readback_checks | monitoring_7d | monitoring_14d`
 
 Use `missing` for unavailable values. Do not invent IDs, bids, or margins.
 

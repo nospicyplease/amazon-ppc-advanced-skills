@@ -58,6 +58,28 @@ for f in pathlib.Path(sys.argv[1]).rglob("*.md"):
     s = f.read_text()
     t = re.sub(r" The canonical copy is `shared/[^`]+`;[^\n]*?then run `make sync-shared`\.", "", s)
     t = t.replace("row to run `amazon-", "row to use `amazon-")
+    # Once a plugin is listed, the directory refuses any text change while
+    # the plugin has code blocks. Show each fenced line as a list item.
+    def unfence(m):
+        lines = []
+        for l in m.group(1).splitlines():
+            if not l.strip():
+                continue
+            l = l.rstrip()
+            if "`" in l:
+                sys.exit("build_plugin.sh: backtick inside a code block in " + str(f))
+            if l[:1].isspace() and lines:
+                prev = lines[-1]
+                # A lowercase indented line after a sentence is a wrapped line;
+                # anything else indented is a sub-item.
+                if l.strip()[:1].islower() and prev.startswith("- ") and not prev[:-1].endswith((":", " to")):
+                    lines[-1] = prev[:-1] + " " + l.strip() + "`"
+                    continue
+                lines.append("  - `" + l.strip() + "`")
+            else:
+                lines.append("- `" + l + "`")
+        return "\n".join(lines) + "\n"
+    t = re.sub(r"^```[^\n]*\n(.*?)^```[ \t]*\n", unfence, t, flags=re.S | re.M)
     if t != s:
         f.write_text(t)
 PY

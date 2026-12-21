@@ -13,11 +13,9 @@ Where to download each input, and what to tell the user when one is missing: [Wh
 
 Find placements that are paying more per click than the click earns, and proven placements that are under-weighted, then propose a modifier change or an off-Amazon setting change for each one that has enough evidence.
 
-```text
-rpc_p            = attributed sales / clicks            (per campaign and placement)
-affordable_cpc_p = rpc_p x target ACoS
-cpc_to_affordable_p = avg_cpc_p / affordable_cpc_p
-```
+- `rpc_p            = attributed sales / clicks            (per campaign and placement)`
+- `affordable_cpc_p = rpc_p x target ACoS`
+- `cpc_to_affordable_p = avg_cpc_p / affordable_cpc_p`
 
 Placement modifiers are set per campaign, so the unit of decision is one campaign and one placement. A modifier changes the bid for every keyword and target in the campaign on that placement.
 
@@ -80,16 +78,14 @@ No row is `APPROVAL_READY` without account, marketplace, campaign ID, placement,
 
 ## Action Row Schema
 
-```text
-row_id | action_type | write_readiness | role | protected | reason
-account | marketplace | ad_type | campaign_id | campaign_name | placement | advertised_asins
-current_modifier | uncapped_modifier | proposed_modifier | effective_bid_change_pct | step_capped
-current_off_amazon_setting | proposed_off_amazon_setting
-bidding_strategy | max_bid_multiplier_now | max_bid_multiplier_after
-clicks | spend | orders | sales | cvr | acos | rpc | avg_cpc | affordable_cpc | break_even_cpc | cpc_to_affordable
-budget_capped | inventory_gate_result | expected_cpc_after | risk | confidence
-approval_text | preflight_checks | readback_checks | monitoring_3d | monitoring_7d | monitoring_14d | rollback
-```
+- `row_id | action_type | write_readiness | role | protected | reason`
+- `account | marketplace | ad_type | campaign_id | campaign_name | placement | advertised_asins`
+- `current_modifier | uncapped_modifier | proposed_modifier | effective_bid_change_pct | step_capped`
+- `current_off_amazon_setting | proposed_off_amazon_setting`
+- `bidding_strategy | max_bid_multiplier_now | max_bid_multiplier_after`
+- `clicks | spend | orders | sales | cvr | acos | rpc | avg_cpc | affordable_cpc | break_even_cpc | cpc_to_affordable`
+- `budget_capped | inventory_gate_result | expected_cpc_after | risk | confidence`
+- `approval_text | preflight_checks | readback_checks | monitoring_3d | monitoring_7d | monitoring_14d | rollback`
 
 Action types: `modifier_increase`, `modifier_decrease`, `off_amazon_setting`, `hold`, `investigate`. Use `missing` for unavailable values and `n/a` where a field does not apply. Do not invent modifiers, settings, or bulksheet values.
 

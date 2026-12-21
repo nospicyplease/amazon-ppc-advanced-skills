@@ -2,7 +2,7 @@
   "name": "rocketcart-ppc-skills",
   "displayName": "Rocketcart PPC Skills for Amazon Ads",
   "description": "5 skills that analyze Amazon Ads PPC from exported reports, or live through any Amazon Ads connector: wasted spend, bids, budgets, placements, and break-even ACoS. They propose changes, and nothing changes in your account without your approval.",
-  "version": "1.7.8",
+  "version": "1.7.9",
   "author": {
     "name": "Rocketcart",
     "url": "https://rocketcart.io"
