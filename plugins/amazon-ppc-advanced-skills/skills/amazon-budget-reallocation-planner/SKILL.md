@@ -65,14 +65,12 @@ No row is `APPROVAL_READY` without account, marketplace, ad type, campaign ID, c
 
 ## Action Row Schema
 
-```text
-row_id | action_type | write_readiness | sequence | role | protected | protection_reason
-account | marketplace | ad_type | campaign_id | campaign_name | advertised_asins
-current_budget | proposed_budget | delta | delta_pct | avg_daily_spend | utilization | days_out_of_budget | out_of_budget_hours
-acos | target_acos | break_even_acos | orders | real_spend_change_est
-inventory_dos_after | inventory_gate_result | funding_source | reason | risk | confidence
-approval_text | preflight_checks | readback_checks | monitoring_3d | monitoring_7d | monitoring_14d | rollback
-```
+- `row_id | action_type | write_readiness | sequence | role | protected | protection_reason`
+- `account | marketplace | ad_type | campaign_id | campaign_name | advertised_asins`
+- `current_budget | proposed_budget | delta | delta_pct | avg_daily_spend | utilization | days_out_of_budget | out_of_budget_hours`
+- `acos | target_acos | break_even_acos | orders | real_spend_change_est`
+- `inventory_dos_after | inventory_gate_result | funding_source | reason | risk | confidence`
+- `approval_text | preflight_checks | readback_checks | monitoring_3d | monitoring_7d | monitoring_14d | rollback`
 
 Action types: `budget_decrease`, `budget_increase`, `hold`, `monitor`, `investigate`. Use `missing` for unavailable values. Do not invent budgets, inventory, or margins.
 

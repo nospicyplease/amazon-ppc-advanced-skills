@@ -72,14 +72,11 @@ Procedure:
 
 Example:
 
-```text
-Proposed: negative_phrase "cheap yoga mat" in campaign SP-AUTO
-Blast radius:
-  cheap yoga mat           45 clicks  $49.50  0 orders
-  cheap yoga mat thick     30 clicks  $33.00  3 orders   <- blocks the phrase
-Decision: BLOCKED. Use negative_exact "cheap yoga mat" instead, once the exact
-          term passes the click gate on its own.
-```
+- `Proposed: negative_phrase "cheap yoga mat" in campaign SP-AUTO`
+- `Blast radius:`
+  - `cheap yoga mat           45 clicks  $49.50  0 orders`
+  - `cheap yoga mat thick     30 clicks  $33.00  3 orders   <- blocks the phrase`
+- `Decision: BLOCKED. Use negative_exact "cheap yoga mat" instead, once the exact term passes the click gate on its own.`
 
 ## Negative Scope
 

@@ -13,13 +13,11 @@ Where to download each input, and what to tell the user when one is missing: [Wh
 
 Most ACoS targets are guesses. This skill replaces the guess with each SKU's real numbers:
 
-```text
-product_sales           = principal - promotions              (taxes excluded)
-contribution_before_ads = product_sales - Amazon fees - net refund cost - units x (COGS + inbound)
-break_even_acos         = contribution_before_ads / product_sales
-profit_after_ads        = contribution_before_ads - ad spend for the SKU
-tacos                   = ad spend / product_sales
-```
+- `product_sales           = principal - promotions              (taxes excluded)`
+- `contribution_before_ads = product_sales - Amazon fees - net refund cost - units x (COGS + inbound)`
+- `break_even_acos         = contribution_before_ads / product_sales`
+- `profit_after_ads        = contribution_before_ads - ad spend for the SKU`
+- `tacos                   = ad spend / product_sales`
 
 If a board sells for $24.99 and the seller works out price minus fees and COGS, they get a 41% break-even. If one in six boards comes back and cannot be resold, the real break-even is 27%. A 30% ACoS target then loses money on every ad sale.
 
@@ -81,13 +79,11 @@ This skill writes nothing, so rows use only:
 
 ## Planning Row Schema
 
-```text
-row_id | sku | asin | verdict | action_type | status | reason
-units | refund_units | product_sales | amazon_fees | net_refund_cost | cogs_total | other_unit_costs
-contribution_before_ads | contribution_per_unit | break_even_acos | naive_break_even_acos
-ad_spend | ad_sales | ad_clicks | ad_orders | ad_acos | tacos | profit_after_ads | margin_after_ads
-target_acos | unallocated_ad_spend_if_all_here | confidence | route_to | what_unblocks
-```
+- `row_id | sku | asin | verdict | action_type | status | reason`
+- `units | refund_units | product_sales | amazon_fees | net_refund_cost | cogs_total | other_unit_costs`
+- `contribution_before_ads | contribution_per_unit | break_even_acos | naive_break_even_acos`
+- `ad_spend | ad_sales | ad_clicks | ad_orders | ad_acos | tacos | profit_after_ads | margin_after_ads`
+- `target_acos | unallocated_ad_spend_if_all_here | confidence | route_to | what_unblocks`
 
 Action types: `keep`, `review_target_acos`, `route_bid_check`, `fix_unit_economics`, `launch_hold`, `investigate`, `get_costs`. Use `missing` for unavailable values and `n/a` where a field does not apply.
 

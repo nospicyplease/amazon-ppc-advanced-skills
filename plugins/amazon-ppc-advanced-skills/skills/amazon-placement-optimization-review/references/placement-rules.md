@@ -4,25 +4,22 @@ Formulas, thresholds, label mapping, and edge cases for `amazon-placement-optimi
 
 ## Formulas
 
-```text
-cvr_p               = orders / clicks
-avg_cpc_p           = spend / clicks
-rpc_p               = attributed sales / clicks
-acos_p              = spend / sales
-affordable_cpc_p    = rpc_p x target_acos            (or x stop_loss_acos for launch and rank push)
-break_even_cpc_p    = rpc_p x break_even_acos
-cpc_to_affordable_p = avg_cpc_p / affordable_cpc_p
-
-current_multiplier  = 1 + current_modifier
-uncapped_multiplier = current_multiplier x (affordable_cpc_p / avg_cpc_p)
-proposed_multiplier = uncapped_multiplier, limited to
-                        current_multiplier x 0.70   (down, 10 or more orders)
-                        current_multiplier x 0.85   (down, 3 to 9 orders)
-                        current_multiplier x 1.20   (up, 10 or more orders)
-                        current_multiplier x 0.80 or x 1.20 (protected, with reason and owner confirmation)
-proposed_modifier   = proposed_multiplier - 1, rounded to a whole percent, floor 0%, ceiling 900%
-expected_cpc_after  = avg_cpc_p x (proposed_multiplier / current_multiplier)
-```
+- `cvr_p               = orders / clicks`
+- `avg_cpc_p           = spend / clicks`
+- `rpc_p               = attributed sales / clicks`
+- `acos_p              = spend / sales`
+- `affordable_cpc_p    = rpc_p x target_acos            (or x stop_loss_acos for launch and rank push)`
+- `break_even_cpc_p    = rpc_p x break_even_acos`
+- `cpc_to_affordable_p = avg_cpc_p / affordable_cpc_p`
+- `current_multiplier  = 1 + current_modifier`
+- `uncapped_multiplier = current_multiplier x (affordable_cpc_p / avg_cpc_p)`
+- `proposed_multiplier = uncapped_multiplier, limited to`
+  - `current_multiplier x 0.70   (down, 10 or more orders)`
+  - `current_multiplier x 0.85   (down, 3 to 9 orders)`
+  - `current_multiplier x 1.20   (up, 10 or more orders)`
+  - `current_multiplier x 0.80 or x 1.20 (protected, with reason and owner confirmation)`
+- `proposed_modifier   = proposed_multiplier - 1, rounded to a whole percent, floor 0%, ceiling 900%`
+- `expected_cpc_after  = avg_cpc_p x (proposed_multiplier / current_multiplier)`
 
 `uncapped_modifier` is `uncapped_multiplier - 1`, shown as computed even when it is below 0% (for example `-4% (below the 0% floor)`). When it is below 0%, the placement needs a lower base bid, which this skill does not propose: add the routed `investigate` row from gate 6.
 
@@ -30,11 +27,9 @@ expected_cpc_after  = avg_cpc_p x (proposed_multiplier / current_multiplier)
 
 ## Possible Maximum Bid
 
-```text
-max_bid_multiplier = (1 + modifier) x strategy_uplift
-strategy_uplift    = 1.0 for fixed bids and dynamic down only
-                     2.0 on Top of Search and 1.5 elsewhere for dynamic up and down
-```
+- `max_bid_multiplier = (1 + modifier) x strategy_uplift`
+- `strategy_uplift    = 1.0 for fixed bids and dynamic down only`
+  - `2.0 on Top of Search and 1.5 elsewhere for dynamic up and down`
 
 The up-and-down figures are the limits Amazon's dynamic bidding help has described (up to 100% on Top of Search, up to 50% on other placements). Check the current help page before quoting them to a client. Report the multiplier for each changed placement before and after, so the reviewer sees how far above the base bid a click can go.
 

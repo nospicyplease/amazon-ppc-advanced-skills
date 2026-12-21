@@ -45,12 +45,10 @@ Fails 5 or 6 only: `gated recipient`.
 
 ## Sizing An Increase
 
-```text
-step_cap      = current_budget x 0.30
-headroom_cap  = headroom estimate (skip if out-of-budget hours are missing)
-inventory_cap = max added spend that keeps days of supply at the gate (see gates reference)
-increase      = round_down(min(step_cap, headroom_cap, inventory_cap), 1 currency unit)
-```
+- `step_cap      = current_budget x 0.30`
+- `headroom_cap  = headroom estimate (skip if out-of-budget hours are missing)`
+- `inventory_cap = max added spend that keeps days of supply at the gate (see gates reference)`
+- `increase      = round_down(min(step_cap, headroom_cap, inventory_cap), 1 currency unit)`
 
 When several recipients compete for limited freed budget, rank by ACoS (lowest first), then by out-of-budget hours (highest first).
 

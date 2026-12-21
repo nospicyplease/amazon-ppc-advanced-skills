@@ -4,19 +4,17 @@ Formulas, thresholds, and edge cases for `amazon-revenue-per-click-bid-check`. D
 
 ## Formulas
 
-```text
-avg_cpc            = spend / clicks
-rpc                = attributed sales / clicks
-cvr                = orders / clicks
-acos               = spend / sales
-affordable_cpc     = rpc x target_acos
-break_even_acos    = margin_before_ads            (price minus COGS, fees, and shipping, as a share of price)
-break_even_cpc     = rpc x break_even_acos
-cpc_to_affordable  = avg_cpc / affordable_cpc
-uncapped_bid       = current_bid x (affordable_cpc / avg_cpc)
-proposed_bid       = uncapped_bid, limited to current_bid x 0.70 (down, 10 or more orders), current_bid x 0.85 (down, 3 to 9 orders), or current_bid x 1.20 (up), rounded to the cent, never below the marketplace minimum bid
-expected_cpc_after = proposed_bid x (avg_cpc / current_bid)
-```
+- `avg_cpc            = spend / clicks`
+- `rpc                = attributed sales / clicks`
+- `cvr                = orders / clicks`
+- `acos               = spend / sales`
+- `affordable_cpc     = rpc x target_acos`
+- `break_even_acos    = margin_before_ads            (price minus COGS, fees, and shipping, as a share of price)`
+- `break_even_cpc     = rpc x break_even_acos`
+- `cpc_to_affordable  = avg_cpc / affordable_cpc`
+- `uncapped_bid       = current_bid x (affordable_cpc / avg_cpc)`
+- `proposed_bid       = uncapped_bid, limited to current_bid x 0.70 (down, 10 or more orders), current_bid x 0.85 (down, 3 to 9 orders), or current_bid x 1.20 (up), rounded to the cent, never below the marketplace minimum bid`
+- `expected_cpc_after = proposed_bid x (avg_cpc / current_bid)`
 
 `rpc x target_acos` is the same as `cvr x average order value x target_acos`. Use whichever the data supports, but use the same window for every term.
 
