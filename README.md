@@ -4,6 +4,8 @@ Open-source Claude and Codex skills for Amazon Ads PPC. Give one a report and ge
 
 They work from exported reports, or live through an Amazon Ads MCP server. Nothing changes in your account without your approval.
 
+Made by [Rocketcart](https://www.rocketcart.io). Don't want to export reports? Our [free audit](https://www.rocketcart.io/pages/audit?utm_source=github&utm_medium=readme) reads your Amazon Ads account and shows what is wrong, product by product.
+
 ## Try It In Two Minutes
 
 1. Download one skill, for example [`amazon-search-term-harvest-planner.zip`](https://github.com/nospicyplease/amazon-ppc-advanced-skills/releases/latest/download/amazon-search-term-harvest-planner.zip). Every skill has its own ZIP on the [latest release](https://github.com/nospicyplease/amazon-ppc-advanced-skills/releases/latest).
